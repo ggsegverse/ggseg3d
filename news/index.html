@@ -49,7 +49,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
-<div class="section level3">
+<ul><li>Follows ggseg.formats in renaming the atlas type <code>wm</code> to <code>white_matter</code>. No production code referenced the old spelling; only the test fixtures did.</li>
+</ul><div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li><p>Requires R &gt;= 4.2, which is the floor of <code>S7</code>, and so of <code>ggseg.formats</code>. The package advertised an older R than its own dependency could install on.</p></li>
 <li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_name.html" class="external-link">atlas_name()</a></code>, <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_core.html" class="external-link">atlas_core()</a></code> and <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_data.html" class="external-link">atlas_data()</a></code> are re-exported from <code>ggseg.formats</code>. An atlas is an S7 object there now, so <code>$</code> no longer reaches its slots and these are the only way to read them.</p></li>
