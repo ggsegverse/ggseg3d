@@ -209,7 +209,7 @@
       "@type": "SoftwareApplication",
       "identifier": "ggseg.formats",
       "name": "ggseg.formats",
-      "version": ">= 0.0.4.9032",
+      "version": ">= 0.0.4.9041",
       "provider": {
         "@id": "https://cran.r-project.org",
         "@type": "Organization",
@@ -304,7 +304,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "1727.313KB",
+  "fileSize": "1727.527KB",
   "citation": [
     {
       "@type": "CreativeWork",
