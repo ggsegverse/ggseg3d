@@ -1,6 +1,6 @@
 Package: ggseg3d
 Title: Interactive 3D Brain Atlas Visualization
-Version: 2.1.2.9017
+Version: 2.1.2.9018
 Authors@R: c(
     person("Athanasia Mo", "Mowinckel", , "a.m.mowinckel@psykologi.uio.no", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5756-0223")),
@@ -33,8 +33,7 @@ Imports:
     lifecycle,
     rlang,
     scales,
-    tidyr,
-    webshot2
+    tidyr
 Suggests:
     freesurfer,
     freesurferformats,
@@ -44,7 +43,8 @@ Suggests:
     rmarkdown,
     shiny,
     spelling,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    webshot2
 VignetteBuilder: 
     knitr
 Config/Needs/website: ggsegverse/ggseg.docs, png, rayshader
