@@ -413,7 +413,6 @@ test_that("resolve_brain_mesh anatomically separates hemispheres on x", {
 })
 
 test_that("resolve_brain_mesh separates hemispheres for pial surface", {
-  skip_if_not_installed("ggseg.meshes")
   lh <- resolve_brain_mesh("lh", "pial")
   rh <- resolve_brain_mesh("rh", "pial")
 
@@ -422,7 +421,6 @@ test_that("resolve_brain_mesh separates hemispheres for pial surface", {
 })
 
 test_that("pial meshes use shared axis convention after normalization", {
-  skip_if_not_installed("ggseg.meshes")
   pial_lh <- resolve_brain_mesh("lh", "pial")
   infl_lh <- resolve_brain_mesh("lh", "inflated")
 
@@ -694,14 +692,12 @@ test_that("resolve_brain_mesh returns 1-based faces for both index bases", {
   expect_identical(min(unlist(inflated$faces)), 1L)
   expect_identical(max(unlist(inflated$faces)), nrow(inflated$vertices))
 
-  skip_if_not_installed("ggseg.meshes")
   pial <- resolve_brain_mesh("lh", "pial")
   expect_identical(min(unlist(pial$faces)), 1L)
   expect_identical(max(unlist(pial$faces)), nrow(pial$vertices))
 })
 
 test_that("resolve_brain_mesh reaches the midthickness surface", {
-  skip_if_not_installed("ggseg.meshes")
   mesh <- resolve_brain_mesh("lh", "midthickness")
 
   expect_true(all(c("vertices", "faces") %in% names(mesh)))

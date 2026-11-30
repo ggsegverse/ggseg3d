@@ -65,7 +65,6 @@ test_that("build_legend_data returns a single swatch when all values match", {
 })
 
 test_that("a single legend label survives JSON auto-unboxing", {
-  skip_if_not_installed("jsonlite")
   result <- build_legend_data(
     is_numeric = TRUE,
     data_min = 5,

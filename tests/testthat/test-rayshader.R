@@ -49,8 +49,6 @@ test_that("look_at_origin handles vertical eye positions", {
 })
 
 test_that("mesh_entry_to_mesh3d converts vertex-colored mesh", {
-  skip_if_not_installed("rgl")
-
   entry <- make_mesh_entry(
     name = "test",
     vertices = data.frame(
@@ -75,8 +73,6 @@ test_that("mesh_entry_to_mesh3d converts vertex-colored mesh", {
 })
 
 test_that("mesh_entry_to_mesh3d handles 0-indexed faces from make_mesh_entry", {
-  skip_if_not_installed("rgl")
-
   entry <- make_mesh_entry(
     name = "test",
     vertices = data.frame(
@@ -100,8 +96,6 @@ test_that("mesh_entry_to_mesh3d handles 0-indexed faces from make_mesh_entry", {
 })
 
 test_that("mesh_entry_to_mesh3d converts face-colored mesh", {
-  skip_if_not_installed("rgl")
-
   entry <- make_mesh_entry(
     name = "test",
     vertices = data.frame(
@@ -133,8 +127,6 @@ test_that("prepare_brain_meshes returns meshes and legend_data", {
 })
 
 test_that("ggsegray errors on invalid atlas", {
-  skip_if_not_installed("rgl")
-
   expect_error(
     ggsegray(atlas = list()),
     "ggseg_atlas"
@@ -155,8 +147,6 @@ test_that("ggsegray errors when rgl not installed", {
 })
 
 test_that("ggsegray creates rgl scene", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk())
 
   expect_s3_class(p, "ggsegray")
@@ -165,8 +155,6 @@ test_that("ggsegray creates rgl scene", {
 })
 
 test_that("ggsegray works with aseg atlas", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(atlas = aseg())
 
   expect_s3_class(p, "ggsegray")
@@ -174,8 +162,6 @@ test_that("ggsegray works with aseg atlas", {
 })
 
 test_that("pan_camera works with ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk()) |>
     pan_camera("left lateral")
 
@@ -184,8 +170,6 @@ test_that("pan_camera works with ggsegray", {
 })
 
 test_that("pan_camera with numeric vector works for ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk()) |>
     pan_camera(c(-400, 0, 0))
 
@@ -194,8 +178,6 @@ test_that("pan_camera with numeric vector works for ggsegray", {
 })
 
 test_that("set_background works with ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk()) |>
     set_background("black")
 
@@ -204,8 +186,6 @@ test_that("set_background works with ggsegray", {
 })
 
 test_that("add_glassbrain works with ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk()) |>
     add_glassbrain(hemisphere = "left")
 
@@ -214,8 +194,6 @@ test_that("add_glassbrain works with ggsegray", {
 })
 
 test_that("ggsegray piping chain works", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(atlas = aseg()) |>
     add_glassbrain(opacity = 0.15) |>
     pan_camera("right lateral") |>
@@ -226,8 +204,6 @@ test_that("ggsegray piping chain works", {
 })
 
 test_that("render_edges_rgl draws boundary edges", {
-  skip_if_not_installed("rgl")
-
   entry <- make_mesh_entry(
     name = "test",
     vertices = data.frame(
@@ -260,8 +236,6 @@ test_that("render_edges_rgl skips when no edges", {
 })
 
 test_that("ggsegray renders edges when edge_by is set", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(
     atlas = dk(),
     hemisphere = "left",
@@ -278,8 +252,6 @@ test_that("check_ggsegray rejects non-ggsegray objects", {
 })
 
 test_that("ggsegray errors on non-unified atlas", {
-  skip_if_not_installed("rgl")
-
   expect_error(ggsegray(atlas = make_test_2d_only_atlas()), "no 3D data")
 })
 
@@ -288,8 +260,6 @@ test_that("ggsegray errors on non-unified atlas", {
 # with it. Now that the atlas is upgraded at the door, the structural
 # complaint comes first, as it already did in `ggseg3d()`.
 test_that("ggsegray names a structurally broken atlas as such", {
-  skip_if_not_installed("rgl")
-
   broken <- structure(
     list(
       core = data.frame(label = "a", region = "r", hemi = "left"),
@@ -305,8 +275,6 @@ test_that("ggsegray names a structurally broken atlas as such", {
 })
 
 test_that("pan_camera rejects bad type for ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk())
 
   expect_error(
@@ -317,8 +285,6 @@ test_that("pan_camera rejects bad type for ggsegray", {
 })
 
 test_that("set_legend works with ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk())
   result <- set_legend(p)
   expect_s3_class(result, "ggsegray")
@@ -326,8 +292,6 @@ test_that("set_legend works with ggsegray", {
 })
 
 test_that("set_edges works with ggsegray", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(
     atlas = dk(),
     hemisphere = "left",
@@ -345,8 +309,6 @@ test_that("set_edges works with ggsegray", {
 })
 
 test_that("ggsegray stores meshes and edge_ids", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk())
   expect_true("meshes" %in% names(p))
   expect_true("edge_ids" %in% names(p))
@@ -354,8 +316,6 @@ test_that("ggsegray stores meshes and edge_ids", {
 })
 
 test_that("print.ggsegray renders and returns the object invisibly", {
-  skip_if_not_installed("rgl")
-
   p <- ggsegray(hemisphere = "left", atlas = dk())
   returned <- expect_invisible(print(p))
   expect_identical(returned, p)
@@ -364,8 +324,6 @@ test_that("print.ggsegray renders and returns the object invisibly", {
 
 
 test_that("set_legend renders continuous legend for numeric data", {
-  skip_if_not_installed("rgl")
-
   some_data <- dplyr::tibble(
     region = c("precentral", "postcentral"),
     p = c(0.1, 0.5)
@@ -384,8 +342,6 @@ test_that("set_legend renders continuous legend for numeric data", {
 })
 
 test_that("ggsegray deprecated params trigger warnings", {
-  skip_if_not_installed("rgl")
-
   lifecycle::expect_deprecated(
     p <- ggsegray(hemisphere = "left", atlas = dk(), colour = "colour")
   )

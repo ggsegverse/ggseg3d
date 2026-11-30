@@ -1,5 +1,4 @@
 fsaverage5_surf <- function(hemi, surface) {
-  testthat::skip_if_not_installed("freesurferformats")
   fs <- tryCatch(freesurfer::fs_dir(), error = function(e) NA_character_)
   testthat::skip_if(is.na(fs), "FreeSurfer not available")
   f <- file.path(
@@ -15,7 +14,6 @@ fsaverage5_surf <- function(hemi, surface) {
 
 describe("mesh_to_mni() / mni_to_mesh()", {
   # Anatomical surfaces come from ggseg.meshes, which is a Suggests.
-  skip_if_not_installed("ggseg.meshes")
 
   it("round-trips exactly", {
     back <- mni_to_mesh(-42, -20, 55, hemisphere = "lh")
@@ -103,8 +101,6 @@ describe("mesh_to_mni() / mni_to_mesh()", {
 })
 
 describe("the mesh records how it was positioned", {
-  skip_if_not_installed("ggseg.meshes")
-
   it("carries the shift that was applied to it", {
     for (h in c("lh", "rh")) {
       shift <- attr(resolve_brain_mesh(h, "pial"), "mni_shift")

@@ -56,8 +56,6 @@ describe("ggseg3d() accepts a legacy list atlas", {
 
 describe("ggsegray() accepts a legacy list atlas", {
   it("builds the same rgl meshes and legend as the S7 atlas", {
-    skip_if_not_installed("rgl")
-
     from_s7 <- ggsegray(atlas = aseg())
     from_legacy <- ggsegray(atlas = as_legacy_list_atlas(aseg()))
     rgl::close3d()
@@ -68,8 +66,6 @@ describe("ggsegray() accepts a legacy list atlas", {
   })
 
   it("renders a legacy cortical atlas", {
-    skip_if_not_installed("rgl")
-
     from_s7 <- ggsegray(atlas = dk(), hemisphere = "left")
     from_legacy <- ggsegray(
       atlas = as_legacy_list_atlas(dk()),
@@ -82,8 +78,6 @@ describe("ggsegray() accepts a legacy list atlas", {
   })
 
   it("still reports a non-atlas", {
-    skip_if_not_installed("rgl")
-
     expect_error(ggsegray(atlas = list()), class = "ggseg.formats_not_atlas")
   })
 })
