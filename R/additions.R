@@ -467,7 +467,6 @@ set_positioning <- function(p, positioning = c("anatomical", "centered")) {
 #'
 #' @return The file path (invisibly)
 #' @export
-#' @importFrom webshot2 webshot
 #'
 #' @examples
 #' \dontrun{
@@ -486,6 +485,7 @@ snapshot_brain <- function(
   ...
 ) {
   check_ggseg3d(p)
+  rlang::check_installed("webshot2", "to save a widget as a PNG.")
 
   tmpfile <- tempfile(fileext = ".html")
   on.exit(unlink(tmpfile), add = TRUE)

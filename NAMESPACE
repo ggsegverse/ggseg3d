@@ -136,4 +136,3 @@ importFrom(rlang,
   .data
 )
 importFrom(tidyr,unite)
-importFrom(webshot2,webshot)

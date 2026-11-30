@@ -1,5 +1,10 @@
 # ggseg3d (development version)
 
+- `webshot2` moves from Imports to Suggests. It is used by `snapshot_brain()`
+  alone, which also needs a Chrome-based browser, so every install paid for
+  chromote whether or not it ever saved a PNG. `snapshot_brain()` now asks for
+  it by name before rendering.
+
 - Follows ggseg.formats in renaming the atlas type `wm` to `white_matter`.
   No production code referenced the old spelling; only the test fixtures did.
 

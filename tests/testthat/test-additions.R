@@ -191,3 +191,21 @@ test_that("additions can be chained", {
   expect_true(p$x$options$orthographic)
   expect_identical(p$x$options$camera, "left lateral")
 })
+
+test_that("snapshot_brain() asks for webshot2 before it uses it", {
+  # webshot2 moved to Suggests: it pulls chromote and a headless browser for
+  # one function. The ask has to come before webshot2::webshot(), or the user
+  # meets a bare "there is no package" at the end of a render.
+  local_mocked_bindings(
+    check_installed = function(pkg, reason = NULL, ...) {
+      cli::cli_abort("{pkg} {reason}")
+    },
+    .package = "rlang"
+  )
+
+  expect_error(
+    snapshot_brain(ggseg3d(), tempfile(fileext = ".png")),
+    "webshot2 to save a widget as a PNG",
+    fixed = TRUE
+  )
+})
