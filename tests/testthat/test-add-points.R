@@ -282,7 +282,6 @@ describe("add_atlas()", {
 
 describe("the rgl path", {
   it("accepts points and leaves a ggsegray a ggsegray", {
-    skip_if_not_installed("rgl")
     p <- ggsegray(hemisphere = "left", atlas = dk()) |>
       add_points(sensors(2), x = x, y = y, z = z)
     expect_s3_class(p, "ggsegray")
@@ -290,7 +289,6 @@ describe("the rgl path", {
   })
 
   it("accepts a second atlas", {
-    skip_if_not_installed("rgl")
     p <- ggsegray(hemisphere = "left", atlas = dk()) |>
       add_atlas(aseg())
     expect_s3_class(p, "ggsegray")

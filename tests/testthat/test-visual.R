@@ -21,7 +21,6 @@ test_that("dk single hemisphere has medial edge at midline", {
 
 test_that("dk pial surface produces stable mesh layout", {
   skip_on_cran()
-  skip_if_not_installed("ggseg.meshes")
   p <- ggseg3d(hemisphere = c("left", "right"), surface = "pial")
   expect_snapshot(print(widget_summary(p), row.names = FALSE))
 })
