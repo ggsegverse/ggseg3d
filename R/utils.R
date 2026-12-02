@@ -12,40 +12,6 @@ check_ggseg3d <- function(
 }
 
 
-#' @importFrom dplyr left_join
-#' @noRd
-merge_atlas_data <- function(.data, atlas_data) {
-  cols <- names(atlas_data)[names(atlas_data) %in% names(.data)]
-
-  if (length(cols) == 0) {
-    cli::cli_abort(c(
-      "No common columns between data and atlas.",
-      "i" = "Atlas has: {.field {names(atlas_data)}}",
-      "i" = "Data has: {.field {names(.data)}}"
-    ))
-  }
-
-  merged <- dplyr::left_join(
-    atlas_data,
-    .data,
-    by = cols,
-    relationship = "many-to-many"
-  )
-
-  unmatched <- .data[!.data[[cols[1]]] %in% atlas_data[[cols[1]]], ]
-  if (nrow(unmatched) > 0) {
-    unmatched_vals <- unique(unmatched[[cols[1]]]) # nolint: object_usage_linter
-    cli::cli_warn(c(
-      "Some data rows did not match atlas regions.",
-      "i" = "Unmatched: {.val {unmatched_vals}}",
-      "i" = "Check for spelling mistakes in: {.field {cols[1]}}"
-    ))
-  }
-
-  merged
-}
-
-
 #' Check that the columns a plot maps actually exist
 #'
 #' A column name that is not in the prepared atlas data used to fail three

@@ -3,6 +3,19 @@
 - Tract tubes no longer render as `NaN` vertices when a centerline repeats
   its first point, and a `radius` of the wrong length now errors instead of
   being recycled silently.
+- Both atlas paths join a caller's data with
+  `ggseg.formats::join_atlas_data()`, so the 2D and 3D packages answer the
+  same question the same way. The vertices and mesh paths had a helper each,
+  disagreeing on which columns to join by, what to do when there were none,
+  and whether to mention rows that matched nothing. Now `label` is taken
+  alone when present, unmatched rows are found by an anti-join over every key
+  -- so a row whose `region` exists but whose `hemi` is wrong is reported
+  rather than dropped -- and data with no join key aborts instead of being
+  silently ignored, which is what the mesh path used to do.
+- A column the atlas also defines, such as `dk()`'s `lobe`, now keeps the
+  **caller's** values under the plain name, with the atlas's available as
+  `atlas_lobe`. `edge_by = "lobe"` therefore groups by what the caller
+  supplied.
 
 - `webshot2` moves from Imports to Suggests. It is used by `snapshot_brain()`
   alone, which also needs a Chrome-based browser, so every install paid for
