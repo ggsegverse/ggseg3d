@@ -362,3 +362,46 @@ test_that("ggsegray deprecated params trigger warnings", {
   )
   rgl::close3d()
 })
+
+describe("the camera preset vocabulary", {
+  # Now exported, so ggseg.extra's snapshot pipeline reads these viewpoints
+  # instead of keeping its own copy of the table. These pin the parts of the
+  # vocabulary a caller outside this package depends on.
+  presets <- c(
+    "lateral",
+    "medial",
+    "superior",
+    "inferior",
+    "anterior",
+    "posterior"
+  )
+
+  it("gives every advertised viewpoint a usable position", {
+    # A viewpoint added to the table without a value returns NULL and aborts
+    # downstream as a subscript error, not here.
+    for (hemi in c("left", "right")) {
+      for (view in presets) {
+        pos <- camera_preset_to_position(paste(hemi, view))
+        expect_length(pos, 3L)
+        expect_true(all(is.finite(pos)))
+      }
+    }
+  })
+
+  it("names hemispheres left and right, not lh and rh", {
+    # The ecosystem's hemi words. A caller holding FreeSurfer's spelling has
+    # to translate, and this is what makes that a contract rather than a
+    # coincidence.
+    expect_error(camera_preset_to_position("lh_lateral"), "Unknown camera")
+    expect_error(camera_preset_to_position("rh lateral"), "Unknown camera")
+  })
+
+  it("mirrors left and right across x for every viewpoint", {
+    for (view in presets) {
+      l <- camera_preset_to_position(paste("left", view))
+      r <- camera_preset_to_position(paste("right", view))
+      expect_identical(l[2:3], r[2:3])
+      expect_identical(l[1], -r[1])
+    }
+  })
+})

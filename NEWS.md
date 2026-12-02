@@ -1,5 +1,10 @@
 # ggseg3d (development version)
 
+- `camera_preset_to_position()` is exported. The named viewpoints were an
+  internal of this package and a second copy of the table in ggseg.extra's
+  snapshot pipeline; when a copy drifts the brain is framed differently and
+  nothing reports it.
+
 - Tract tubes no longer render as `NaN` vertices when a centerline repeats
   its first point, and a `radius` of the wrong length now errors instead of
   being recycled silently.
