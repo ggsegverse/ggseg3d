@@ -101,7 +101,7 @@ describe("join_atlas_data()", {
       class = "ggseg3d_shadowed_columns"
     )
 
-    expect_false(any(grepl("lobe[.]", names(result))))
+    expect_false(any(grepl("lobe.", names(result), fixed = TRUE)))
     expect_identical(unique(result$lobe[result$label == "a"]), "frontal")
     expect_identical(unique(result$value[result$label == "a"]), 5)
   })
