@@ -43,63 +43,6 @@ test_that("prepare_mesh_atlas_data joins tract centerline metadata", {
   expect_false(any(c("points", "tangents") %in% names(result)))
 })
 
-test_that("join_atlas_data joins user data onto mesh rows", {
-  atlas_data <- data.frame(
-    label = c("a", "b"),
-    region = c("region a", "region b"),
-    hemi = c(NA_character_, NA_character_),
-    stringsAsFactors = FALSE
-  )
-  atlas_data$mesh <- list(list(), list())
-
-  user_data <- data.frame(
-    label = c("a", "b"),
-    value = c(100, 200),
-    stringsAsFactors = FALSE
-  )
-
-  result <- join_atlas_data(user_data, atlas_data)
-
-  expect_true("value" %in% names(result))
-  expect_identical(result$value[result$label == "a"], 100)
-})
-
-test_that("join_atlas_data aborts on mesh data with no key to join by", {
-  # data_merge_mesh() warned and returned the atlas untouched here, so a
-  # mis-named column meant a plot with none of the caller's values in it and
-  # a warning they may well not have been shown. The vertices path always
-  # aborted; now both do.
-  atlas_data <- data.frame(label = "a", stringsAsFactors = FALSE)
-  atlas_data$mesh <- list(list())
-
-  user_data <- data.frame(unrelated_col = "x", stringsAsFactors = FALSE)
-
-  expect_error(
-    join_atlas_data(user_data, atlas_data),
-    "no column to join the atlas by"
-  )
-})
-
-test_that("join_atlas_data joins mesh rows on region", {
-  atlas_data <- data.frame(
-    label = c("a", "b"),
-    region = c("region a", "region b"),
-    stringsAsFactors = FALSE
-  )
-  atlas_data$mesh <- list(list(), list())
-
-  user_data <- data.frame(
-    region = c("region a", "region b"),
-    score = c(1.5, 2.5),
-    stringsAsFactors = FALSE
-  )
-
-  result <- join_atlas_data(user_data, atlas_data)
-
-  expect_true("score" %in% names(result))
-  expect_equal(result$score[result$region == "region a"], 1.5)
-})
-
 test_that("prepare_mesh_atlas_data merges user data", {
   atlas <- make_uniform_palette_atlas()
   user_data <- data.frame(

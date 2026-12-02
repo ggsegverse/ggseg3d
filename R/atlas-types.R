@@ -95,7 +95,11 @@ prepare_atlas_data <- function(atlas, .data) {
   )
 
   if (!is.null(.data)) {
-    atlas_data <- join_atlas_data(.data, atlas_data)
+    atlas_data <- ggseg.formats::join_atlas_data(
+      .data,
+      atlas_data,
+      arg = ".data"
+    )
   }
 
   atlas_data
@@ -124,7 +128,11 @@ prepare_mesh_atlas_data <- function(atlas, .data) {
   atlas_data <- with_plot_colours(atlas, base_data)
 
   if (!is.null(.data)) {
-    atlas_data <- join_atlas_data(.data, atlas_data)
+    atlas_data <- ggseg.formats::join_atlas_data(
+      .data,
+      atlas_data,
+      arg = ".data"
+    )
   }
 
   atlas_data

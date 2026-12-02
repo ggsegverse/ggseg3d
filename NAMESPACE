@@ -66,11 +66,9 @@ export(tracula)
 export(updateGgseg3dBackground)
 export(updateGgseg3dCamera)
 importFrom(dplyr,
-  anti_join,
   distinct,
   filter,
   full_join,
-  left_join,
   mutate,
   select,
   summarise
