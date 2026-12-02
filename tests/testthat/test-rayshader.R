@@ -396,6 +396,30 @@ describe("the camera preset vocabulary", {
     expect_error(camera_preset_to_position("rh lateral"), "Unknown camera")
   })
 
+  it("puts each viewpoint on the side its name claims", {
+    # The mirror test below passes even if lateral and medial are swapped,
+    # because swapping both hemispheres preserves the mirror relation. This is
+    # what actually pins the names to directions, in RAS: +x right, +y
+    # anterior, +z superior. Confirmed against rendered snapshots -- the
+    # fiducial facing the camera matched the preset name in all 12 views.
+    sign_of <- function(preset, axis) {
+      sign(camera_preset_to_position(preset)[axis])
+    }
+
+    # A lateral view sits on the same side as its hemisphere; medial opposite.
+    expect_identical(sign_of("left lateral", 1), -1)
+    expect_identical(sign_of("left medial", 1), 1)
+    expect_identical(sign_of("right lateral", 1), 1)
+    expect_identical(sign_of("right medial", 1), -1)
+
+    for (hemi in c("left", "right")) {
+      expect_identical(sign_of(paste(hemi, "superior"), 3), 1)
+      expect_identical(sign_of(paste(hemi, "inferior"), 3), -1)
+      expect_identical(sign_of(paste(hemi, "anterior"), 2), 1)
+      expect_identical(sign_of(paste(hemi, "posterior"), 2), -1)
+    }
+  })
+
   it("mirrors left and right across x for every viewpoint", {
     for (view in presets) {
       l <- camera_preset_to_position(paste("left", view))
