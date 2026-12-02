@@ -282,6 +282,29 @@ test_that("generate_tube_mesh errors on bad input", {
   expect_error(generate_tube_mesh(c(1, 2, 3)), "matrix")
 })
 
+test_that("generate_tube_mesh errors on a radius of the wrong length", {
+  centerline <- matrix(c(0, 0, 0, 1, 0, 0, 2, 0, 0), nrow = 3, byrow = TRUE)
+  expect_error(
+    generate_tube_mesh(centerline, radius = c(1, 2)),
+    "length 1 or 3"
+  )
+})
+
+test_that("generate_tube_mesh survives a duplicated first point", {
+  # A duplicated leading point gives a zero first tangent, so the arbitrary
+  # cross product it seeds the initial normal with is also zero. Dividing by
+  # its ~0 norm put NaN in every tube vertex (ggsegverse/ggseg3d I6).
+  centerline <- matrix(
+    c(0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 1, 0),
+    nrow = 4,
+    byrow = TRUE
+  )
+
+  mesh <- generate_tube_mesh(centerline, radius = 0.5, segments = 6)
+
+  expect_true(all(is.finite(as.matrix(mesh$vertices))))
+})
+
 test_that("compute_parallel_transp_fr returns correct structure", {
   curve <- matrix(
     c(0, 0, 0, 1, 0, 0, 2, 1, 0, 3, 1, 1),

@@ -1,5 +1,9 @@
 # ggseg3d (development version)
 
+- Tract tubes no longer render as `NaN` vertices when a centerline repeats
+  its first point, and a `radius` of the wrong length now errors instead of
+  being recycled silently.
+
 - `webshot2` moves from Imports to Suggests. It is used by `snapshot_brain()`
   alone, which also needs a Chrome-based browser, so every install paid for
   chromote whether or not it ever saved a PNG. `snapshot_brain()` now asks for
