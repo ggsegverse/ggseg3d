@@ -1,5 +1,8 @@
 # ggseg3d (development version)
 
+- Tract tubes no longer render as `NaN` vertices when a centerline repeats
+  its first point, and a `radius` of the wrong length now errors instead of
+  being recycled silently.
 - Both atlas paths join a caller's data with
   `ggseg.formats::join_atlas_data()`, so the 2D and 3D packages answer the
   same question the same way. The vertices and mesh paths had a helper each,

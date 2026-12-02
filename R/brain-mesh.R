@@ -870,6 +870,10 @@ generate_tube_mesh <- function(centerline, radius = 0.5, segments = 8) {
 
   if (length(radius) == 1) {
     radius <- rep(radius, n_points)
+  } else if (length(radius) != n_points) {
+    cli::cli_abort(
+      "radius must be length 1 or {n_points}, got {length(radius)}"
+    )
   }
 
   vertices <- tube_ring_vertices(centerline, frames, radius, segments)
@@ -956,7 +960,15 @@ compute_parallel_transp_fr <- function(curve) {
   t0 <- tangents[1, ]
   arbitrary <- if (abs(t0[1]) < 0.9) c(1, 0, 0) else c(0, 1, 0)
   n0 <- cross_product(t0, arbitrary)
-  n0 <- n0 / sqrt(sum(n0^2))
+  n0_norm <- sqrt(sum(n0^2))
+  if (n0_norm < 1e-10) {
+    # Degenerate leading tangent (e.g. a duplicated first point): any unit
+    # vector works as the initial normal. Use a fixed one rather than dividing
+    # by ~0 and propagating NaN through every tube vertex.
+    n0 <- c(1, 0, 0)
+    n0_norm <- 1
+  }
+  n0 <- n0 / n0_norm
 
   normals <- matrix(0, nrow = n, ncol = 3)
   binormals <- matrix(0, nrow = n, ncol = 3)
