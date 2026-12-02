@@ -12,37 +12,113 @@ check_ggseg3d <- function(
 }
 
 
-#' @importFrom dplyr left_join
+#' Join a user's data onto an atlas, naming the rows that do not match
+#'
+#' One helper for every atlas type. The vertices path and the mesh path used
+#' to have one each, and they disagreed on all three things that matter:
+#' which columns to join by, what to do when there are none, and whether to
+#' say anything about data rows that matched nothing.
+#'
+#' Joining is restricted to [ggseg.formats::brain_join_keys()] rather than
+#' every shared column name, so a value column the atlas happens to share a
+#' name with -- `colour`, say -- is not silently treated as a key.
+#'
+#' The unmatched check is an anti-join over **all** the keys in play. Testing
+#' one column passes a row whose `region` exists but whose `hemi` is wrong,
+#' and `left_join()` then drops it without a word.
+#'
+#' @param .data The user's data.
+#' @param atlas_data Prepared atlas rows.
+#' @param arg Name of the argument to blame.
+#' @param call Environment to blame.
+#' @return `atlas_data` with `.data`'s columns joined on.
+#' @importFrom dplyr left_join anti_join
 #' @noRd
-merge_atlas_data <- function(.data, atlas_data) {
-  cols <- names(atlas_data)[names(atlas_data) %in% names(.data)]
-
-  if (length(cols) == 0) {
-    cli::cli_abort(c(
-      "No common columns between data and atlas.",
-      "i" = "Atlas has: {.field {names(atlas_data)}}",
-      "i" = "Data has: {.field {names(.data)}}"
-    ))
-  }
-
-  merged <- dplyr::left_join(
-    atlas_data,
-    .data,
-    by = cols,
-    relationship = "many-to-many"
+join_atlas_data <- function(
+  .data,
+  atlas_data,
+  arg = ".data",
+  call = rlang::caller_env()
+) {
+  keys <- intersect(
+    ggseg.formats::brain_join_keys(),
+    intersect(names(.data), names(atlas_data))
   )
 
-  unmatched <- .data[!.data[[cols[1]]] %in% atlas_data[[cols[1]]], ]
-  if (nrow(unmatched) > 0) {
-    unmatched_vals <- unique(unmatched[[cols[1]]]) # nolint: object_usage_linter
-    cli::cli_warn(c(
-      "Some data rows did not match atlas regions.",
-      "i" = "Unmatched: {.val {unmatched_vals}}",
-      "i" = "Check for spelling mistakes in: {.field {cols[1]}}"
-    ))
+  if (length(keys) == 0) {
+    cli::cli_abort(
+      c(
+        "{.arg {arg}} has no column to join the atlas by.",
+        "i" = "Expected one of {.field {ggseg.formats::brain_join_keys()}}.",
+        "i" = "{.arg {arg}} has: {.field {names(.data)}}"
+      ),
+      call = call
+    )
   }
 
-  merged
+  # A column both frames carry that is not a key is the atlas's own
+  # metadata -- dk() has `lobe`, for instance. Joining by it (what the
+  # vertices path used to do) turns a disagreeing value into a silently
+  # unmatched row; keeping both suffixes them to lobe.x/lobe.y and breaks
+  # `edge_by = "lobe"`. The atlas's definition wins, and the caller is told.
+  shared_values <- setdiff(intersect(names(.data), names(atlas_data)), keys)
+  if (length(shared_values) > 0) {
+    cli::cli_warn(
+      c(
+        "{.arg {arg}} has {length(shared_values)} column{?s} the atlas
+         already defines, so the atlas's own {?value/values} {?is/are} used.",
+        "i" = "Ignored from {.arg {arg}}: {.field {shared_values}}"
+      ),
+      class = "ggseg3d_shadowed_columns"
+    )
+    .data <- .data[setdiff(names(.data), shared_values)]
+  }
+
+  warn_unmatched_atlas_data(.data, atlas_data, keys)
+
+  dplyr::left_join(
+    atlas_data,
+    .data,
+    by = keys,
+    relationship = "many-to-many"
+  )
+}
+
+
+#' Warn about data rows that match no atlas region
+#'
+#' An anti-join over every key, so a row is unmatched unless the whole
+#' combination exists in the atlas. `left_join()` drops these, and dropping a
+#' value the caller asked to plot is worth a sentence.
+#'
+#' @param .data The user's data.
+#' @param atlas_data Prepared atlas rows.
+#' @param keys Columns being joined by.
+#' @return `invisible(NULL)`, called for the warning.
+#' @noRd
+warn_unmatched_atlas_data <- function(.data, atlas_data, keys) {
+  unmatched <- dplyr::anti_join(
+    dplyr::ungroup(.data),
+    atlas_data,
+    by = keys
+  )
+  if (nrow(unmatched) == 0) {
+    return(invisible(NULL))
+  }
+  shown <- unique(unmatched[keys])
+  cli::cli_warn(
+    c(
+      "{nrow(unmatched)} row{?s} of data matched no region in the atlas,
+       and {?is/are} not drawn.",
+      "i" = "Unmatched {.field {keys}}:",
+      " " = paste(
+        utils::capture.output(print(dplyr::as_tibble(shown))),
+        collapse = "\n"
+      )
+    ),
+    class = "ggseg3d_unmatched_data"
+  )
+  invisible(NULL)
 }
 
 

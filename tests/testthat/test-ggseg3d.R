@@ -508,7 +508,7 @@ test_that("deep nuclei share the surface colour scale and legend", {
       ),
       colour_by = "p"
     ),
-    "did not match atlas regions"
+    class = "ggseg3d_unmatched_data"
   )
 
   # One scale over both: the lobule holds the minimum and the nucleus the

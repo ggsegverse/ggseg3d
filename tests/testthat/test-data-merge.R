@@ -1,84 +1,119 @@
-test_that("merge_atlas_data joins data correctly", {
-  atlas_data <- data.frame(
-    label = c("a", "b", "c"),
-    region = c("region a", "region b", "region c"),
-    hemi = c("left", "right", "left"),
-    stringsAsFactors = FALSE
-  )
-
-  user_data <- data.frame(
-    label = c("a", "b"),
-    value = c(10, 20),
-    stringsAsFactors = FALSE
-  )
-
-  result <- merge_atlas_data(user_data, atlas_data)
-
-  expect_true("value" %in% names(result))
-  expect_identical(result$value[result$label == "a"], 10)
-  expect_true(is.na(result$value[result$label == "c"]))
-})
-
-test_that("merge_atlas_data errors on no common columns", {
-  atlas_data <- data.frame(
-    label = "a",
-    stringsAsFactors = FALSE
-  )
-
-  user_data <- data.frame(
-    unrelated = "x",
-    stringsAsFactors = FALSE
-  )
-
-  expect_error(
-    merge_atlas_data(user_data, atlas_data),
-    "No common columns"
-  )
-})
-
-test_that("merge_atlas_data warns on unmatched rows", {
-  atlas_data <- data.frame(
-    label = c("a", "b"),
-    stringsAsFactors = FALSE
-  )
-
-  user_data <- data.frame(
-    label = c("a", "unknown_region"),
-    value = c(10, 20),
-    stringsAsFactors = FALSE
-  )
-
-  expect_warning(
-    result <- merge_atlas_data(user_data, atlas_data),
-    "did not match"
-  )
-})
-
-test_that("merge_atlas_data joins on multiple common columns", {
+describe("join_atlas_data()", {
   atlas_data <- data.frame(
     label = c("a", "b", "a"),
+    region = c("region a", "region b", "region a"),
     hemi = c("left", "left", "right"),
-    region = c("ra", "rb", "ra"),
     stringsAsFactors = FALSE
   )
 
-  user_data <- data.frame(
-    label = c("a", "a"),
-    hemi = c("left", "right"),
-    value = c(100, 200),
-    stringsAsFactors = FALSE
-  )
+  it("joins the user's values onto the atlas rows", {
+    user_data <- data.frame(
+      label = c("a", "b"),
+      value = c(10, 20),
+      stringsAsFactors = FALSE
+    )
 
-  result <- merge_atlas_data(user_data, atlas_data)
+    result <- join_atlas_data(user_data, atlas_data)
 
-  expect_identical(
-    result$value[result$label == "a" & result$hemi == "left"],
-    100
-  )
-  expect_identical(
-    result$value[result$label == "a" & result$hemi == "right"],
-    200
-  )
+    expect_true("value" %in% names(result))
+    expect_identical(unique(result$value[result$label == "a"]), 10)
+    expect_identical(result$value[result$label == "b"], 20)
+  })
+
+  it("joins on every key both frames carry", {
+    user_data <- data.frame(
+      label = c("a", "a"),
+      hemi = c("left", "right"),
+      value = c(100, 200),
+      stringsAsFactors = FALSE
+    )
+
+    result <- join_atlas_data(user_data, atlas_data)
+
+    expect_identical(
+      result$value[result$label == "a" & result$hemi == "left"],
+      100
+    )
+    expect_identical(
+      result$value[result$label == "a" & result$hemi == "right"],
+      200
+    )
+  })
+
+  it("warns about a row that matches no region", {
+    user_data <- data.frame(
+      label = c("a", "nowhere"),
+      value = c(10, 20),
+      stringsAsFactors = FALSE
+    )
+
+    expect_warning(
+      join_atlas_data(user_data, atlas_data),
+      class = "ggseg3d_unmatched_data"
+    )
+    expect_warning(join_atlas_data(user_data, atlas_data), "nowhere")
+  })
+
+  it("warns when the keys are right individually but wrong together", {
+    # The old check tested the first shared column only, so this row passed:
+    # label "b" exists, hemi "right" exists, but not together. left_join()
+    # then dropped the value with nothing said.
+    user_data <- data.frame(
+      label = "b",
+      hemi = "right",
+      value = 7,
+      stringsAsFactors = FALSE
+    )
+
+    expect_warning(
+      join_atlas_data(user_data, atlas_data),
+      class = "ggseg3d_unmatched_data"
+    )
+  })
+
+  it("says nothing when every row matches", {
+    user_data <- data.frame(
+      label = c("a", "b"),
+      hemi = c("left", "left"),
+      value = c(1, 2),
+      stringsAsFactors = FALSE
+    )
+
+    expect_no_warning(join_atlas_data(user_data, atlas_data))
+  })
+
+  it("keeps the atlas's own value for a column both frames carry", {
+    # dk() carries `lobe`, and a caller may pass one too. Joining BY it (the
+    # old vertices behaviour) made a disagreeing value an unmatched row that
+    # nothing reported; keeping both suffixes to lobe.x/lobe.y and breaks
+    # edge_by = "lobe". The atlas wins and the caller is told.
+    with_lobe <- atlas_data
+    with_lobe$lobe <- c("frontal", "parietal", "frontal")
+    user_data <- data.frame(
+      label = "a",
+      lobe = "occipital",
+      value = 5,
+      stringsAsFactors = FALSE
+    )
+
+    expect_warning(
+      result <- join_atlas_data(user_data, with_lobe),
+      class = "ggseg3d_shadowed_columns"
+    )
+
+    expect_false(any(grepl("lobe[.]", names(result))))
+    expect_identical(unique(result$lobe[result$label == "a"]), "frontal")
+    expect_identical(unique(result$value[result$label == "a"]), 5)
+  })
+
+  it("aborts when there is no key to join by", {
+    user_data <- data.frame(unrelated = "x", stringsAsFactors = FALSE)
+
+    expect_error(
+      join_atlas_data(user_data, atlas_data),
+      "no column to join the atlas by"
+    )
+  })
 })
 
 test_that("check_ggseg3d passes for valid widget", {

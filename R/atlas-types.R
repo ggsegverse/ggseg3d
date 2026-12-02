@@ -95,7 +95,7 @@ prepare_atlas_data <- function(atlas, .data) {
   )
 
   if (!is.null(.data)) {
-    atlas_data <- merge_atlas_data(.data, atlas_data)
+    atlas_data <- join_atlas_data(.data, atlas_data)
   }
 
   atlas_data
@@ -124,7 +124,7 @@ prepare_mesh_atlas_data <- function(atlas, .data) {
   atlas_data <- with_plot_colours(atlas, base_data)
 
   if (!is.null(.data)) {
-    atlas_data <- data_merge_mesh(.data, atlas_data)
+    atlas_data <- join_atlas_data(.data, atlas_data)
   }
 
   atlas_data
@@ -145,30 +145,6 @@ centerline_metadata <- function(atlas) {
   centerlines <- ggseg.formats::atlas_centerlines(atlas)
   geometry_cols <- c("points", "tangents")
   centerlines[, setdiff(names(centerlines), geometry_cols), drop = FALSE]
-}
-
-
-#' Merge user data with mesh atlas data
-#'
-#' @param .data User-provided data frame
-#' @param atlas_data Atlas data frame
-#' @return Merged data frame
-#' @keywords internal
-#' @noRd
-data_merge_mesh <- function(.data, atlas_data) {
-  join_cols <- intersect(c("region", "label", "hemi"), names(.data))
-
-  if (length(join_cols) == 0) {
-    cli::cli_warn("No common columns found for merging data with atlas")
-    return(atlas_data)
-  }
-
-  dplyr::left_join(
-    atlas_data,
-    .data,
-    by = join_cols,
-    relationship = "many-to-many"
-  )
 }
 
 

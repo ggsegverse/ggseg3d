@@ -1,5 +1,13 @@
 # ggseg3d (development version)
 
+- One join for every atlas type. The vertices and mesh paths had a helper
+  each, disagreeing on which columns to join by, what to do when there were
+  none, and whether to mention data rows that matched nothing. Unmatched rows
+  are now found by an anti-join over every key, so a row whose `region` exists
+  but whose `hemi` is wrong is reported rather than dropped in silence, and
+  the mesh path reports them at all. A column the atlas already defines, such
+  as `lobe`, keeps the atlas's value and is named as ignored.
+
 - `webshot2` moves from Imports to Suggests. It is used by `snapshot_brain()`
   alone, which also needs a Chrome-based browser, so every install paid for
   chromote whether or not it ever saved a PNG. `snapshot_brain()` now asks for
