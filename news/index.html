@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9018</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9019</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
-<ul><li><p><code>webshot2</code> moves from Imports to Suggests. It is used by <code><a href="../reference/snapshot_brain.html">snapshot_brain()</a></code> alone, which also needs a Chrome-based browser, so every install paid for chromote whether or not it ever saved a PNG. <code><a href="../reference/snapshot_brain.html">snapshot_brain()</a></code> now asks for it by name before rendering.</p></li>
+<ul><li><p>Both atlas paths join a caller’s data with <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/join_atlas_data.html" class="external-link">ggseg.formats::join_atlas_data()</a></code>, so the 2D and 3D packages answer the same question the same way. The vertices and mesh paths had a helper each, disagreeing on which columns to join by, what to do when there were none, and whether to mention rows that matched nothing. Now <code>label</code> is taken alone when present, unmatched rows are found by an anti-join over every key – so a row whose <code>region</code> exists but whose <code>hemi</code> is wrong is reported rather than dropped – and data with no join key aborts instead of being silently ignored, which is what the mesh path used to do.</p></li>
+<li><p>A column the atlas also defines, such as <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/dk.html" class="external-link">dk()</a></code>’s <code>lobe</code>, now keeps the <strong>caller’s</strong> values under the plain name, with the atlas’s available as <code>atlas_lobe</code>. <code>edge_by = "lobe"</code> therefore groups by what the caller supplied.</p></li>
+<li><p><code>webshot2</code> moves from Imports to Suggests. It is used by <code><a href="../reference/snapshot_brain.html">snapshot_brain()</a></code> alone, which also needs a Chrome-based browser, so every install paid for chromote whether or not it ever saved a PNG. <code><a href="../reference/snapshot_brain.html">snapshot_brain()</a></code> now asks for it by name before rendering.</p></li>
 <li><p>Follows ggseg.formats in renaming the atlas type <code>wm</code> to <code>white_matter</code>. No production code referenced the old spelling; only the test fixtures did.</p></li>
 </ul><div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>

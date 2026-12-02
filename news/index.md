@@ -2,6 +2,23 @@
 
 ## ggseg3d (development version)
 
+- Both atlas paths join a caller’s data with
+  [`ggseg.formats::join_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/join_atlas_data.html),
+  so the 2D and 3D packages answer the same question the same way. The
+  vertices and mesh paths had a helper each, disagreeing on which
+  columns to join by, what to do when there were none, and whether to
+  mention rows that matched nothing. Now `label` is taken alone when
+  present, unmatched rows are found by an anti-join over every key – so
+  a row whose `region` exists but whose `hemi` is wrong is reported
+  rather than dropped – and data with no join key aborts instead of
+  being silently ignored, which is what the mesh path used to do.
+
+- A column the atlas also defines, such as
+  [`dk()`](https://ggsegverse.github.io/ggseg.formats/reference/dk.html)’s
+  `lobe`, now keeps the **caller’s** values under the plain name, with
+  the atlas’s available as `atlas_lobe`. `edge_by = "lobe"` therefore
+  groups by what the caller supplied.
+
 - `webshot2` moves from Imports to Suggests. It is used by
   [`snapshot_brain()`](https://ggsegverse.github.io/ggseg3d/reference/snapshot_brain.md)
   alone, which also needs a Chrome-based browser, so every install paid
