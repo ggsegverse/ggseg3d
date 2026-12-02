@@ -1,84 +1,81 @@
-test_that("merge_atlas_data joins data correctly", {
-  atlas_data <- data.frame(
-    label = c("a", "b", "c"),
-    region = c("region a", "region b", "region c"),
-    hemi = c("left", "right", "left"),
-    stringsAsFactors = FALSE
-  )
+describe("ggseg3d routes user data through the shared join", {
+  # The join is ggseg.formats::join_atlas_data(), and its own tests live
+  # there. What belongs here is that both atlas shapes reach it and that its
+  # decisions arrive intact in the frame ggseg3d renders from.
+  atlas <- ggseg.formats::dk()
 
-  user_data <- data.frame(
-    label = c("a", "b"),
-    value = c(10, 20),
-    stringsAsFactors = FALSE
-  )
+  it("lands the caller's values on the vertices path", {
+    values <- data.frame(
+      region = sort(unique(ggseg.formats::atlas_regions(atlas)))[1:2],
+      p = c(1, 2),
+      stringsAsFactors = FALSE
+    )
 
-  result <- merge_atlas_data(user_data, atlas_data)
+    prepared <- prepare_atlas_data(atlas, values)
 
-  expect_true("value" %in% names(result))
-  expect_identical(result$value[result$label == "a"], 10)
-  expect_true(is.na(result$value[result$label == "c"]))
-})
+    expect_true("p" %in% names(prepared))
+    expect_setequal(stats::na.omit(unique(prepared$p)), c(1, 2))
+  })
 
-test_that("merge_atlas_data errors on no common columns", {
-  atlas_data <- data.frame(
-    label = "a",
-    stringsAsFactors = FALSE
-  )
+  it("reports a region that is not in the atlas", {
+    expect_warning(
+      prepare_atlas_data(atlas, data.frame(region = "nowhere", p = 1)),
+      class = "ggseg_unmatched_data"
+    )
+  })
 
-  user_data <- data.frame(
-    unrelated = "x",
-    stringsAsFactors = FALSE
-  )
+  it("aborts when the caller's data has no key to join by", {
+    expect_error(
+      prepare_atlas_data(atlas, data.frame(roi = "a", p = 1)),
+      class = "ggseg_no_join_keys"
+    )
+  })
 
-  expect_error(
-    merge_atlas_data(user_data, atlas_data),
-    "No common columns"
-  )
-})
+  it("gives the caller's column the plain name, the atlas's atlas_lobe", {
+    # dk() carries `lobe`. Under the shared rule the caller's column keeps the
+    # name -- their data is the subject of the plot -- so `edge_by = "lobe"`
+    # groups by what they supplied, and the atlas's own stays reachable.
+    values <- data.frame(
+      region = sort(unique(ggseg.formats::atlas_regions(atlas)))[1:2],
+      lobe = c("mine", "mine"),
+      stringsAsFactors = FALSE
+    )
 
-test_that("merge_atlas_data warns on unmatched rows", {
-  atlas_data <- data.frame(
-    label = c("a", "b"),
-    stringsAsFactors = FALSE
-  )
+    expect_warning(
+      prepared <- prepare_atlas_data(atlas, values),
+      class = "ggseg_shadowed_columns"
+    )
 
-  user_data <- data.frame(
-    label = c("a", "unknown_region"),
-    value = c(10, 20),
-    stringsAsFactors = FALSE
-  )
+    expect_true(all(c("lobe", "atlas_lobe") %in% names(prepared)))
+    expect_false(any(grepl("lobe.x", names(prepared), fixed = TRUE)))
+    expect_setequal(stats::na.omit(unique(prepared$lobe)), "mine")
+  })
 
-  expect_warning(
-    result <- merge_atlas_data(user_data, atlas_data),
-    "did not match"
-  )
-})
+  it("lands the caller's values on the mesh path", {
+    mesh_atlas <- ggseg.formats::aseg()
+    values <- data.frame(
+      label = ggseg.formats::atlas_labels(mesh_atlas)[1:2],
+      p = c(10, 20),
+      stringsAsFactors = FALSE
+    )
 
-test_that("merge_atlas_data joins on multiple common columns", {
-  atlas_data <- data.frame(
-    label = c("a", "b", "a"),
-    hemi = c("left", "left", "right"),
-    region = c("ra", "rb", "ra"),
-    stringsAsFactors = FALSE
-  )
+    prepared <- prepare_mesh_atlas_data(mesh_atlas, values)
 
-  user_data <- data.frame(
-    label = c("a", "a"),
-    hemi = c("left", "right"),
-    value = c(100, 200),
-    stringsAsFactors = FALSE
-  )
+    expect_true("p" %in% names(prepared))
+    expect_setequal(stats::na.omit(unique(prepared$p)), c(10, 20))
+  })
 
-  result <- merge_atlas_data(user_data, atlas_data)
-
-  expect_identical(
-    result$value[result$label == "a" & result$hemi == "left"],
-    100
-  )
-  expect_identical(
-    result$value[result$label == "a" & result$hemi == "right"],
-    200
-  )
+  it("aborts on mesh data with no key, where it used to carry on", {
+    # data_merge_mesh() warned and returned the atlas untouched, so a mistyped
+    # column meant a plot with none of the caller's values in it.
+    expect_error(
+      prepare_mesh_atlas_data(
+        ggseg.formats::aseg(),
+        data.frame(roi = "a", p = 1)
+      ),
+      class = "ggseg_no_join_keys"
+    )
+  })
 })
 
 test_that("check_ggseg3d passes for valid widget", {
