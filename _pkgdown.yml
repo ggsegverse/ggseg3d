@@ -22,6 +22,7 @@ reference:
       # tracks @family brain modifiers
       - has_concept("brain modifiers")
       - snapshot_brain
+      - camera_preset_to_position
 
   - title: Mesh Utilities
     desc: Work with brain surface meshes

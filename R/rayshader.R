@@ -202,57 +202,6 @@ mesh_entry_to_mesh3d <- function(mesh_entry, ...) {
 }
 
 
-#' Map camera preset name to position vector
-#'
-#' Converts a camera preset string to an xyz position vector matching
-#' the same presets used in the Three.js viewer.
-#'
-#' @param preset Character string naming the camera preset.
-#'
-#' @return Numeric vector of length 3 (x, y, z).
-#' @keywords internal
-#' @noRd
-camera_preset_to_position <- function(preset) {
-  presets <- list(
-    "left lateral" = c(-350, 0, 0),
-    "left_lateral" = c(-350, 0, 0),
-    "left medial" = c(350, 0, 0),
-    "left_medial" = c(350, 0, 0),
-    "right lateral" = c(350, 0, 0),
-    "right_lateral" = c(350, 0, 0),
-    "right medial" = c(-350, 0, 0),
-    "right_medial" = c(-350, 0, 0),
-    "left superior" = c(-120, 0, 330),
-    "left_superior" = c(-120, 0, 330),
-    "right superior" = c(120, 0, 330),
-    "right_superior" = c(120, 0, 330),
-    "left inferior" = c(-120, 0, -330),
-    "left_inferior" = c(-120, 0, -330),
-    "right inferior" = c(120, 0, -330),
-    "right_inferior" = c(120, 0, -330),
-    "left anterior" = c(-120, 330, 0),
-    "left_anterior" = c(-120, 330, 0),
-    "right anterior" = c(120, 330, 0),
-    "right_anterior" = c(120, 330, 0),
-    "left posterior" = c(-120, -330, 0),
-    "left_posterior" = c(-120, -330, 0),
-    "right posterior" = c(120, -330, 0),
-    "right_posterior" = c(120, -330, 0)
-  )
-
-  pos <- presets[[preset]]
-  if (is.null(pos)) {
-    available <- unique(gsub("_", " ", names(presets))) # nolint: object_usage_linter
-    cli::cli_abort(c(
-      "Unknown camera preset {.val {preset}}.",
-      "i" = "Available presets: {.val {available}}"
-    ))
-  }
-
-  pos
-}
-
-
 #' Compute rgl rotation matrix to look at the origin from a given position
 #'
 #' Builds a 4x4 rotation matrix suitable for `rgl::view3d(userMatrix = ...)`

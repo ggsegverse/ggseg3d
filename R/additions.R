@@ -138,7 +138,7 @@ pan_camera <- function(p, camera) {
     cam_pos <- if (is.numeric(camera)) {
       camera
     } else if (is.character(camera)) {
-      camera_preset_to_position(camera) # nolint [object_usage_linter]
+      camera_preset_to_position(camera)
     } else {
       cli::cli_abort(c(
         "{.arg camera} must be a character string or numeric vector,",
