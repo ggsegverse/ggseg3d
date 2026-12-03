@@ -1,11 +1,6 @@
-# Build atlas fixtures through ggseg.formats' exported constructors so tests
-# exercise ggseg3d behaviour without depending on ggseg.formats' internal S3
-# layout. Tests supply the meaningful data (core, vertices, meshes, ...) and
-# these helpers assemble a valid ggseg_atlas.
+# Fixtures built through ggseg.formats' constructors.
 
-# `display` carries the long-form display name and is part of the core schema,
-# so ggseg.formats asks atlas authors for it at construction. Fixtures care
-# about geometry rather than display names, so fall back to the region name.
+# `display` is part of the core schema.
 core_with_display <- function(core) {
   if (!"display" %in% names(core)) {
     core$display <- core$region
@@ -32,8 +27,7 @@ cerebellar_atlas_fixture <- function(
   )
 }
 
-# Minimal cerebellar atlas used by the visual/snapshot tests so they do not
-# depend on external atlas packages.
+# Minimal cerebellar atlas for the snapshot tests.
 make_test_cerebellar_atlas <- function() {
   vertices_data <- data.frame(
     label = c("left_I-IV", "right_I-IV"),
@@ -68,8 +62,7 @@ subcortical_atlas_fixture <- function(
   )
 }
 
-# `wm` is a subclass of `subcortical`, so it carries both class tags and must
-# reach `prepare_brain_meshes.subcortical_atlas()` by inheritance.
+# `wm` subclasses `subcortical`, so it carries both class tags.
 white_matter_atlas_fixture <- function(
   core,
   meshes,
@@ -123,8 +116,7 @@ cortical_atlas_fixture <- function(
   )
 }
 
-# Cortical atlas carrying vertex indices but no 2D geometry, for the data
-# preparation path ggseg3d uses.
+# Vertex indices, no 2D geometry.
 make_test_cortical_atlas <- function(
   palette = c(lh_bankssts = "#FF0000", lh_precentral = "#00FF00")
 ) {
@@ -146,8 +138,7 @@ make_test_cortical_atlas <- function(
   )
 }
 
-# Valid cortical atlas with 2D geometry only, so it carries nothing ggseg3d
-# can render in 3D.
+# 2D geometry only: nothing ggseg3d can render.
 make_test_2d_only_atlas <- function() {
   geom <- ggseg.formats::atlas_polygons(dk())
   labels <- unique(geom$label)
@@ -165,8 +156,7 @@ make_test_2d_only_atlas <- function() {
   )
 }
 
-# Subcortical atlas whose colour lookup table gives every region the same
-# colour, the shape that used to render as a single black brain.
+# Every region the same colour.
 make_uniform_palette_atlas <- function(colour = "#000000") {
   triangle <- function(offset) {
     list(
@@ -197,14 +187,7 @@ make_uniform_palette_atlas <- function(colour = "#000000") {
   )
 }
 
-# Subcortical atlas carrying the same `label` twice, the shape that used to
-# draw a region once per duplicate row.
-#
-# The fixture is a legacy tagged list rather than a `ggseg_atlas` object: an
-# S7 atlas cannot be constructed in this state, because its validator rejects
-# a duplicated core label. De-duplication in the renderer exists for exactly
-# these legacy objects -- hand-built, restored from an old `.rda`, or shipped
-# by a third-party atlas package -- which still reach the plot unvalidated.
+# Duplicate `label`: used to draw a region once per duplicate.
 make_duplicate_label_atlas <- function() {
   triangle <- function(offset) {
     list(
@@ -247,11 +230,7 @@ make_duplicate_label_atlas <- function() {
   legacy
 }
 
-# Degrade a valid `ggseg_atlas` to the legacy tagged list it used to be, so a
-# fixture can carry state the S7 validator forbids. Built entirely from the
-# ggseg.formats accessors, and tagged with the classes
-# `prepare_brain_meshes()` dispatches on, so the result still flows through
-# the whole renderer.
+# Degrade to the legacy tagged list, for state the S7 validator refuses.
 as_legacy_list_atlas <- function(
   atlas,
   type = paste0(ggseg.formats::atlas_type(atlas), "_atlas")

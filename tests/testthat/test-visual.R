@@ -1,9 +1,4 @@
-# Data-level visual regression tests.
-#
-# These snapshot a textual summary of every mesh produced by ggseg3d so we
-# catch regressions in coordinates (hemisphere overlap, axis mix-ups),
-# mesh counts, and colour mapping without relying on WebGL rendering.
-# See helper-visual.R for the summary helper.
+# Data-level visual regression: snapshots a textual mesh summary.
 
 test_that("dk cortical atlas produces stable mesh layout", {
   skip_on_cran()

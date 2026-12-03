@@ -98,10 +98,7 @@ test_that("build_subcortical_meshes creates mesh entries for each region", {
 })
 
 test_that("a 0-based subcortical mesh keeps every face index in range", {
-  # Third-party atlases ship 0-based faces and carry no face_index_base
-  # attribute. The payload is 0-based too, so a mesh that was never shifted
-  # to 1-based leaves with -1, which the Uint32 index buffer reads as
-  # 4294967295. Bundled aseg is 1-based, which is why this stayed hidden.
+  # Third-party atlases ship 0-based faces and no attribute.
   atlas_data <- data.frame(
     label = "Left-Caudate",
     colour = "#FF0000",

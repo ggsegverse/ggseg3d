@@ -1,6 +1,5 @@
 sensors <- function(n = 3) {
-  # Built at full size and then cut down: paste0() treats a zero-length
-  # argument as "", so seq_len(0) would give a one-row frame, not an empty one.
+  # paste0() treats a zero-length argument as "".
   out <- data.frame(
     x = (1:3) * 10,
     y = (1:3) * -5,
@@ -37,8 +36,7 @@ describe("add_points()", {
     added <- p$x$meshes[[length(p$x$meshes)]]
     expect_identical(added$name, "points")
     expect_length(added$vertices$x, 3L * sphere_vertices)
-    # Faces matter as much as vertices: a marker with vertices and no faces
-    # is invisible, and collapsing every index to 1 once passed this file.
+    # A marker with vertices and no faces is invisible.
     expect_length(added$faces$i, 3L * nrow(unit_sphere()$faces))
     expect_true(all(unlist(added$faces) < 3L * sphere_vertices))
     expect_setequal(
@@ -48,8 +46,7 @@ describe("add_points()", {
   })
 
   it("draws one sphere per row even when a coordinate is constant", {
-    # A scalar coordinate used to leave every marker but the first with no
-    # faces at all -- silently, with no warning.
+    # A scalar coordinate used to leave every marker but the first faceless.
     p <- add_points(base(), sensors(3), x = 0, y = y, z = z)
     added <- p$x$meshes[[length(p$x$meshes)]]
     expect_length(added$faces$i, 3L * nrow(unit_sphere()$faces))
@@ -124,8 +121,7 @@ describe("add_points()", {
     p <- add_points(base(), sensors(2), x = x, y = y, z = z, size = 1)
     v <- p$x$meshes[[length(p$x$meshes)]]$vertices
     first <- seq_len(sphere_vertices)
-    # A UV sphere repeats its poles and seam, so the vertex mean is not the
-    # centre; the bounding box's midpoint is.
+    # A UV sphere repeats poles and seam, so the vertex mean is not centre.
     midpoint <- function(v) mean(range(v))
     expect_equal(midpoint(v$x[first]), 10, tolerance = 1e-6)
     expect_equal(midpoint(v$y[first]), -5, tolerance = 1e-6)
@@ -177,8 +173,7 @@ describe("add_points()", {
   })
 
   it("carries hover text on the field the renderer reads", {
-    # BrainMeshRenderer only reads vertexTexts inside a vertexLabels branch,
-    # so asserting vertexTexts alone passed while hover showed "points".
+    # vertexTexts is read only inside a vertexLabels branch.
     p <- add_points(base(), sensors(2), x = x, y = y, z = z, text = name)
     added <- p$x$meshes[[length(p$x$meshes)]]
     expect_setequal(unique(added$vertexLabels), c("S1", "S2"))
@@ -240,8 +235,7 @@ describe("add_atlas()", {
   })
 
   it("refuses a flat atlas being added to an anatomical plot", {
-    # The commoner direction, and the one the host-side test missed: it is
-    # the *added* atlas that is flat.
+    # It is the *added* atlas that is checked here.
     local_mocked_bindings(
       prepare_brain_meshes = function(...) {
         list(meshes = list(list(name = "flat", isFlatmap = TRUE)))
@@ -262,8 +256,6 @@ describe("add_atlas()", {
   })
 
   it("draws the added atlas on the surface the plot already uses", {
-    # Left to its own default the added atlas arrives inflated, which is a
-    # different shape from the pial surface it would sit beside.
     host <- ggseg3d(atlas = dk(), hemisphere = "left", surface = "pial")
     out <- add_atlas(host, dk(), hemisphere = "left")
     names <- vapply(out$x$meshes, function(m) m$name, character(1))

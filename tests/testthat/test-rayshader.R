@@ -255,10 +255,7 @@ test_that("ggsegray errors on non-unified atlas", {
   expect_error(ggsegray(atlas = make_test_2d_only_atlas()), "no 3D data")
 })
 
-# This used to be asserted with a hand-built list carrying only `core` and an
-# empty `data`, and it reported "no 3D data" -- which is not what is wrong
-# with it. Now that the atlas is upgraded at the door, the structural
-# complaint comes first, as it already did in `ggseg3d()`.
+# This was asserted with a hand-built list carrying only `core`.
 test_that("ggsegray names a structurally broken atlas as such", {
   broken <- structure(
     list(
@@ -364,9 +361,6 @@ test_that("ggsegray deprecated params trigger warnings", {
 })
 
 describe("the camera preset vocabulary", {
-  # Now exported, so ggseg.extra's snapshot pipeline reads these viewpoints
-  # instead of keeping its own copy of the table. These pin the parts of the
-  # vocabulary a caller outside this package depends on.
   presets <- c(
     "lateral",
     "medial",
@@ -377,8 +371,7 @@ describe("the camera preset vocabulary", {
   )
 
   it("gives every advertised viewpoint a usable position", {
-    # A viewpoint added to the table without a value returns NULL and aborts
-    # downstream as a subscript error, not here.
+    # A viewpoint without a value returns NULL and fails downstream.
     for (hemi in c("left", "right")) {
       for (view in presets) {
         pos <- camera_preset_to_position(paste(hemi, view))
@@ -389,24 +382,18 @@ describe("the camera preset vocabulary", {
   })
 
   it("names hemispheres left and right, not lh and rh", {
-    # The ecosystem's hemi words. A caller holding FreeSurfer's spelling has
-    # to translate, and this is what makes that a contract rather than a
-    # coincidence.
+    # The ecosystem's hemi words; FreeSurfer spellings must translate.
     expect_error(camera_preset_to_position("lh_lateral"), "Unknown camera")
     expect_error(camera_preset_to_position("rh lateral"), "Unknown camera")
   })
 
   it("puts each viewpoint on the side its name claims", {
-    # The mirror test below passes even if lateral and medial are swapped,
-    # because swapping both hemispheres preserves the mirror relation. This is
-    # what actually pins the names to directions, in RAS: +x right, +y
-    # anterior, +z superior. Confirmed against rendered snapshots -- the
-    # fiducial facing the camera matched the preset name in all 12 views.
+    # The mirror test passes even if lateral and medial are swapped, since
+    # swapping both hemispheres preserves the mirror.
     sign_of <- function(preset, axis) {
       sign(camera_preset_to_position(preset)[axis])
     }
 
-    # A lateral view sits on the same side as its hemisphere; medial opposite.
     expect_identical(sign_of("left lateral", 1), -1)
     expect_identical(sign_of("left medial", 1), 1)
     expect_identical(sign_of("right lateral", 1), 1)

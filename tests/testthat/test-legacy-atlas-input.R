@@ -1,9 +1,4 @@
-# Every fixture elsewhere in this suite is a current `ggseg_atlas` object, so
-# nothing here used to exercise the representation all 32 atlas packages still
-# ship: the pre-3.0.0 tagged list. `as_legacy_list_atlas()` degrades a current
-# atlas back to that shape, and these tests drive one through every public
-# entry point that takes an atlas, asserting the result is not merely
-# error-free but *identical* to the object's own.
+# Legacy tagged-list fixtures, unlike the rest of this suite.
 
 legacy_cases <- list(
   cortical = list(atlas = dk(), args = list(hemisphere = "left")),
@@ -31,12 +26,7 @@ describe("ggseg3d() accepts a legacy list atlas", {
 
   it("upgrades without printing anything", {
     expect_silent(ggseg3d(atlas = as_legacy_list_atlas(aseg())))
-    # The only warning the upgrade can emit is a lifecycle deprecation, which
-    # expect_silent() cannot see. `class = "lifecycle_warning_deprecated"`
-    # does see it, but lifecycle throttles a warning raised from another
-    # package to once per session, so whichever test ran first absorbs it.
-    # Escalating to an error is unthrottled, so this fires whatever the test
-    # order.
+    # expect_silent() cannot see a lifecycle deprecation; name the class.
     old <- options(lifecycle_verbosity = "error")
     on.exit(options(old), add = TRUE)
     expect_no_error(ggseg3d(atlas = as_legacy_list_atlas(aseg())))
@@ -111,11 +101,7 @@ describe("add_atlas() accepts a legacy list atlas", {
   })
 })
 
-# `prepare_brain_meshes()` dispatches on the atlas subclass tag, which a
-# legacy list carries verbatim, so it reaches the right method with no door of
-# its own. Asserted here because that is the reason the generic is left
-# untouched: were dispatch to fall through to the `default` method, the three
-# entry points above would be masking an abort.
+# prepare_brain_meshes() dispatches on the subclass tag.
 describe("prepare_brain_meshes() dispatch on a legacy list", {
   for (type in names(legacy_cases)) {
     local({

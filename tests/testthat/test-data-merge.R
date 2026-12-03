@@ -1,7 +1,5 @@
 describe("ggseg3d routes user data through the shared join", {
-  # The join is ggseg.formats::join_atlas_data(), and its own tests live
-  # there. What belongs here is that both atlas shapes reach it and that its
-  # decisions arrive intact in the frame ggseg3d renders from.
+  # The join itself is tested in ggseg.formats.
   atlas <- ggseg.formats::dk()
 
   it("lands the caller's values on the vertices path", {
@@ -32,9 +30,7 @@ describe("ggseg3d routes user data through the shared join", {
   })
 
   it("gives the caller's column the plain name, the atlas's atlas_lobe", {
-    # dk() carries `lobe`. Under the shared rule the caller's column keeps the
-    # name -- their data is the subject of the plot -- so `edge_by = "lobe"`
-    # groups by what they supplied, and the atlas's own stays reachable.
+    # dk() carries `lobe`; the caller's column keeps its name.
     values <- data.frame(
       region = sort(unique(ggseg.formats::atlas_regions(atlas)))[1:2],
       lobe = c("mine", "mine"),
@@ -66,8 +62,7 @@ describe("ggseg3d routes user data through the shared join", {
   })
 
   it("aborts on mesh data with no key, where it used to carry on", {
-    # data_merge_mesh() warned and returned the atlas untouched, so a mistyped
-    # column meant a plot with none of the caller's values in it.
+    # This warned and returned the atlas untouched, so a typo drew nothing.
     expect_error(
       prepare_mesh_atlas_data(
         ggseg.formats::aseg(),
