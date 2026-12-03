@@ -41,8 +41,7 @@ check_plot_columns <- function(
     return(invisible())
   }
 
-  # Geometry columns are list columns of vertices or meshes; naming them as
-  # candidates for a colour or label would be misleading.
+  # Geometry columns are list columns, never colour or label candidates.
   geometry_cols <- c("vertices", "mesh", "points", "tangents")
   available <- setdiff(names(atlas_data), geometry_cols) # nolint: object_usage_linter, line_length_linter
 
@@ -96,8 +95,7 @@ normalize_hemisphere <- function(hemisphere, call = rlang::caller_env()) {
 
 
 col2hex <- function(colour) {
-  # `col2rgb(NA)` is white, so an NA here would paint every unmatched region
-  # the colour of the page it is drawn on.
+  # col2rgb(NA) is white, which would paint unmatched regions as the page.
   if (length(colour) != 1L || is.na(colour)) {
     cli::cli_abort(
       "{.arg na_colour} must be a single colour, not {.val {colour}}."
@@ -162,8 +160,7 @@ make_mesh_entry <- function(
     entry$vertexTexts <- unname(vertex_texts)
   }
 
-  # An all-opaque mesh needs no alpha channel, and omitting it keeps the
-  # renderer on the cheaper 3-component colour attribute.
+  # An all-opaque mesh keeps the renderer on the cheaper 3-component path.
   if (!is.null(vertex_alphas) && any(vertex_alphas < 1)) {
     entry$vertexAlphas <- unname(as.numeric(vertex_alphas))
   }

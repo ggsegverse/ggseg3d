@@ -54,8 +54,7 @@ describe("mesh_to_mni() / mni_to_mesh()", {
     a <- mesh_to_mni(-43, -20, 55, hemisphere = "lh")
     b <- mesh_to_mni(-43, -20, 55, hemisphere = "lh", space = "mni152")
     d <- sqrt((a$x - b$x)^2 + (a$y - b$y)^2 + (a$z - b$z)^2)
-    # Pinned tightly: measured across the brain the shift is 2-3 mm, and a
-    # loose bound let the docs claim "about a millimetre" uncontradicted.
+    # Pinned tightly: the shift is 2-3 mm across the brain.
     expect_gt(d, 1.5)
     expect_lt(d, 3.5)
   })
@@ -71,8 +70,7 @@ describe("mesh_to_mni() / mni_to_mesh()", {
   })
 
   it("puts a drawn vertex back on the surface it came from", {
-    # The claim the whole helper rests on: undoing the shift recovers
-    # fsaverage5's own coordinates, which are MNI305.
+    # The claim the helper rests on.
     src <- fsaverage5_surf("lh", "pial")
     drawn <- resolve_brain_mesh("lh", "pial")$vertices
     i <- c(1L, 500L, 5000L)
@@ -83,10 +81,8 @@ describe("mesh_to_mni() / mni_to_mesh()", {
   })
 
   it("matches FreeSurfer's own MNI152 rotation", {
-    # Only the rotation can be checked locally: mni152.register.dat is a
-    # tkregister matrix, so its translation is in the target volume's frame,
-    # not scanner RAS. A sign or axis slip in the published matrix would
-    # still be caught here.
+    # Only the rotation is checkable locally: the translation is in the
+    # target's frame.
     fs <- tryCatch(freesurfer::fs_dir(), error = function(e) NA_character_)
     skip_if(is.na(fs), "FreeSurfer not available")
     f <- file.path(fs, "average", "mni152.register.dat")
@@ -117,9 +113,7 @@ describe("the mesh records how it was positioned", {
   })
 
   it("records a shift of the right sign and a plausible size", {
-    # The value is otherwise only checked against fsaverage5, which skips
-    # wherever FreeSurfer is absent -- including CI, so a sign flip rode
-    # through the whole suite.
+    # Otherwise only checked against fsaverage5, which skips without FreeSurfer.
     lh <- attr(resolve_brain_mesh("lh", "pial"), "mni_shift")[["x"]]
     rh <- attr(resolve_brain_mesh("rh", "pial"), "mni_shift")[["x"]]
     expect_lt(lh, 0)
@@ -155,8 +149,7 @@ describe("mesh_shift() error paths", {
   })
 
   it("refuses a mesh that does not record how it was positioned", {
-    # Third-party meshes are not bound by the attribute contract, so this
-    # branch is the one most likely to fire outside the package.
+    # Third-party meshes are not bound by the attribute contract.
     local_mocked_bindings(
       resolve_brain_mesh = function(...) {
         list(vertices = data.frame(x = 0, y = 0, z = 0))

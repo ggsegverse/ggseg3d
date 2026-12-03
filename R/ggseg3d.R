@@ -93,11 +93,7 @@ ggseg3d <- function(
     atlas
   }
 
-  # Upgraded before the 3D question is asked, for two reasons: every atlas
-  # package still ships the pre-3.0.0 tagged list, and an atlas built against
-  # an older `core` schema is a structural problem -- blaming its 3D data
-  # sends the reader looking at geometry that is in fact there. Raises the
-  # same conditions `assert_ggseg_atlas()` did.
+  # Upgraded first: atlas packages still ship the pre-3.0.0 tagged list.
   atlas <- ggseg.formats::as_ggseg_atlas(atlas)
 
   if (!is_unified_atlas(atlas)) {
@@ -262,10 +258,7 @@ prepare_brain_meshes.cerebellar_atlas <- function(
   atlas_data <- prepare_atlas_data(atlas, .data)
   deep_data <- if (has_deep) prepare_mesh_atlas_data(atlas, .data)
 
-  # One pass over surface and nuclei rows together. Colouring each separately
-  # gave each its own min/max, so a lobule and a nucleus holding different
-  # values came out the same colour, under two legends that then cancelled
-  # each other out.
+  # One pass over surface and nuclei: separately, each got its own range.
   result <- apply_colours_and_legend(
     dplyr::bind_rows(mesh_metadata(atlas_data), mesh_metadata(deep_data)),
     colour_by,
@@ -276,9 +269,7 @@ prepare_brain_meshes.cerebellar_atlas <- function(
     text_by = text_by
   )
   coloured <- result$atlas_data
-  # Index the two blocks forwards. `coloured[-surface_rows, ]` selects NOTHING
-  # when there are no surface rows, because negating integer(0) is the empty
-  # selection rather than "everything".
+  # `coloured[-surface_rows, ]` selects nothing when surface_rows is empty.
   surface_rows <- seq_len(nrow(atlas_data))
   atlas_data[names(coloured)] <- coloured[surface_rows, ]
 

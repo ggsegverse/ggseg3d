@@ -106,9 +106,7 @@ add_points <- function(
     text = markers$text
   )
 
-  # The renderer reads vertexTexts only inside a vertexLabels branch, so a
-  # marker with labels but no text shows nothing on hover. The label is what
-  # the tooltip titles itself with.
+  # The renderer reads vertexTexts only inside a vertexLabels branch.
   entry <- make_mesh_entry(
     name = "points",
     vertices = markers$vertices,
@@ -173,9 +171,6 @@ add_atlas <- function(p, atlas, ...) {
     check_ggseg3d(p)
   }
 
-  # A second atlas arrives from the user exactly as the first one does, so it
-  # gets the same door: a pre-3.0.0 tagged list or an older-schema atlas is
-  # upgraded here rather than reaching the mesh preparation unconverted.
   atlas <- ggseg.formats::as_ggseg_atlas(atlas)
 
   entries <- added_atlas_meshes(p, atlas, is_rgl, ...)
@@ -183,8 +178,6 @@ add_atlas <- function(p, atlas, ...) {
     cli::cli_warn("The atlas produced no meshes; nothing added.")
     return(p)
   }
-  # The added atlas's own flatness needs no widget state, so it is checked
-  # whichever renderer this is; only the host's does.
   host_flat <- !is_rgl && any_flatmap(p$x$meshes %||% list())
   if (any_flatmap(entries) || host_flat) {
     cli::cli_warn(c(
@@ -316,9 +309,7 @@ resolve_markers <- function(data, coords, colour, size, text) {
     }
   )
 
-  # A marker with a missing coordinate would otherwise be drawn at the
-  # origin, which is inside the brain and indistinguishable from a real
-  # measurement.
+  # A missing coordinate would otherwise draw at the origin, inside the brain.
   keep <- stats::complete.cases(out$x, out$y, out$z)
   if (!all(keep)) {
     dropped <- sum(!keep) # nolint: object_usage_linter
@@ -337,8 +328,6 @@ resolve_markers <- function(data, coords, colour, size, text) {
 #' Marker transparency has to be a fraction
 #' @noRd
 check_opacity <- function(opacity, call = rlang::caller_env()) {
-  # Split in two so the range test only sees something it can compare, and
-  # so the whole thing stays one short chain rather than five.
   ok <- is.numeric(opacity) && length(opacity) == 1L
   if (ok) {
     ok <- isTRUE(opacity >= 0 && opacity <= 1)

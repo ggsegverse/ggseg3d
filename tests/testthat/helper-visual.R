@@ -1,8 +1,4 @@
-# Stable textual summary of a ggseg3d widget's meshes for use with
-# expect_snapshot(). Captures enough shape/color information to catch
-# coordinate regressions (e.g. overlapping hemispheres, wrong axis),
-# missing meshes, and colour-mapping breakage, without relying on
-# WebGL rendering (which varies across machines).
+# Textual mesh summary for expect_snapshot().
 
 widget_summary <- function(p, coord_digits = 1) {
   meshes <- p$x$meshes
@@ -32,11 +28,7 @@ widget_summary <- function(p, coord_digits = 1) {
       z_max = z_range[2],
       color_mode = m$colorMode %||% NA_character_,
       n_colors = length(unique(colors)),
-      # No hash of the exact colours: continuous colour interpolation renders
-      # marginally different hex across CPU architectures (macOS ARM vs Linux
-      # x86), which would make this snapshot machine-specific. n_colors +
-      # colour_mode catch count/mode regressions; exact-colour drift is tracked
-      # separately (see the arch-determinism investigation).
+      # No hash of exact colours: interpolation differs marginally by platform.
       opacity = m$opacity %||% 1,
       is_flatmap = isTRUE(m$isFlatmap),
       stringsAsFactors = FALSE

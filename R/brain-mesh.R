@@ -94,11 +94,7 @@ face_index_base <- function(mesh, label = NULL) {
 }
 
 
-# Fallback for meshes that publish no base. An index of 0 can only be
-# 0-based, and an index equal to the vertex count can only be 1-based; when
-# neither is decisive, a span that ends one short of the vertex count is
-# 0-based. Anything still ambiguous (a mesh whose highest vertices are unused)
-# is read as 1-based, which is what ggseg3d works in.
+# An index of 0 can only be 0-based.
 infer_face_index_base <- function(mesh, label = NULL) {
   indices <- c(mesh$faces$i, mesh$faces$j, mesh$faces$k)
   if (length(indices) == 0L) {
@@ -113,11 +109,7 @@ infer_face_index_base <- function(mesh, label = NULL) {
     return(1L)
   }
 
-  # Defaulting to 1-based leaves the indices alone, so a wrong guess there
-  # changes nothing a warning could help with. A span ending one short of the
-  # vertex count makes us SHIFT every face, and a 1-based mesh with one
-  # unreferenced trailing vertex looks exactly like a 0-based one -- so say so
-  # before re-pointing its geometry.
+  # A 1-based mesh with one unused trailing vertex looks 0-based.
   if (max(indices) == n_vertices - 1L) {
     cli::cli_warn(
       c(
@@ -159,10 +151,7 @@ as_one_based_mesh <- function(mesh, label = NULL) {
 }
 
 
-# The version matters, not just the presence: ggseg.meshes un-rotated its
-# cortical vertex axes in 0.0.1.9002 and this package dropped the matching
-# rotation, so an older ggseg.meshes renders the cortex rotated. The floor
-# lives in Suggests, which install.packages() never resolves.
+# Version, not presence: ggseg.meshes un-rotated cortical axes in 0.0.1.
 check_ggseg_meshes <- function(surface) {
   rlang::check_installed(
     "ggseg.meshes",
@@ -172,15 +161,9 @@ check_ggseg_meshes <- function(surface) {
 }
 
 
-# After axis alignment we shift each hemisphere so medial edges sit at x = 0
-# — LH occupies x <= 0, RH occupies x >= 0 — so both hemispheres display
-# side-by-side without overlap regardless of surface choice.
 normalize_cortical_mesh <- function(mesh, hemisphere) {
-  # Recorded rather than left implicit: this shift is the whole difference
-  # between what is drawn and the surface's own coordinates, and
-  # mesh_to_mni() needs it. Deriving it here, where it is applied, is what
-  # keeps it from becoming a constant that rots the next time the meshes are
-  # rebuilt.
+  # Recorded, not implicit: this shift is the difference between what is
+  # drawn and the mesh's own coordinates.
   shift <- if (hemisphere == "lh") {
     -max(mesh$vertices$x)
   } else {
@@ -306,10 +289,7 @@ vertices_to_labels <- function(
   na_label = NA_character_,
   label_by = "region"
 ) {
-  # Honour what the caller asked to label by. This read `atlas_data$region`
-  # unconditionally, so `label_by` validated against the data -- a typo
-  # errored -- and then changed nothing, on the two paths that colour by
-  # vertex. The subcortical and tract builders always honoured it.
+  # Honour what the caller asked to label by, not `region` always.
   values <- atlas_data[[label_by]] %||% atlas_data$region
   map_vertex_values(atlas_data, n_vertices, values, na_label)
 }
@@ -474,11 +454,7 @@ build_cortical_meshes <- function(
       vertices_to_groups(hemi_data, n_vertices, edge_by)
     }
 
-    # Before the split, not after. Splitting leaves every face with one
-    # region, which is the whole point -- and leaves find_boundary_edges()
-    # with no face whose vertices differ, so it returns nothing. Edges
-    # computed here stay valid because the split keeps every original vertex
-    # at its original index and only appends.
+    # Before the split: splitting leaves every face with one region.
     boundary <- find_boundary_edges(
       mesh$faces,
       if (!is.null(edge_by)) edge_groups else vertex_colors
@@ -567,10 +543,7 @@ build_cerebellar_meshes <- function(
     vertices_to_text(atlas_data, n_vertices, text_by)
   }
 
-  # Before the split, for the same reason as the cortical path: splitting
-  # leaves every face with one region, so find_boundary_edges() sees no face
-  # whose vertices differ and returns nothing. Edges computed here stay valid
-  # because the split keeps every original vertex at its original index.
+  # Before the split, as in the cortical path.
   boundary <- find_boundary_edges(mesh$faces, vertex_colors)
 
   if (split_boundaries) {
@@ -612,9 +585,7 @@ build_cerebellar_meshes <- function(
 }
 
 
-# A flatmap mesh has all vertices in a single plane (negligible extent on one
-# axis). Used to detect cerebellar flatmaps that cannot be combined with
-# other 3D meshes.
+# A flatmap mesh is planar: negligible extent on one axis.
 is_flat_mesh <- function(vertices, tol = 1) {
   any(
     c(
@@ -627,10 +598,7 @@ is_flat_mesh <- function(vertices, tol = 1) {
 }
 
 
-# Per-region meshes carry their own opacity, so a region without data fades
-# through the mesh-level opacity the renderer already honours. The `alpha`
-# column comes from `apply_colour_palette()`; builders called directly with
-# hand-built data may not have it.
+# Per-region meshes carry their own opacity.
 row_alpha <- function(atlas_data, i) {
   if (!"alpha" %in% names(atlas_data)) {
     return(1)
@@ -764,9 +732,6 @@ build_tract_meshes <- function(
 }
 
 
-# Builds one tract's tube mesh from its centerline, carrying the tangents
-# through so orientation colouring can use them. NULL when the tract has no
-# centerline.
 tract_tube_mesh <- function(label, atlas_centerlines) {
   cl_idx <- which(atlas_centerlines$centerlines$label == label)
   if (length(cl_idx) == 0) {
@@ -895,8 +860,6 @@ generate_tube_mesh <- function(centerline, radius = 0.5, segments = 8) {
 }
 
 
-# One ring of `segments` vertices around each centerline point, swept in the
-# normal/binormal plane of that point's frame.
 tube_ring_vertices <- function(centerline, frames, radius, segments) {
   n_points <- nrow(centerline)
   vertices <- matrix(0, nrow = n_points * segments, ncol = 3)
@@ -917,8 +880,6 @@ tube_ring_vertices <- function(centerline, frames, radius, segments) {
 }
 
 
-# Two triangles per quad between consecutive rings, wrapping the last segment
-# back to the first.
 tube_quad_faces <- function(n_points, segments) {
   faces <- matrix(0L, nrow = (n_points - 1) * segments * 2, ncol = 3)
   face_idx <- 1
@@ -962,9 +923,7 @@ compute_parallel_transp_fr <- function(curve) {
   n0 <- cross_product(t0, arbitrary)
   n0_norm <- sqrt(sum(n0^2))
   if (n0_norm < 1e-10) {
-    # Degenerate leading tangent (e.g. a duplicated first point): any unit
-    # vector works as the initial normal. Use a fixed one rather than dividing
-    # by ~0 and propagating NaN through every tube vertex.
+    # Degenerate leading tangent: any unit vector serves as initial normal.
     n0 <- c(1, 0, 0)
     n0_norm <- 1
   }

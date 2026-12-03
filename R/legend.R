@@ -90,8 +90,7 @@ build_legend_data <- function(
 #' @keywords internal
 #' @noRd
 build_single_value_legend <- function(pal_colours, colour_col, value) {
-  # I() keeps a single label an array through htmlwidgets' auto-unboxing;
-  # a bare string would be indexed character by character by the overlay.
+  # I() keeps a single label an array through htmlwidgets' auto-unboxing.
   list(
     type = "discrete",
     title = colour_col,

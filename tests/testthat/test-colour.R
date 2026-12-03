@@ -129,8 +129,6 @@ test_that("apply_colour_palette rejects an out-of-range na_alpha", {
 })
 
 test_that("legitimately missing values do not read as outside the palette", {
-  # The normal case: a few regions carry data and the rest of the atlas is NA.
-  # Counting those NAs as out-of-range warned on every ordinary plot.
   atlas_data <- data.frame(
     label = c("a", "b", "c"),
     value = c(0.5, 2, NA),
@@ -161,7 +159,6 @@ test_that("a named palette narrower than the data warns", {
     "values fall outside the palette range"
   )
 
-  # The out-of-range value is drawn in na_colour, which is why it has to be
-  # said: nothing else distinguishes it from a region with no data.
+  # The out-of-range value is drawn in na_colour.
   expect_identical(result$data$colour[2], col2hex("darkgrey"))
 })

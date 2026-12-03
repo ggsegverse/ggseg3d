@@ -69,18 +69,12 @@ test_that("duplicated atlas labels are dropped once, with a warning", {
   expect_identical(sort(atlas_data$label), c("Left-Caudate", "Right-Caudate"))
 })
 
-# Changed back deliberately. For a while the boundary refused a duplicated
-# core label outright, which is the stricter behaviour -- but a published 2.x
-# atlas is exactly where duplicates come from, and refusing them stopped such
-# atlases drawing at all. The boundary now collapses the duplicate and says
-# which label it collapsed.
+# Changed back deliberately: refusing a duplicated core label outright
+# broke atlases that ship one.
 test_that("ggseg3d() collapses a duplicated label with a warning", {
   atlas <- make_duplicate_label_atlas()
 
-  # Two distinct things fire, and both are load-bearing: the boundary
-  # collapses the duplicated `core` row, and this package's own de-duplication
-  # collapses the duplicated payload row the boundary leaves behind. Catching
-  # only one of them leaks the other into the suite's warnings.
+  # Two things fire, and both are load-bearing.
   expect_warning(
     expect_warning(
       result <- ggseg3d(atlas = atlas),
@@ -92,9 +86,7 @@ test_that("ggseg3d() collapses a duplicated label with a warning", {
   expect_s3_class(result, "ggseg3d")
 })
 
-# The complaint has to name the label. This atlas carries meshes; saying
-# "no 3D data" would send the reader looking at geometry that is in fact
-# there.
+# The complaint has to name the label.
 test_that("ggseg3d() says which label it collapsed", {
   atlas <- make_duplicate_label_atlas()
 

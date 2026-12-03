@@ -388,9 +388,7 @@ test_that("cerebellar atlas with deep nuclei renders mixed surface + meshes", {
   )
   deep_meshes$mesh <- list(
     list(
-      # Three vertices, all referenced: max index == vertex count, so the
-      # face base is decisive and these fixtures do not quietly exercise the
-      # ambiguous-base guess while testing something else.
+      # max index == vertex count, so the face base is decisive.
       vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
       faces = data.frame(i = 1L, j = 2L, k = 3L)
     )
@@ -438,9 +436,7 @@ test_that("cerebellar surface_opacity can be overridden", {
   )
   deep_meshes$mesh <- list(
     list(
-      # Three vertices, all referenced: max index == vertex count, so the
-      # face base is decisive and these fixtures do not quietly exercise the
-      # ambiguous-base guess while testing something else.
+      # max index == vertex count, so the face base is decisive.
       vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
       faces = data.frame(i = 1L, j = 2L, k = 3L)
     )
@@ -473,9 +469,7 @@ test_that("deep nuclei share the surface colour scale and legend", {
   deep_meshes <- data.frame(label = "Left-Dentate", stringsAsFactors = FALSE)
   deep_meshes$mesh <- list(
     list(
-      # Three vertices, all referenced: max index == vertex count, so the
-      # face base is decisive and these fixtures do not quietly exercise the
-      # ambiguous-base guess while testing something else.
+      # max index == vertex count, so the face base is decisive.
       vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
       faces = data.frame(i = 1L, j = 2L, k = 3L)
     )
@@ -494,10 +488,7 @@ test_that("deep nuclei share the surface colour scale and legend", {
     palette = c("left_I-IV" = "#FF0000", "Left-Dentate" = "#0000FF")
   )
 
-  # The surface merge reports the nuclei labels as unmatched, which it should
-  # not: the nuclei are in the atlas, just in the other geometry slot. Pinned
-  # rather than suppressed, so fixing it is visible here and so an unrelated
-  # warning on this path is not swallowed with it.
+  # The surface merge reports the nuclei labels as unmatched.
   expect_warning(
     prepared <- prepare_brain_meshes(
       atlas,
@@ -511,9 +502,6 @@ test_that("deep nuclei share the surface colour scale and legend", {
     class = "ggseg_unmatched_data"
   )
 
-  # One scale over both: the lobule holds the minimum and the nucleus the
-  # maximum, so they take the two ends of the palette rather than both
-  # taking its first colour.
   expect_identical(
     setdiff(unique(prepared$meshes[[1]]$colors), col2hex("darkgrey")),
     "#440154"
@@ -564,10 +552,7 @@ test_that("build_cerebellar_meshes flags flatmap meshes", {
 })
 
 test_that("check_ggseg_meshes requires the version, not just the package", {
-  # ggseg.meshes un-rotated its cortical axes in 0.0.1.9002 and this package
-  # dropped the matching rotation, so an older one renders the cortex rotated
-  # 90 degrees. The floor sits in Suggests, which install.packages() never
-  # resolves, so nothing else checks it.
+  # ggseg.meshes un-rotated its cortical axes in 0.0.1.9002.
   local_mocked_bindings(
     check_installed = function(pkg, reason = NULL, ..., version = NULL) {
       cli::cli_abort("{pkg} {version} {reason}")
@@ -690,8 +675,7 @@ test_that("one matched region does not paint the rest of the hemisphere", {
 })
 
 test_that("na_colour reaches the widget as hex, not an R colour name", {
-  # three.js knows the CSS keywords only, so "grey90" is left white there --
-  # invisible on a white page. 453 of R's 657 colour names are this form.
+  # three.js knows CSS keywords only, so "grey90" is left white.
   p <- ggseg3d(
     .data = data.frame(region = "precentral", p = 0.5),
     hemisphere = "left",
@@ -702,8 +686,6 @@ test_that("na_colour reaches the widget as hex, not an R colour name", {
   colours <- unique(p$x$meshes[[1]]$colors)
 
   expect_false("grey90" %in% colours)
-  # Generalises past this one name: 453 of R's 657 colour names are not CSS
-  # keywords, and any of them left raw renders white.
   expect_true(all(grepl("^#", colours)))
   expect_true("#E5E5E5" %in% colours)
 })

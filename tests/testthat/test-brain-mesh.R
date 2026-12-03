@@ -203,9 +203,6 @@ test_that("is_unified_atlas rejects pre-unification atlas objects", {
 })
 
 test_that("the formats predicates report the geometry each atlas carries", {
-  # ggseg3d used to carry its own `atlas_3d_components()`, which read the
-  # payload list directly because ggseg.formats had no way to ask. It has one
-  # now, so this pins the answers rather than the local implementation.
   components <- function(atlas) {
     c(
       vertices = ggseg.formats::has_atlas_vertices(atlas),
@@ -291,9 +288,7 @@ test_that("generate_tube_mesh errors on a radius of the wrong length", {
 })
 
 test_that("generate_tube_mesh survives a duplicated first point", {
-  # A duplicated leading point gives a zero first tangent, so the arbitrary
-  # cross product it seeds the initial normal with is also zero. Dividing by
-  # its ~0 norm put NaN in every tube vertex (ggsegverse/ggseg3d I6).
+  # A duplicated leading point gives a zero first tangent.
   centerline <- matrix(
     c(0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 1, 0),
     nrow = 4,
@@ -447,8 +442,6 @@ test_that("pial meshes use shared axis convention after normalization", {
   pial_lh <- resolve_brain_mesh("lh", "pial")
   infl_lh <- resolve_brain_mesh("lh", "inflated")
 
-  # Both surfaces should have LH medial edge at x = 0 and widest extent
-  # on the AP axis (y).
   expect_equal(max(pial_lh$vertices$x), 0, tolerance = 1e-6)
   expect_equal(max(infl_lh$vertices$x), 0, tolerance = 1e-6)
   expect_gt(
@@ -484,8 +477,7 @@ test_that("build_tract_meshes with mesh data (no centerlines)", {
 })
 
 test_that("a 0-based legacy tract mesh keeps every face index in range", {
-  # Same defect as the subcortical builder: the legacy mesh column was never
-  # normalised, so a 0-based mesh left with -1 in the index buffer.
+  # The legacy mesh column was never normalised.
   atlas_data <- data.frame(
     label = "tract_a",
     colour = "#FF0000",
@@ -625,8 +617,7 @@ test_that("build_centerline_data carries centerlines and tube defaults", {
 })
 
 test_that("face_index_base reads the published attribute over the data", {
-  # 1-based faces that happen to use no vertex 0 in `i`, the arrangement the
-  # old heuristic read as 1-based whatever the attribute said.
+  # 1-based faces using no vertex 0, which the old heuristic misread.
   mesh <- list(
     vertices = data.frame(x = 0:2, y = 0:2, z = 0:2),
     faces = data.frame(i = 1L, j = 2L, k = 3L)
@@ -634,7 +625,6 @@ test_that("face_index_base reads the published attribute over the data", {
 
   expect_identical(face_index_base(mesh), 1L)
 
-  # The attribute overrides the inference, in both directions.
   attr(mesh, "face_index_base") <- 0L
   expect_identical(face_index_base(mesh), 0L)
 
@@ -664,9 +654,7 @@ test_that("as_one_based_mesh leaves 1-based faces and shifts 0-based ones", {
 })
 
 test_that("a mesh without the attribute is valid input, not an error", {
-  # Third-party atlas packages are not bound by the core packages' mesh
-  # contract, so a mesh may legitimately publish no base at all. ggseg.formats
-  # meshes are 0-based with vertex 0 not necessarily in the `i` column.
+  # Third-party atlases are not bound by the mesh contract.
   mesh <- list(
     vertices = data.frame(x = 0:2, y = 0:2, z = 0:2),
     faces = data.frame(i = 1L, j = 0L, k = 2L)
@@ -688,15 +676,13 @@ test_that("a mesh without the attribute is valid input, not an error", {
 })
 
 test_that("the inferred base uses the whole index span, not just column i", {
-  # Every index above 0, but the span stops one short of the vertex count:
-  # 0-based with vertex 0 unused by this face.
+  # 0-based with vertex 0 unused.
   zero_based <- list(
     vertices = data.frame(x = 0:3, y = 0:3, z = 0:3),
     faces = data.frame(i = 1L, j = 2L, k = 3L)
   )
 
-  # The span is consistent with either base, so the guess is reported rather
-  # than applied silently -- it shifts every face if it is wrong.
+  # Consistent with either base, so the guess is reported not applied.
   expect_warning(
     expect_identical(infer_face_index_base(zero_based), 0L),
     class = "ggseg3d_guessed_face_base"
@@ -742,9 +728,7 @@ describe("warn_vertex_space_mismatch()", {
   })
 
   it("warns when indices address a denser surface than the mesh", {
-    # The damage this catches: an atlas built on fsaverage7 and drawn on
-    # fsaverage5 keeps only the indices below the mesh size, and those point
-    # at different anatomy in the two spaces.
+    # Guards an atlas built on fsaverage7 and drawn on fsaverage5.
     expect_warning(
       warn_vertex_space_mismatch(atlas_rows(0:999), 100, "inflated"),
       "do not fit"
@@ -785,9 +769,7 @@ describe("warn_vertex_space_mismatch()", {
 
 describe("label_by reaches the vertex-coloured paths", {
   it("labels cortical vertices by the column asked for", {
-    # This read atlas_data$region unconditionally, so label_by validated
-    # against the data and then changed nothing: both calls produced region
-    # names. The only test asserted the result was a ggseg3d.
+    # This read atlas_data$region unconditionally.
     by_label <- ggseg3d(hemisphere = "left", label_by = "label")
     by_region <- ggseg3d(hemisphere = "left", label_by = "region")
     labels <- function(p) {
@@ -808,12 +790,7 @@ describe("label_by reaches the vertex-coloured paths", {
 })
 
 describe("splitting boundary faces leaves the edges intact", {
-  # The regression this guards shipped in 2.1.2.9009 and survived two green CI
-  # runs: splitting faces at parcel borders leaves every face single-region, so
-  # find_boundary_edges() run afterwards returns nothing and every edge
-  # silently disappears. Both mesh paths had it; only the cortical one was
-  # caught. Asserting edges merely exist is not enough -- the split must not
-  # change them, and the indices must still address the original vertices.
+  # This regression shipped in 2.1.2.9009 and survived two green CI runs.
   it("finds the same cortical edges with the split on and off", {
     on <- prepare_brain_meshes(ggseg.formats::dk(), split_boundaries = TRUE)
     off <- prepare_brain_meshes(ggseg.formats::dk(), split_boundaries = FALSE)
@@ -845,9 +822,7 @@ describe("splitting boundary faces leaves the edges intact", {
 
 describe("edge_by reaches the boundary-edge computation", {
   it("groups edges by the column asked for, not by colour", {
-    # Replacing the grouping with a constant used to pass the whole suite:
-    # the tests asserted only that edgeColor was non-NULL, and that is a
-    # literal set whenever edge_by is supplied.
+    # Replacing the grouping with a constant used to pass the whole suite.
     with_edges <- ggseg3d(hemisphere = "left", edge_by = "lobe")
     without <- ggseg3d(hemisphere = "left")
     expect_gt(length(with_edges$x$meshes[[1]]$boundaryEdges), 0)

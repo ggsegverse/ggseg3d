@@ -193,9 +193,7 @@ test_that("additions can be chained", {
 })
 
 test_that("snapshot_brain() asks for webshot2 before it uses it", {
-  # webshot2 moved to Suggests: it pulls chromote and a headless browser for
-  # one function. The ask has to come before webshot2::webshot(), or the user
-  # meets a bare "there is no package" at the end of a render.
+  # webshot2 is a Suggests: it pulls chromote and a headless browser.
   local_mocked_bindings(
     check_installed = function(pkg, reason = NULL, ...) {
       cli::cli_abort("{pkg} {reason}")
