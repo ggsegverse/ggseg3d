@@ -18,9 +18,7 @@ apply_colour_palette <- function(
 ) {
   check_na_alpha(na_alpha)
 
-  # three.js knows the CSS keywords only, and 453 of R's 657 colour names are
-  # not among them: it warns and draws white, which on a white page is
-  # invisible.
+  # three.js knows CSS keywords only; 453 of R's 657 names are not.
   na_colour <- col2hex(na_colour)
 
   pal_colours <- get_palette(palette)
@@ -31,7 +29,6 @@ apply_colour_palette <- function(
   data_max <- NA
 
   if (is_numeric && all(is.na(atlas_data[[colour]]))) {
-    # No region matched, so there is no range to map and nothing to legend.
     atlas_data$new_col <- NA_character_
     fill <- "new_col"
   } else if (is_numeric) {
@@ -39,10 +36,7 @@ apply_colour_palette <- function(
     data_max <- max(atlas_data[[colour]], na.rm = TRUE)
 
     if (data_min == data_max) {
-      # One distinct value, so there is no gradient to map it onto. With a
-      # NAMED palette that value can still sit outside the declared range, and
-      # painting it the palette's first colour claims it IS the minimum --
-      # worse than admitting the value is unmapped.
+      # One distinct value: no gradient, but a named palette can still map it.
       pal_range <- range(pal_colours$values)
       in_range <- is.null(names(palette)) ||
         (data_min >= pal_range[1] && data_min <= pal_range[2])
@@ -107,8 +101,7 @@ apply_colour_palette <- function(
 }
 
 
-# na_alpha reaches the renderer as a material opacity or a vertex alpha, both
-# of which clamp silently, so a nonsense value would be invisible.
+# na_alpha clamps silently in the renderer, so clamp it here.
 check_na_alpha <- function(na_alpha, call = rlang::caller_env()) {
   valid <- is.numeric(na_alpha) &&
     length(na_alpha) == 1 &&
@@ -125,9 +118,7 @@ check_na_alpha <- function(na_alpha, call = rlang::caller_env()) {
 }
 
 
-# A named palette narrower than the data maps the values outside it to NA,
-# which reaches the renderer as na_colour -- the same drawing as a region
-# with no data at all.
+# A palette narrower than the data maps the rest to NA.
 warn_outside_palette <- function(values, colours, pal_values) {
   outside <- sum(!is.na(values) & is.na(colours))
   if (outside == 0) {

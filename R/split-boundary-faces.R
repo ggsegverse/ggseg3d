@@ -47,8 +47,7 @@ split_boundary_faces <- function(vertices, faces, labels) {
 
   corner <- function(rows, pos) tri[cbind(rows, pos)]
 
-  # In a two-region face one vertex stands alone; it is the one the pair that
-  # agrees does not contain, so the matching pair names it.
+  # The lone vertex is the one the agreeing pair does not contain.
   t2 <- which(two)
   odd_pos <- rep(NA_integer_, length(t2))
   odd_pos[same_ab[t2]] <- 3L
@@ -99,8 +98,6 @@ split_boundary_faces <- function(vertices, faces, labels) {
   mid_lab <- req_lab[first]
   mid_index <- n_v + match(edge_key, unique_key)
 
-  # One centroid per region meeting in a three-region face: three distinct
-  # points at the same place, one for each side to own.
   ctr_v <- unlist(lapply(sides, function(s) s$v))
   ctr_face <- rep(t3, 3)
   n_mid <- length(unique_key)

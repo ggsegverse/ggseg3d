@@ -82,9 +82,7 @@ ggsegray <- function(
   }
   rlang::check_installed("rgl", reason = "to render 3D brain scenes with rgl")
 
-  # Upgraded before the 3D question is asked, so a pre-3.0.0 tagged list or an
-  # older-schema atlas reaches the renderer in the current representation, and
-  # a structurally broken one is named as such rather than as missing 3D data.
+  # Upgraded first: a pre-3.0.0 tagged list would reach the 3D question.
   atlas <- ggseg.formats::as_ggseg_atlas(atlas)
 
   if (!is_unified_atlas(atlas)) {
