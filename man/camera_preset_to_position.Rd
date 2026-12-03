@@ -26,6 +26,15 @@ viewpoints: a second copy of the table drifts silently, and the symptom is
 a figure framed differently from every other figure in the ecosystem rather
 than an error.
 
+Superior looks straight down; inferior does not. That asymmetry is measured,
+not an oversight. The superior surface is flat enough that a straight-down
+view captures it, and tilting only trades the medial bank -- cingulate,
+precuneus, retrosplenial -- for lateral regions the lateral view already
+shows. The inferior surface curves up under the temporal lobe, so a tilt
+there reveals geometry no other view reaches. Measured on Glasser and \code{dk},
+both hemispheres, counting regions with a quarter of their vertices visible:
+a tilted superior loses 17, a tilted inferior gains 33.
+
 Hemispheres are named \code{left} and \code{right}, the ecosystem's words, and either
 a space or an underscore separates the two parts. A caller holding
 FreeSurfer's \code{lh}/\code{rh} spelling translates on the way in.

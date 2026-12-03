@@ -3,7 +3,7 @@ test_that("camera_preset_to_position returns correct vectors", {
   expect_identical(camera_preset_to_position("right lateral"), c(350, 0, 0))
   expect_identical(camera_preset_to_position("left medial"), c(350, 0, 0))
   expect_identical(camera_preset_to_position("right medial"), c(-350, 0, 0))
-  expect_identical(camera_preset_to_position("left superior"), c(-120, 0, 330))
+  expect_identical(camera_preset_to_position("left superior"), c(0, 0, 350))
   expect_identical(camera_preset_to_position("right inferior"), c(120, 0, -330))
   expect_identical(camera_preset_to_position("left anterior"), c(-120, 330, 0))
   expect_identical(

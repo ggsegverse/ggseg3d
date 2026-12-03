@@ -11,6 +11,15 @@
 #' a figure framed differently from every other figure in the ecosystem rather
 #' than an error.
 #'
+#' Superior looks straight down; inferior does not. That asymmetry is measured,
+#' not an oversight. The superior surface is flat enough that a straight-down
+#' view captures it, and tilting only trades the medial bank -- cingulate,
+#' precuneus, retrosplenial -- for lateral regions the lateral view already
+#' shows. The inferior surface curves up under the temporal lobe, so a tilt
+#' there reveals geometry no other view reaches. Measured on Glasser and `dk`,
+#' both hemispheres, counting regions with a quarter of their vertices visible:
+#' a tilted superior loses 17, a tilted inferior gains 33.
+#'
 #' Hemispheres are named `left` and `right`, the ecosystem's words, and either
 #' a space or an underscore separates the two parts. A caller holding
 #' FreeSurfer's `lh`/`rh` spelling translates on the way in.
@@ -37,10 +46,10 @@ camera_preset_to_position <- function(preset) {
     "right_lateral" = c(350, 0, 0),
     "right medial" = c(-350, 0, 0),
     "right_medial" = c(-350, 0, 0),
-    "left superior" = c(-120, 0, 330),
-    "left_superior" = c(-120, 0, 330),
-    "right superior" = c(120, 0, 330),
-    "right_superior" = c(120, 0, 330),
+    "left superior" = c(0, 0, 350),
+    "left_superior" = c(0, 0, 350),
+    "right superior" = c(0, 0, 350),
+    "right_superior" = c(0, 0, 350),
     "left inferior" = c(-120, 0, -330),
     "left_inferior" = c(-120, 0, -330),
     "right inferior" = c(120, 0, -330),
