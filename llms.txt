@@ -122,6 +122,8 @@ Pipe-friendly functions to modify the 3D widget
   : Set hemisphere positioning mode
 - [`snapshot_brain()`](https://ggsegverse.github.io/ggseg3d/reference/snapshot_brain.md)
   : Save ggseg3d widget as image
+- [`camera_preset_to_position()`](https://ggsegverse.github.io/ggseg3d/reference/camera_preset_to_position.md)
+  : The camera positions the viewers use
 
 ## Mesh Utilities
 

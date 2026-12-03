@@ -2,6 +2,25 @@
 
 ## ggseg3d (development version)
 
+- [`camera_preset_to_position()`](https://ggsegverse.github.io/ggseg3d/reference/camera_preset_to_position.md)
+  is exported. The named viewpoints were an internal of this package and
+  a second copy of the table in ggseg.extra’s snapshot pipeline; when a
+  copy drifts the brain is framed differently and nothing reports it.
+
+- The `superior` viewpoints now look straight down, `c(0, 0, 350)`,
+  instead of leaning 20 degrees toward the hemisphere being shown. The
+  lean cost regions rather than revealing them: it hid the medial bank,
+  where cingulate, precuneus and retrosplenial areas sit, to show
+  lateral areas the `lateral` view already draws. Measured on Glasser
+  and `dk` across both hemispheres, counting regions with a quarter of
+  their vertices visible, the lean loses
+
+  17. `inferior` keeps its lean, which on the same measure gains 33,
+      because the underside of the temporal lobe curves away from a
+      straight-down view. A figure using `superior` will be framed
+      differently, and an atlas rebuilt with a superior view will carry
+      different 2D geometry.
+
 - Tract tubes no longer render as `NaN` vertices when a centerline
   repeats its first point, and a `radius` of the wrong length now errors
   instead of being recycled silently.
