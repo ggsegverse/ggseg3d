@@ -287,3 +287,129 @@ describe("the rgl path", {
     rgl::close3d()
   })
 })
+
+
+describe("space_mismatch_defect()", {
+  it("passes when neither side carries coordinates of its own", {
+    # A cortical atlas is indices into a surface this package supplies, so
+    # its position is the surface's business, not the atlas's.
+    expect_null(space_mismatch_defect(NULL, NULL))
+    expect_null(space_mismatch_defect(
+      NULL,
+      list(space = "mni305", atlas = "a")
+    ))
+    expect_null(space_mismatch_defect(
+      list(space = "mni305", atlas = "a"),
+      NULL
+    ))
+  })
+
+  it("passes when both declare the same space", {
+    expect_null(space_mismatch_defect(
+      list(space = "mni305", atlas = "aseg"),
+      list(space = "mni305", atlas = "tracula")
+    ))
+  })
+
+  it("refuses when the declared spaces differ, naming both", {
+    defect <- space_mismatch_defect(
+      list(space = "mni305", atlas = "aseg"),
+      list(space = "mni152", atlas = "tracula")
+    )
+
+    expect_false(is.null(defect))
+    expect_match(cli::ansi_strip(defect[[1]]), "aseg")
+    expect_match(cli::ansi_strip(defect[[1]]), "mni152")
+  })
+
+  it("refuses when either space is unrecorded", {
+    defect <- space_mismatch_defect(
+      list(space = NULL, atlas = "aseg"),
+      list(space = "mni305", atlas = "tracula")
+    )
+
+    expect_false(is.null(defect))
+    expect_match(
+      cli::ansi_strip(defect[[1]]),
+      "do(es)? not record",
+      perl = TRUE
+    )
+  })
+})
+
+
+describe("add_atlas() space handling", {
+  it("skips a mesh atlas whose space cannot be compared with the host's", {
+    # Both carry coordinates and neither records a space, so they cannot be
+    # known to line up -- aseg is MNI305 and tracula was built in MNI152.
+    p <- ggseg3d(atlas = aseg())
+    before <- length(p$x$meshes)
+
+    expect_warning(
+      result <- add_atlas(p, tracula()),
+      "do not record which coordinate space"
+    )
+    expect_identical(length(result$x$meshes), before)
+  })
+
+  it("adds a mesh atlas to a surface-drawn host without complaint", {
+    # The documented combination: a cortical host is positioned by the
+    # surface, so there is no atlas-to-atlas comparison to make.
+    p <- ggseg3d(atlas = dk(), hemisphere = "left")
+    before <- length(p$x$meshes)
+
+    expect_no_warning(result <- add_atlas(p, aseg()))
+    expect_gt(length(result$x$meshes), before)
+  })
+})
+
+
+describe("add_glassbrain() fitting", {
+  it("fits an inflated surface onto the anatomical extent for a mesh host", {
+    # Raw, an inflated surface runs -108 to 108 in y against a real brain's
+    # -103 to 66, so it swallows a mesh atlas off-centre.
+    p <- ggseg3d(atlas = aseg()) |> add_glassbrain(surface = "inflated")
+
+    glass <- Filter(function(m) grepl("^glass brain", m$name), p$x$meshes)
+    y <- range(unlist(lapply(glass, function(e) e$vertices$y)))
+
+    expect_equal(y, anatomical_extent()$y, tolerance = 1e-6)
+  })
+
+  it("leaves it alone for a host that carries no coordinates", {
+    # A cortical atlas is drawn on the surface, so there is nothing to line
+    # the glass brain up with and no reason to move it.
+    p <- ggseg3d(atlas = dk(), hemisphere = "left") |>
+      add_glassbrain(surface = "inflated")
+
+    glass <- Filter(function(m) grepl("^glass brain", m$name), p$x$meshes)
+    y <- range(unlist(lapply(glass, function(e) e$vertices$y)))
+
+    expect_gt(diff(y), diff(anatomical_extent()$y))
+  })
+
+  it("honours an explicit fit = FALSE on a mesh host", {
+    p <- ggseg3d(atlas = aseg()) |>
+      add_glassbrain(surface = "inflated", fit = FALSE)
+
+    glass <- Filter(function(m) grepl("^glass brain", m$name), p$x$meshes)
+    y <- range(unlist(lapply(glass, function(e) e$vertices$y)))
+
+    expect_gt(diff(y), diff(anatomical_extent()$y))
+  })
+
+  it("never moves an anatomical surface", {
+    skip_if_not_installed("ggseg.meshes")
+    # white is real anatomy and already lines up; fitting it would be the bug.
+    white <- ggseg.meshes::get_cortical_mesh("lh", "white")
+    expected <- range(as.data.frame(white$vertices)[, 2])
+
+    p <- ggseg3d(atlas = aseg()) |>
+      add_glassbrain(hemisphere = "left", surface = "white")
+
+    glass <- Filter(function(m) grepl("^glass brain", m$name), p$x$meshes)
+    y <- range(unlist(lapply(glass, function(e) e$vertices$y)))
+
+    expect_equal(y, expected, tolerance = 1e-6)
+  })
+})

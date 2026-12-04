@@ -1,5 +1,12 @@
 # ggseg3d (development version)
 
+- `add_atlas()` refuses two atlases whose coordinates cannot be known to line
+  up, instead of drawing one of them in the wrong place. A host drawn on a
+  surface this package supplies is unaffected, since the surface positions it.
+- `add_glassbrain()` scales an inflated shell onto the extent a real cortex
+  occupies when the plot it joins carries coordinates of its own. Raw, an
+  inflated surface is 47 mm too long front to back and sits off-centre around
+  a mesh atlas. `fit = FALSE` restores it; anatomical surfaces never move.
 - `camera_preset_to_position()` is exported. The named viewpoints were an
   internal of this package and a second copy of the table in ggseg.extra's
   snapshot pipeline; when a copy drifts the brain is framed differently and

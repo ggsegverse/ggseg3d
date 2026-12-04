@@ -187,6 +187,13 @@ add_atlas <- function(p, atlas, ...) {
     ))
     return(p)
   }
+  if (!is_rgl) {
+    defect <- space_mismatch_defect(p$x$space, atlas_coordinate_space(atlas))
+    if (!is.null(defect)) {
+      cli::cli_warn(defect)
+      return(p)
+    }
+  }
 
   if (is_rgl) {
     lapply(entries, function(entry) {
@@ -407,6 +414,68 @@ recycle_markers <- function(value, n, arg, call = rlang::caller_env()) {
 #' @noRd
 any_flatmap <- function(meshes) {
   any(vapply(meshes, function(m) isTRUE(m$isFlatmap), logical(1)))
+}
+
+
+#' The space an atlas's own coordinates are in, or NULL if it has none
+#'
+#' Only meshes and centerlines are coordinates the atlas itself carries. A
+#' cortical atlas, and a cerebellar atlas's flatmap half, are vertex indices
+#' into a surface this package supplies, so their position comes from that
+#' surface and not from the atlas.
+#' @noRd
+atlas_coordinate_space <- function(atlas) {
+  carries <- ggseg.formats::has_atlas_meshes(atlas) ||
+    ggseg.formats::has_atlas_centerlines(atlas)
+  if (!carries) {
+    return(NULL)
+  }
+  list(space = ggseg.formats::atlas_space(atlas), atlas = atlas@atlas)
+}
+
+
+#' Why two atlases' coordinates cannot be drawn together, or NULL if they can
+#'
+#' Checked only between atlases that carry coordinates of their own: one drawn
+#' on a surface this package supplies is positioned by that surface, which is
+#' the renderer's business and not a property of the atlas.
+#' @noRd
+space_mismatch_defect <- function(host, added) {
+  if (is.null(host) || is.null(added)) {
+    return(NULL)
+  }
+  # Formatted here rather than returned as a template: cli interpolates in
+  # the frame that raises the condition, where these locals do not exist.
+  if (is.null(host$space) || is.null(added$space)) {
+    # nolint start: object_usage_linter.
+    unknown <- c(
+      if (is.null(host$space)) host$atlas,
+      if (is.null(added$space)) added$atlas
+    )
+    # nolint end
+    return(c(
+      cli::format_inline(
+        "Skipping atlas: {.val {unknown}} {?does/do} not record which
+         coordinate space {?its/their} geometry is in."
+      ),
+      "i" = cli::format_inline(
+        "Without it the two cannot be known to line up. Rebuild the atlas
+         with a current ggseg.extra, which records the space."
+      )
+    ))
+  }
+  if (!identical(host$space, added$space)) {
+    return(c(
+      cli::format_inline(
+        "Skipping atlas: {.val {host$atlas}} is in {.val {host$space}} and
+         {.val {added$atlas}} is in {.val {added$space}}."
+      ),
+      "i" = cli::format_inline(
+        "Combining them would draw one of the two in the wrong place."
+      )
+    ))
+  }
+  NULL
 }
 
 

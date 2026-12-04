@@ -140,8 +140,8 @@
       print(widget_summary(p), row.names = FALSE)
     Output
                     name n_vertices n_faces x_min x_max  y_min y_max z_min z_max
-        glass brain left      10242   20480 -83.0   0.0 -108.0 108.0 -72.9  73.0
-       glass brain right      10242   20480   0.0  81.8 -107.7 107.7 -73.3  73.3
+        glass brain left      10242   20480 -66.7   0.0 -102.7  66.0 -44.2  76.2
+       glass brain right      10242   20480   0.0  65.7 -102.5  65.8 -44.5  76.5
        cerebellum cortex      10618   21228 -52.9   1.0  -92.8 -33.1 -63.8  -2.3
                 thalamus       1864    3724 -26.4  -0.4  -36.8  -2.2  -6.7  16.8
                  caudate       1512    3028 -21.3  -6.4  -23.0  24.4  -8.9  23.4
