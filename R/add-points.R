@@ -434,6 +434,23 @@ atlas_coordinate_space <- function(atlas) {
 }
 
 
+#' The first line of the warning for atlases that record no space
+#'
+#' A function rather than an inline string so the vector it interpolates is
+#' an argument: a local used only inside a cli template looks unused to
+#' `object_usage_linter`, and naming that linter in a `# nolint` is not
+#' portable -- the org's good-practice job runs lintr's defaults rather than
+#' the package's `.lintr`, and errors on a directive naming a linter it has
+#' not activated.
+#' @noRd
+unrecorded_space_message <- function(unknown) {
+  cli::format_inline(
+    "Skipping atlas: {.val {unknown}} {?does/do} not record which
+     coordinate space {?its/their} geometry is in."
+  )
+}
+
+
 #' Why two atlases' coordinates cannot be drawn together, or NULL if they can
 #'
 #' Checked only between atlases that carry coordinates of their own: one drawn
@@ -447,17 +464,11 @@ space_mismatch_defect <- function(host, added) {
   # Formatted here rather than returned as a template: cli interpolates in
   # the frame that raises the condition, where these locals do not exist.
   if (is.null(host$space) || is.null(added$space)) {
-    # nolint start: object_usage_linter.
-    unknown <- c(
-      if (is.null(host$space)) host$atlas,
-      if (is.null(added$space)) added$atlas
-    )
-    # nolint end
     return(c(
-      cli::format_inline(
-        "Skipping atlas: {.val {unknown}} {?does/do} not record which
-         coordinate space {?its/their} geometry is in."
-      ),
+      unrecorded_space_message(c(
+        if (is.null(host$space)) host$atlas,
+        if (is.null(added$space)) added$atlas
+      )),
       "i" = cli::format_inline(
         "Without it the two cannot be known to line up. Rebuild the atlas
          with a current ggseg.extra, which records the space."
