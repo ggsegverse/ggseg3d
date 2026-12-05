@@ -119,8 +119,9 @@ and
 [`mni_to_mesh()`](https://ggsegverse.github.io/ggseg3d/reference/mesh_to_mni.md)
 for getting there from MNI.
 [`add_atlas()`](https://ggsegverse.github.io/ggseg3d/reference/add_atlas.md)
-draws a second atlas into the same scene. The [“Placing points and
-combining
+draws a second atlas into the same scene, and refuses the pair when
+their coordinates cannot be known to agree rather than drawing one of
+them in the wrong place. The [“Placing points and combining
 atlases”](https://ggsegverse.github.io/ggseg3d/articles/point-placement.html)
 article covers both, and why the surface you plot on decides whether
 measured coordinates land where they should.

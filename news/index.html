@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9021</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9022</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
-<ul><li><p><code><a href="../reference/camera_preset_to_position.html">camera_preset_to_position()</a></code> is exported. The named viewpoints were an internal of this package and a second copy of the table in ggseg.extra’s snapshot pipeline; when a copy drifts the brain is framed differently and nothing reports it.</p></li>
+<ul><li><p><code><a href="../reference/add_atlas.html">add_atlas()</a></code> refuses two atlases whose coordinates cannot be known to line up, instead of drawing one of them in the wrong place. A host drawn on a surface this package supplies is unaffected, since the surface positions it.</p></li>
+<li><p><code><a href="../reference/add_glassbrain.html">add_glassbrain()</a></code> scales an inflated shell onto the extent a real cortex occupies when the plot it joins carries coordinates of its own. Raw, an inflated surface is 47 mm too long front to back and sits off-centre around a mesh atlas. <code>fit = FALSE</code> restores it; anatomical surfaces never move.</p></li>
+<li><p><code><a href="../reference/camera_preset_to_position.html">camera_preset_to_position()</a></code> is exported. The named viewpoints were an internal of this package and a second copy of the table in ggseg.extra’s snapshot pipeline; when a copy drifts the brain is framed differently and nothing reports it.</p></li>
 <li>
 <p>The <code>superior</code> viewpoints now look straight down, <code>c(0, 0, 350)</code>, instead of leaning 20 degrees toward the hemisphere being shown. The lean cost regions rather than revealing them: it hid the medial bank, where cingulate, precuneus and retrosplenial areas sit, to show lateral areas the <code>lateral</code> view already draws. Measured on Glasser and <code>dk</code> across both hemispheres, counting regions with a quarter of their vertices visible, the lean loses</p>
 <ol start="17" style="list-style-type: decimal"><li>
