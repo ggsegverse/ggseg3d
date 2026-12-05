@@ -10,7 +10,8 @@ add_glassbrain(
   surface = "inflated",
   colour = "#CCCCCC",
   opacity = 0.3,
-  brain_meshes = NULL
+  brain_meshes = NULL,
+  fit = NULL
 )
 }
 \arguments{
@@ -29,6 +30,15 @@ add_glassbrain(
 
 \item{brain_meshes}{Optional user-supplied mesh data. Passed through to
 \code{\link[ggseg.formats:get_brain_mesh]{ggseg.formats::get_brain_mesh()}} for format details.}
+
+\item{fit}{Whether to scale an \code{"inflated"} glass brain onto the extent a
+real cortex occupies. \code{NULL}, the default, fits it when the plot it is
+joining carries anatomical coordinates of its own -- a mesh or centerline
+atlas -- and leaves it alone otherwise. An inflated surface has no
+anatomical position, so drawn raw around a mesh atlas it sits off-centre
+and 47 mm too long front to back. Ignored for anatomical surfaces, which
+are never moved, and for \code{ggsegray} objects, whose contents cannot be
+inspected.}
 }
 \value{
 The input object (modified), for piping.

@@ -11,6 +11,14 @@
 #'   `"right"`, or both. `"lh"` and `"rh"` are accepted as well.
 #' @param colour Character. Colour for the glass brain surface (hex or named).
 #' @param opacity Numeric. Transparency of the glass brain (0-1).
+#' @param fit Whether to scale an `"inflated"` glass brain onto the extent a
+#'   real cortex occupies. `NULL`, the default, fits it when the plot it is
+#'   joining carries anatomical coordinates of its own -- a mesh or centerline
+#'   atlas -- and leaves it alone otherwise. An inflated surface has no
+#'   anatomical position, so drawn raw around a mesh atlas it sits off-centre
+#'   and 47 mm too long front to back. Ignored for anatomical surfaces, which
+#'   are never moved, and for `ggsegray` objects, whose contents cannot be
+#'   inspected.
 #' @inheritParams resolve_brain_mesh
 #'
 #' @return The input object (modified), for piping.
@@ -34,7 +42,8 @@ add_glassbrain <- function(
   surface = "inflated",
   colour = "#CCCCCC",
   opacity = 0.3,
-  brain_meshes = NULL
+  brain_meshes = NULL,
+  fit = NULL
 ) {
   is_rgl <- inherits(p, "ggsegray")
 
@@ -42,6 +51,7 @@ add_glassbrain <- function(
     check_ggsegray(p)
   } else {
     check_ggseg3d(p)
+    fit <- fit %||% !is.null(p$x$space)
     existing <- p$x$meshes %||% list()
     if (any(vapply(existing, function(m) isTRUE(m$isFlatmap), logical(1)))) {
       cli::cli_warn(c(
@@ -81,6 +91,10 @@ add_glassbrain <- function(
     )
   })
   entries <- Filter(Negate(is.null), entries)
+
+  if (!is_rgl && isTRUE(fit) && is_inflated_surface(surface)) {
+    entries <- fit_to_anatomical_extent(entries)
+  }
 
   if (is_rgl) {
     lapply(entries, function(entry) {
@@ -505,3 +519,76 @@ snapshot_brain <- function(
   invisible(file)
 }
 # nocov end
+
+#' Is this surface one with no anatomical position?
+#'
+#' Inflation moves every vertex, so an inflated surface describes no position
+#' in a brain. It is also the only such surface this package draws -- pial,
+#' white and the rest keep the anatomy they were measured from.
+#' @noRd
+is_inflated_surface <- function(surface) {
+  identical(surface, "inflated")
+}
+
+
+#' Extent a real cortical surface occupies, in millimetres
+#'
+#' Both hemispheres of fsaverage5's white surface, which is a fixed template:
+#' the same mesh in every FreeSurfer release, so this cannot drift. Measured
+#' once rather than read at draw time, which would make a display convenience
+#' depend on `ggseg.meshes` being installed.
+#' @noRd
+anatomical_extent <- function() {
+  list(
+    x = c(-65.6492, 66.7748),
+    y = c(-102.7059, 66.0226),
+    z = c(-44.4652, 76.5374)
+  )
+}
+
+
+#' Scale an inflated glass brain onto the extent anatomy occupies
+#'
+#' An inflated surface is 216 mm front to back against a real 169 mm, and
+#' reaches 42 mm further forward than any white-surface vertex, so drawn
+#' around a mesh atlas it swallows the anatomy off-centre. Per axis, because
+#' inflation does not distort the three evenly.
+#'
+#' This is positioning for display, which is the renderer's business and not
+#' a property of any mesh -- nothing here is written back into an atlas, and
+#' an anatomical surface is never touched.
+#' @noRd
+fit_to_anatomical_extent <- function(entries) {
+  if (length(entries) == 0L) {
+    return(entries)
+  }
+  axes <- c("x", "y", "z")
+  target <- anatomical_extent()
+  source <- lapply(axes, function(axis) {
+    range(unlist(lapply(entries, function(e) e$vertices[[axis]])))
+  })
+  names(source) <- axes
+
+  for (axis in axes) {
+    from <- source[[axis]]
+    to <- target[[axis]]
+    if (diff(from) == 0) {
+      next
+    }
+    scale <- diff(to) / diff(from)
+    entries <- lapply(entries, function(e) {
+      value <- e$vertices[[axis]]
+      # x scales about the origin rather than onto the target box, so the
+      # midline stays at zero and a hemisphere cannot drift across it.
+      # Mapping the box instead moved it 1.1 mm, which is invisible but puts
+      # part of the left hemisphere at positive x.
+      e$vertices[[axis]] <- if (identical(axis, "x")) {
+        value * scale
+      } else {
+        (value - from[1]) * scale + to[1]
+      }
+      e
+    })
+  }
+  entries
+}

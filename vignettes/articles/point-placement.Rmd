@@ -167,11 +167,19 @@ ggseg3d(atlas = aseg()) |>
 
 ![The same subcortical structures seen through a faint translucent cortical shell, with the cerebellum extending past the shell at the lower left.](img/pp-glass.png "Subcortical structures under a glass brain")
 
-Two things to know.
+Three things to know.
 
-The atlases are **not registered against each other**.
-They line up because the ggsegverse atlases share an anatomical frame, not because `add_atlas()` reconciles them.
-If you bring your own atlas from elsewhere, check that it agrees before trusting the overlap.
+`add_atlas()` **checks that the two agree, and refuses when they cannot be known to**.
+Every atlas that carries coordinates of its own — a subcortical atlas's meshes, a volume-built cerebellar atlas's deep nuclei, a tract atlas's centerlines — records which space those coordinates are in, readable with `ggseg.formats::atlas_space()`.
+Two atlases in different spaces, or either one not saying, are skipped with a warning rather than drawn one of them in the wrong place.
+
+This is newer than it sounds, and it was not always true.
+Tract atlases used to be translated onto their own collective centroid during the build, with the offset discarded, so a tract atlas had a frame all of its own — `tracula` sat about 14 mm from where `aseg` put the same anatomy, and nothing could detect it.
+The pipelines now bring coordinates into MNI305 and say so.
+An atlas built before that says nothing, so `add_atlas()` declines it; rebuild it with a current `ggseg.extra` to get the declaration.
+
+What is **not** checked is the surface you draw on.
+A cortical atlas is vertex indices into a surface this package supplies, so its position comes from that surface, and whether that surface means anything anatomically is your choice — see the next section.
 
 And the legend describes the atlas the plot was built from, not the one added.
 If the second atlas needs a readable legend, build the plot from that one and add the other.
@@ -179,8 +187,16 @@ If the second atlas needs a readable legend, build the plot from that one and ad
 ## Why the cerebellum sticks out
 
 In the picture above the cerebellum extends past the glass brain.
-That is anatomically right — the cerebellum is not inside the cerebral cortex — but the default glass brain is the *inflated* surface, which is larger and rounder than any real brain.
-For judging whether something sits inside the cortex, use an anatomical shell:
+That is anatomically right — the cerebellum is not inside the cerebral cortex.
+
+The shell itself needs a word, though.
+The default glass brain is the *inflated* surface, and inflation moves every vertex: raw, it runs 216 mm front to back against a real brain's 169 mm, and reaches 42 mm further forward than any white-surface vertex.
+Drawn around a mesh atlas it would swallow the anatomy off-centre, so `add_glassbrain()` scales it onto the extent a real cortex occupies whenever the plot it joins carries coordinates of its own.
+The midline is left where it is, so a hemisphere cannot drift across it, and an anatomical surface is never moved.
+
+That makes the inflated shell a sensible *envelope* — it shows roughly where the brain ends — but it is a display convenience, not geometry.
+It is scaled differently along each axis and it is still an inflated surface.
+For judging whether something really sits inside the cortex, use an anatomical shell, which is drawn exactly where it was measured:
 
 ```{r}
 #| label: pp-white-shell
@@ -189,10 +205,15 @@ ggseg3d(atlas = aseg()) |>
   add_glassbrain(surface = "white", opacity = 0.15)
 ```
 
+`fit = FALSE` brings the raw inflated surface back, if you want to see what it does unaided.
+
 ## In short
 
 - Measured coordinates belong on `"pial"` or `"white"`, never `"inflated"`.
 - `mni_to_mesh()` gets you there from MNI305 or MNI152.
 - A peak coordinate sits *inside* the cortex; project it to the surface, or
   enlarge the marker, if you expect to see it.
-- `add_atlas()` composes atlases that already share a frame; it does not create one.
+- `add_atlas()` composes atlases that agree on a space, and refuses the rest;
+  it does not register one atlas onto another.
+- An inflated glass brain is fitted to the anatomy as an envelope. Judge
+  containment against `"white"` or `"pial"`.

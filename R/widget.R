@@ -8,7 +8,7 @@
 #' @return An htmlwidget object of class "ggseg3d"
 #' @keywords internal
 #' @noRd
-create_ggseg3d_widget <- function(meshes, legend_data) {
+create_ggseg3d_widget <- function(meshes, legend_data, space = NULL) {
   options <- list(
     camera = "right lateral",
     showLegend = TRUE,
@@ -18,7 +18,10 @@ create_ggseg3d_widget <- function(meshes, legend_data) {
   x <- list(
     meshes = meshes,
     options = options,
-    colorbar = legend_data
+    colorbar = legend_data,
+    # Kept so add_atlas() can tell whether a second atlas's coordinates mean
+    # the same thing; NULL when the host carries no coordinates of its own.
+    space = space
   )
 
   htmlwidgets::createWidget(

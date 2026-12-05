@@ -117,7 +117,11 @@ ggseg3d <- function(
     ...
   )
 
-  create_ggseg3d_widget(prepared$meshes, prepared$legend_data)
+  create_ggseg3d_widget(
+    prepared$meshes,
+    prepared$legend_data,
+    space = atlas_coordinate_space(atlas)
+  )
 }
 
 
