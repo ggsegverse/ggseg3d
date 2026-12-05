@@ -349,7 +349,7 @@ describe("add_atlas() space handling", {
       result <- add_atlas(p, tracula()),
       "do not record which coordinate space"
     )
-    expect_identical(length(result$x$meshes), before)
+    expect_length(result$x$meshes, before)
   })
 
   it("adds a mesh atlas to a surface-drawn host without complaint", {
