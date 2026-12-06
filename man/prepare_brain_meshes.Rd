@@ -22,6 +22,7 @@
   edge_by = NULL,
   brain_meshes = NULL,
   split_boundaries = TRUE,
+  fun = mean,
   ...
 )
 
@@ -34,6 +35,7 @@
   palette = NULL,
   na_colour = "darkgrey",
   na_alpha = 1,
+  fun = mean,
   ...
 )
 
@@ -48,6 +50,7 @@
   na_alpha = 1,
   surface_opacity = NULL,
   split_boundaries = TRUE,
+  fun = mean,
   ...
 )
 
@@ -63,6 +66,7 @@
   tract_color = c("palette", "orientation"),
   tube_radius = 2,
   tube_segments = 10,
+  fun = mean,
   ...
 )
 
@@ -111,6 +115,15 @@ straddling a border are cut along the crossed edges' midpoints, which
 removes the roughly one-triangle-wide fringe along every border -- about
 3 mm on an fsaverage5 surface. It costs around half the vertices again on
 the surfaces it touches; set \code{FALSE} for the smaller widget.}
+
+\item{fun}{Function used to combine multiple \code{.data} rows that map to the
+same atlas region. Defaults to \code{\link[=mean]{mean()}}, matching
+\code{\link[ggseg:geom_brain]{ggseg::geom_brain()}}, so the same data gives the same value in 2D and
+in 3D. Any function reducing a vector to a single value works (e.g.
+\code{\link[=median]{median()}}, \code{\link[=max]{max()}}). It applies to numeric columns only; non-numeric
+ones take the first value of the group. \code{NA} values propagate: pass
+\code{fun = function(x) mean(x, na.rm = TRUE)} to drop them instead of
+drawing the whole region in \code{na_colour}.}
 
 \item{...}{Type-specific arguments passed to methods}
 

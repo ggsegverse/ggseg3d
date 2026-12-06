@@ -84,25 +84,18 @@ drop_duplicate_labels <- function(atlas_data) {
 #'
 #' @param atlas A ggseg_atlas object
 #' @param .data Optional user data to merge
+#' @param fun Function reducing each region's numeric values to one value
 #'
 #' @return Prepared data frame with hemi, region, label, colour, and vertices
 #' @keywords internal
 #' @noRd
-prepare_atlas_data <- function(atlas, .data) {
+prepare_atlas_data <- function(atlas, .data, fun = mean) {
   atlas_data <- with_plot_colours(
     atlas,
     ggseg.formats::atlas_vertices(atlas)
   )
 
-  if (!is.null(.data)) {
-    atlas_data <- ggseg.formats::join_atlas_data(
-      .data,
-      atlas_data,
-      arg = ".data"
-    )
-  }
-
-  atlas_data
+  join_user_data(atlas_data, .data, fun)
 }
 
 
@@ -114,28 +107,59 @@ prepare_atlas_data <- function(atlas, .data) {
 #'
 #' @param atlas A mesh-based ggseg_atlas object
 #' @param .data Optional user data to merge
+#' @param fun Function reducing each region's numeric values to one value
 #'
 #' @return Prepared data frame with hemi, region, label, colour, and mesh
 #' @keywords internal
 #' @noRd
-prepare_mesh_atlas_data <- function(atlas, .data) {
+prepare_mesh_atlas_data <- function(atlas, .data, fun = mean) {
   base_data <- if (ggseg.formats::has_atlas_centerlines(atlas)) {
     centerline_metadata(atlas)
   } else {
     ggseg.formats::atlas_meshes(atlas)
   }
 
-  atlas_data <- with_plot_colours(atlas, base_data)
+  join_user_data(with_plot_colours(atlas, base_data), .data, fun)
+}
 
-  if (!is.null(.data)) {
-    atlas_data <- ggseg.formats::join_atlas_data(
-      .data,
-      atlas_data,
-      arg = ".data"
-    )
+
+#' Collapse user data to one row per region, then join it to the geometry
+#'
+#' A left join fans an atlas row out into one copy per matching data row, so
+#' two rows for the same region draw the same mesh twice: doubled vertices,
+#' double-darkened under alpha, and the colour of whichever copy landed last.
+#' ggseg collapses first with [ggseg.formats::aggregate_brain_values()], and
+#' the same data has to give the same number in 3D as it does in 2D. A user
+#' column that shadows one of the atlas's own is dropped rather than
+#' renamed, for the same reason and where ggseg drops it.
+#'
+#' @param atlas_data Geometry rows, already carrying plot colours
+#' @param .data Optional user data
+#' @param fun Function reducing each region's numeric values to one value
+#'
+#' @return `atlas_data` with the user columns joined on
+#' @keywords internal
+#' @noRd
+join_user_data <- function(atlas_data, .data, fun) {
+  if (is.null(.data)) {
+    return(atlas_data)
   }
 
-  atlas_data
+  keys <- ggseg.formats::resolve_join_keys(.data, atlas_data, arg = ".data")
+  ggseg.formats::join_atlas_data(
+    ggseg.formats::aggregate_brain_values(
+      .data,
+      keys,
+      fun = fun,
+      # The atlas owns its own columns. Letting a user `hemi` through
+      # renames the atlas's to `atlas_hemi`, and the renderer filters on
+      # `hemi`: data for one hemisphere then draws nothing for the other.
+      ignore = intersect(names(.data), setdiff(names(atlas_data), keys))
+    ),
+    atlas_data,
+    keys = keys,
+    arg = ".data"
+  )
 }
 
 

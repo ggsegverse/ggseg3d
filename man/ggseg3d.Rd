@@ -13,6 +13,7 @@ ggseg3d(
   palette = NULL,
   na_colour = "darkgrey",
   na_alpha = 1,
+  fun = mean,
   ...,
   label = deprecated(),
   text = deprecated(),
@@ -45,6 +46,15 @@ value in \code{.data}: \code{1} (default) draws them opaque in \code{na_colour},
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.}
 
+\item{fun}{Function used to combine multiple \code{.data} rows that map to the
+same atlas region. Defaults to \code{\link[=mean]{mean()}}, matching
+\code{\link[ggseg:geom_brain]{ggseg::geom_brain()}}, so the same data gives the same value in 2D and
+in 3D. Any function reducing a vector to a single value works (e.g.
+\code{\link[=median]{median()}}, \code{\link[=max]{max()}}). It applies to numeric columns only; non-numeric
+ones take the first value of the group. \code{NA} values propagate: pass
+\code{fun = function(x) mean(x, na.rm = TRUE)} to drop them instead of
+drawing the whole region in \code{na_colour}.}
+
 \item{...}{Type-specific arguments passed to the atlas method.
 See section \strong{Type-specific arguments} below.}
 
@@ -60,6 +70,14 @@ visualization. Dispatches to atlas-type-specific methods via
 \code{\link[=prepare_brain_meshes]{prepare_brain_meshes()}}.
 }
 \section{Type-specific arguments}{
+
+Every atlas type:
+\describe{
+\item{\code{fun}}{Function combining repeated \code{.data} rows for one region.
+Defaults to \code{\link[=mean]{mean()}}, as \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}} does. Numeric columns
+only; non-numeric ones take the group's first value, and \code{NA}
+propagates.}
+}
 
 Cortical atlases (\code{cortical_atlas}):
 \describe{

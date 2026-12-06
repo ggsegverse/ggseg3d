@@ -247,3 +247,31 @@ as_legacy_list_atlas <- function(
     class = c(type, "ggseg_atlas", "list")
   )
 }
+
+
+# Cerebellar atlas carrying both geometry slots: a cortex-like surface and
+# deep nuclei, which the cerebellar method prepares separately.
+cerebellar_with_nuclei <- function() {
+  vertices_data <- data.frame(label = "left_I-IV", stringsAsFactors = FALSE)
+  vertices_data$vertices <- list(0L:99L)
+
+  meshes_data <- data.frame(label = "Left-Dentate", stringsAsFactors = FALSE)
+  meshes_data$mesh <- list(
+    list(
+      vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
+      faces = data.frame(i = 1L, j = 2L, k = 3L)
+    )
+  )
+
+  cerebellar_atlas_fixture(
+    core = data.frame(
+      label = c("left_I-IV", "Left-Dentate"),
+      region = c("I-IV", "dentate"),
+      hemi = c("left", "left"),
+      stringsAsFactors = FALSE
+    ),
+    vertices = vertices_data,
+    meshes = meshes_data,
+    palette = c("left_I-IV" = "#FF0000", "Left-Dentate" = "#00FF00")
+  )
+}
