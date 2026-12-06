@@ -249,29 +249,31 @@ as_legacy_list_atlas <- function(
 }
 
 
-# Cerebellar atlas carrying both geometry slots: a cortex-like surface and
-# deep nuclei, which the cerebellar method prepares separately.
+# Cerebellar atlas carrying both geometry slots: a surface and deep nuclei,
+# which the cerebellar method prepares separately.
 cerebellar_with_nuclei <- function() {
   vertices_data <- data.frame(label = "left_I-IV", stringsAsFactors = FALSE)
-  vertices_data$vertices <- list(0L:99L)
+  vertices_data$vertices <- list(0L:4L)
 
-  meshes_data <- data.frame(label = "Left-Dentate", stringsAsFactors = FALSE)
-  meshes_data$mesh <- list(
+  deep_meshes <- data.frame(label = "Left-Dentate", stringsAsFactors = FALSE)
+  deep_meshes$mesh <- list(
     list(
+      # max index == vertex count, so the face base is decisive.
       vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
       faces = data.frame(i = 1L, j = 2L, k = 3L)
     )
   )
 
   cerebellar_atlas_fixture(
+    atlas = "suit_deep",
     core = data.frame(
       label = c("left_I-IV", "Left-Dentate"),
-      region = c("I-IV", "dentate"),
+      region = c("I-IV", "Dentate"),
       hemi = c("left", "left"),
       stringsAsFactors = FALSE
     ),
     vertices = vertices_data,
-    meshes = meshes_data,
-    palette = c("left_I-IV" = "#FF0000", "Left-Dentate" = "#00FF00")
+    meshes = deep_meshes,
+    palette = c("left_I-IV" = "#FF0000", "Left-Dentate" = "#0000FF")
   )
 }

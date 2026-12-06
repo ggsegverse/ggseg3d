@@ -71,14 +71,6 @@ visualization. Dispatches to atlas-type-specific methods via
 }
 \section{Type-specific arguments}{
 
-Every atlas type:
-\describe{
-\item{\code{fun}}{Function combining repeated \code{.data} rows for one region.
-Defaults to \code{\link[=mean]{mean()}}, as \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}} does. Numeric columns
-only; non-numeric ones take the group's first value, and \code{NA}
-propagates.}
-}
-
 Cortical atlases (\code{cortical_atlas}):
 \describe{
 \item{\code{surface}}{\code{"LCBC"} (default, an alias for \code{"inflated"}) or any

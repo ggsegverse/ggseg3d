@@ -2,16 +2,12 @@
 
 - `ggseg3d()` gains `fun`, and combines repeated `.data` rows for a region
   with it (`mean` by default) instead of drawing the region once per row,
-  the same aggregation `ggseg::geom_brain()` does. `ggsegray()` and
-  `add_atlas()` take it through `...`. Repeated rows used to
-  draw the region once each: doubled vertices, double-darkened under alpha,
-  and the colour of whichever copy landed last.
-- A `.data` column that shadows one of the atlas's own columns is now
-  dropped and the atlas's kept, as `ggseg::geom_brain()` does, instead of
-  renaming the atlas's to `atlas_<name>`. Passing `hemi` alongside
-  `label` used to leave the atlas's `hemi` unreachable and draw nothing at
-  all for the hemisphere the data did not name.
-
+  as `ggseg::geom_brain()` does. `ggsegray()` and `add_atlas()` take it
+  through `...`.
+- A `.data` column that shadows one of the atlas's own is dropped and the
+  atlas's kept, as `ggseg::geom_brain()` does, instead of renaming the
+  atlas's to `atlas_<name>`. Passing `hemi` alongside `label` drew nothing
+  at all for the hemisphere the data did not name.
 - `add_atlas()` refuses two atlases whose coordinates cannot be known to line
   up, instead of drawing one of them in the wrong place. A host drawn on a
   surface this package supplies is unaffected, since the surface positions it.

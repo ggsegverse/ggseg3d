@@ -67,19 +67,6 @@ describe("ggseg3d routes user data through the shared join", {
     prepared <- prepare_mesh_atlas_data(mesh_atlas, values)
 
     expect_identical(unique(stats::na.omit(prepared$p)), 15)
-  })
-
-  it("keeps the mesh path to one row per label as well", {
-    mesh_atlas <- ggseg.formats::aseg()
-    label <- ggseg.formats::atlas_labels(mesh_atlas)[1]
-    values <- data.frame(
-      label = c(label, label),
-      p = c(10, 10),
-      stringsAsFactors = FALSE
-    )
-
-    prepared <- prepare_mesh_atlas_data(mesh_atlas, values)
-
     expect_identical(
       nrow(prepared),
       nrow(ggseg.formats::atlas_meshes(mesh_atlas))

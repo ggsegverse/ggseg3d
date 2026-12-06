@@ -376,39 +376,7 @@ test_that("cerebellar atlas colors correct vertices", {
 })
 
 test_that("cerebellar atlas with deep nuclei renders mixed surface + meshes", {
-  vertices_data <- data.frame(
-    label = "left_I-IV",
-    stringsAsFactors = FALSE
-  )
-  vertices_data$vertices <- list(0L:4L)
-
-  deep_meshes <- data.frame(
-    label = "Left-Dentate",
-    stringsAsFactors = FALSE
-  )
-  deep_meshes$mesh <- list(
-    list(
-      # max index == vertex count, so the face base is decisive.
-      vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
-      faces = data.frame(i = 1L, j = 2L, k = 3L)
-    )
-  )
-
-  atlas <- cerebellar_atlas_fixture(
-    atlas = "suit_deep",
-    core = data.frame(
-      label = c("left_I-IV", "Left-Dentate"),
-      region = c("I-IV", "Dentate"),
-      hemi = c("left", "left"),
-      stringsAsFactors = FALSE
-    ),
-    vertices = vertices_data,
-    meshes = deep_meshes,
-    palette = c(
-      "left_I-IV" = "#FF0000",
-      "Left-Dentate" = "#0000FF"
-    )
-  )
+  atlas <- cerebellar_with_nuclei()
 
   prepared <- prepare_brain_meshes(atlas)
 
@@ -424,69 +392,14 @@ test_that("cerebellar atlas with deep nuclei renders mixed surface + meshes", {
 })
 
 test_that("cerebellar surface_opacity can be overridden", {
-  vertices_data <- data.frame(
-    label = "left_I-IV",
-    stringsAsFactors = FALSE
-  )
-  vertices_data$vertices <- list(0L:4L)
-
-  deep_meshes <- data.frame(
-    label = "Left-Dentate",
-    stringsAsFactors = FALSE
-  )
-  deep_meshes$mesh <- list(
-    list(
-      # max index == vertex count, so the face base is decisive.
-      vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
-      faces = data.frame(i = 1L, j = 2L, k = 3L)
-    )
-  )
-
-  atlas <- cerebellar_atlas_fixture(
-    atlas = "suit_deep",
-    core = data.frame(
-      label = c("left_I-IV", "Left-Dentate"),
-      region = c("I-IV", "Dentate"),
-      hemi = c("left", "left"),
-      stringsAsFactors = FALSE
-    ),
-    vertices = vertices_data,
-    meshes = deep_meshes,
-    palette = c(
-      "left_I-IV" = "#FF0000",
-      "Left-Dentate" = "#0000FF"
-    )
-  )
+  atlas <- cerebellar_with_nuclei()
 
   prepared <- prepare_brain_meshes(atlas, surface_opacity = 0.5)
   expect_equal(prepared$meshes[[1]]$opacity, 0.5)
 })
 
 test_that("deep nuclei share the surface colour scale and legend", {
-  vertices_data <- data.frame(label = "left_I-IV", stringsAsFactors = FALSE)
-  vertices_data$vertices <- list(0L:4L)
-
-  deep_meshes <- data.frame(label = "Left-Dentate", stringsAsFactors = FALSE)
-  deep_meshes$mesh <- list(
-    list(
-      # max index == vertex count, so the face base is decisive.
-      vertices = data.frame(x = 1:3, y = 1:3, z = 1:3),
-      faces = data.frame(i = 1L, j = 2L, k = 3L)
-    )
-  )
-
-  atlas <- cerebellar_atlas_fixture(
-    atlas = "suit_deep",
-    core = data.frame(
-      label = c("left_I-IV", "Left-Dentate"),
-      region = c("I-IV", "Dentate"),
-      hemi = c("left", "left"),
-      stringsAsFactors = FALSE
-    ),
-    vertices = vertices_data,
-    meshes = deep_meshes,
-    palette = c("left_I-IV" = "#FF0000", "Left-Dentate" = "#0000FF")
-  )
+  atlas <- cerebellar_with_nuclei()
 
   # The surface merge reports the nuclei labels as unmatched.
   expect_warning(

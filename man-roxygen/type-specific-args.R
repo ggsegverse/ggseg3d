@@ -1,12 +1,4 @@
 #' @section Type-specific arguments:
-#' Every atlas type:
-#' \describe{
-#'   \item{`fun`}{Function combining repeated `.data` rows for one region.
-#'     Defaults to [mean()], as [ggseg::geom_brain()] does. Numeric columns
-#'     only; non-numeric ones take the group's first value, and `NA`
-#'     propagates.}
-#' }
-#'
 #' Cortical atlases (`cortical_atlas`):
 #' \describe{
 #'   \item{`surface`}{`"LCBC"` (default, an alias for `"inflated"`) or any

@@ -125,13 +125,12 @@ prepare_mesh_atlas_data <- function(atlas, .data, fun = mean) {
 
 #' Collapse user data to one row per region, then join it to the geometry
 #'
-#' A left join fans an atlas row out into one copy per matching data row, so
-#' two rows for the same region draw the same mesh twice: doubled vertices,
-#' double-darkened under alpha, and the colour of whichever copy landed last.
-#' ggseg collapses first with [ggseg.formats::aggregate_brain_values()], and
-#' the same data has to give the same number in 3D as it does in 2D. A user
-#' column that shadows one of the atlas's own is dropped rather than
-#' renamed, for the same reason and where ggseg drops it.
+#' A left join fans an atlas row into one copy per matching data row, and
+#' a user column that shadows an atlas one renames the atlas's to
+#' `atlas_<name>` -- which the renderer never looks for, so a `hemi` column
+#' in `.data` draws nothing at all for the other hemisphere. ggseg collapses
+#' and drops before joining, and the same data has to give the same number
+#' in 3D as it does in 2D.
 #'
 #' @param atlas_data Geometry rows, already carrying plot colours
 #' @param .data Optional user data
@@ -151,9 +150,6 @@ join_user_data <- function(atlas_data, .data, fun) {
       .data,
       keys,
       fun = fun,
-      # The atlas owns its own columns. Letting a user `hemi` through
-      # renames the atlas's to `atlas_hemi`, and the renderer filters on
-      # `hemi`: data for one hemisphere then draws nothing for the other.
       ignore = intersect(names(.data), setdiff(names(atlas_data), keys))
     ),
     atlas_data,
