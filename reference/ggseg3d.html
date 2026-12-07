@@ -3,7 +3,7 @@
 visualization. Dispatches to atlas-type-specific methods via
 prepare_brain_meshes()."><meta property="og:description" content="ggseg3d creates and returns an interactive Three.js brain mesh
 visualization. Dispatches to atlas-type-specific methods via
-prepare_brain_meshes()."><meta property="og:image" content="https://ggsegverse.github.io/ggseg3d/logo.svg"><!-- dependencies from examples --><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/three-0.168.0/three.min.js"></script><script src="libs/three-0.168.0/OrbitControls.js"></script><link href="libs/ggseg3d-core-2.0.0/ggseg3d.css" rel="stylesheet"><script src="libs/ggseg3d-core-2.0.0/BrainMeshRenderer.js"></script><script src="libs/ggseg3d-core-2.0.0/TooltipManager.js"></script><script src="libs/ggseg3d-core-2.0.0/ColorbarOverlay.js"></script><script src="libs/ggseg3d-binding-2.1.2.9022/ggseg3d.js"></script></head><body>
+prepare_brain_meshes()."><meta property="og:image" content="https://ggsegverse.github.io/ggseg3d/logo.svg"><!-- dependencies from examples --><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/three-0.168.0/three.min.js"></script><script src="libs/three-0.168.0/OrbitControls.js"></script><link href="libs/ggseg3d-core-2.0.0/ggseg3d.css" rel="stylesheet"><script src="libs/ggseg3d-core-2.0.0/BrainMeshRenderer.js"></script><script src="libs/ggseg3d-core-2.0.0/TooltipManager.js"></script><script src="libs/ggseg3d-core-2.0.0/ColorbarOverlay.js"></script><script src="libs/ggseg3d-binding-2.1.2.9023/ggseg3d.js"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@ prepare_brain_meshes()."><meta property="og:image" content="https://ggsegverse.g
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9022</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9023</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,6 +69,7 @@ visualization. Dispatches to atlas-type-specific methods via
 <span>  palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  na_colour <span class="op">=</span> <span class="st">"darkgrey"</span>,</span>
 <span>  na_alpha <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  fun <span class="op">=</span> <span class="va">mean</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  label <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  text <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span>,</span>
@@ -119,6 +120,17 @@ values are the breakpoints those colours sit at.</p></dd>
 value in <code>.data</code>: <code>1</code> (default) draws them opaque in <code>na_colour</code>,
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.</p></dd>
+
+
+<dt id="arg-fun">fun<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
+<dd><p>Function used to combine multiple <code>.data</code> rows that map to the
+same atlas region. Defaults to <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, matching
+<code>ggseg::geom_brain()</code>, so the same data gives the same value in 2D and
+in 3D. Any function reducing a vector to a single value works (e.g.
+<code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>). It applies to numeric columns only; non-numeric
+ones take the first value of the group. <code>NA</code> values propagate: pass
+<code>fun = function(x) mean(x, na.rm = TRUE)</code> to drop them instead of
+drawing the whole region in <code>na_colour</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

@@ -21,6 +21,7 @@ prepare_brain_meshes(
   edge_by = NULL,
   brain_meshes = NULL,
   split_boundaries = TRUE,
+  fun = mean,
   ...
 )
 
@@ -34,6 +35,7 @@ prepare_brain_meshes(
   palette = NULL,
   na_colour = "darkgrey",
   na_alpha = 1,
+  fun = mean,
   ...
 )
 
@@ -49,6 +51,7 @@ prepare_brain_meshes(
   na_alpha = 1,
   surface_opacity = NULL,
   split_boundaries = TRUE,
+  fun = mean,
   ...
 )
 
@@ -65,6 +68,7 @@ prepare_brain_meshes(
   tract_color = c("palette", "orientation"),
   tube_radius = 2,
   tube_segments = 10,
+  fun = mean,
   ...
 )
 
@@ -142,6 +146,20 @@ prepare_brain_meshes(atlas, ...)
   one-triangle-wide fringe along every border – about 3 mm on an
   fsaverage5 surface. It costs around half the vertices again on the
   surfaces it touches; set `FALSE` for the smaller widget.
+
+- fun:
+
+  Function used to combine multiple `.data` rows that map to the same
+  atlas region. Defaults to
+  [`mean()`](https://rdrr.io/r/base/mean.html), matching
+  `ggseg::geom_brain()`, so the same data gives the same value in 2D and
+  in 3D. Any function reducing a vector to a single value works (e.g.
+  [`median()`](https://rdrr.io/r/stats/median.html),
+  [`max()`](https://rdrr.io/r/base/Extremes.html)). It applies to
+  numeric columns only; non-numeric ones take the first value of the
+  group. `NA` values propagate: pass
+  `fun = function(x) mean(x, na.rm = TRUE)` to drop them instead of
+  drawing the whole region in `na_colour`.
 
 - ...:
 

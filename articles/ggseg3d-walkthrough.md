@@ -171,10 +171,6 @@ ggseg3d(.data = lobe_data, atlas = dk(), colour_by = "p", edge_by = "lobe") |>
   set_background("black")
 ```
 
-    ## Warning: The atlas already defines 1 column that `.data` also names.
-    ## ℹ `.data` keeps lobe; the atlas's version is now atlas_lobe.
-    ## ℹ Rename the column in `.data` to keep the atlas's lobe under its own name.
-
 ![White edge lines on a black background separating frontal, parietal,
 and insular lobes; regions within the same lobe share a boundary-free
 surface.](img/wt-edge-by.png "Lobe-level boundaries only")

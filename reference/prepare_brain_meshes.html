@@ -11,7 +11,7 @@ Builds mesh data structures and legend data from a ggseg_atlas."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9022</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9023</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,6 +72,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span>  edge_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  brain_meshes <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  split_boundaries <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  fun <span class="op">=</span> <span class="va">mean</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -85,6 +86,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span>  palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  na_colour <span class="op">=</span> <span class="st">"darkgrey"</span>,</span>
 <span>  na_alpha <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  fun <span class="op">=</span> <span class="va">mean</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -100,6 +102,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span>  na_alpha <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  surface_opacity <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  split_boundaries <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  fun <span class="op">=</span> <span class="va">mean</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -116,6 +119,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span>  tract_color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"palette"</span>, <span class="st">"orientation"</span><span class="op">)</span>,</span>
 <span>  tube_radius <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  tube_segments <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>  fun <span class="op">=</span> <span class="va">mean</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -193,6 +197,17 @@ straddling a border are cut along the crossed edges' midpoints, which
 removes the roughly one-triangle-wide fringe along every border – about
 3 mm on an fsaverage5 surface. It costs around half the vertices again on
 the surfaces it touches; set <code>FALSE</code> for the smaller widget.</p></dd>
+
+
+<dt id="arg-fun">fun<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
+<dd><p>Function used to combine multiple <code>.data</code> rows that map to the
+same atlas region. Defaults to <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, matching
+<code>ggseg::geom_brain()</code>, so the same data gives the same value in 2D and
+in 3D. Any function reducing a vector to a single value works (e.g.
+<code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>). It applies to numeric columns only; non-numeric
+ones take the first value of the group. <code>NA</code> values propagate: pass
+<code>fun = function(x) mean(x, na.rm = TRUE)</code> to drop them instead of
+drawing the whole region in <code>na_colour</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

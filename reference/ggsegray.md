@@ -126,6 +126,12 @@ See
 [`rgl::material3d()`](https://dmurdoch.github.io/rgl/dev/reference/material.html)
 for the full list.
 
+## Aggregating repeated rows
+
+`.data` rows mapping to the same region are combined with `fun`,
+[`mean()`](https://rdrr.io/r/base/mean.html) by default, exactly as in
+[`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md).
+
 ## Type-specific arguments
 
 Cortical atlases (`cortical_atlas`):

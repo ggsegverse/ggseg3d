@@ -16,6 +16,7 @@ ggseg3d(
   palette = NULL,
   na_colour = "darkgrey",
   na_alpha = 1,
+  fun = mean,
   ...,
   label = deprecated(),
   text = deprecated(),
@@ -64,6 +65,20 @@ ggseg3d(
   `1` (default) draws them opaque in `na_colour`, lower values fade
   them. Cortical and cerebellar surfaces fade per vertex, subcortical
   structures and tracts per mesh.
+
+- fun:
+
+  Function used to combine multiple `.data` rows that map to the same
+  atlas region. Defaults to
+  [`mean()`](https://rdrr.io/r/base/mean.html), matching
+  `ggseg::geom_brain()`, so the same data gives the same value in 2D and
+  in 3D. Any function reducing a vector to a single value works (e.g.
+  [`median()`](https://rdrr.io/r/stats/median.html),
+  [`max()`](https://rdrr.io/r/base/Extremes.html)). It applies to
+  numeric columns only; non-numeric ones take the first value of the
+  group. `NA` values propagate: pass
+  `fun = function(x) mean(x, na.rm = TRUE)` to drop them instead of
+  drawing the whole region in `na_colour`.
 
 - ...:
 

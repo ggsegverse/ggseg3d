@@ -2,6 +2,20 @@
 
 ## ggseg3d (development version)
 
+- [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)
+  gains `fun`, and combines repeated `.data` rows for a region with it
+  (`mean` by default) instead of drawing the region once per row, as
+  `ggseg::geom_brain()` does.
+  [`ggsegray()`](https://ggsegverse.github.io/ggseg3d/reference/ggsegray.md)
+  and
+  [`add_atlas()`](https://ggsegverse.github.io/ggseg3d/reference/add_atlas.md)
+  take it through `...`.
+
+- A `.data` column that shadows one of the atlas’s own is dropped and
+  the atlas’s kept, as `ggseg::geom_brain()` does, instead of renaming
+  the atlas’s to `atlas_<name>`. Passing `hemi` alongside `label` drew
+  nothing at all for the hemisphere the data did not name.
+
 - [`add_atlas()`](https://ggsegverse.github.io/ggseg3d/reference/add_atlas.md)
   refuses two atlases whose coordinates cannot be known to line up,
   instead of drawing one of them in the wrong place. A host drawn on a
