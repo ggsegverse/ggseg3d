@@ -23,6 +23,10 @@
 #'
 #' See [rgl::material3d()] for the full list.
 #'
+#' @section Aggregating repeated rows:
+#' `.data` rows mapping to the same region are combined with `fun`, [mean()]
+#' by default, exactly as in [ggseg3d()].
+#'
 #' @template type-specific-args
 #'
 #' @return An object of class `ggsegray` (invisibly), which wraps the

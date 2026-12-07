@@ -25,6 +25,14 @@
 #'   value in `.data`: `1` (default) draws them opaque in `na_colour`,
 #'   lower values fade them. Cortical and cerebellar surfaces fade
 #'   per vertex, subcortical structures and tracts per mesh.
+#' @param fun Function used to combine multiple `.data` rows that map to the
+#'   same atlas region. Defaults to [mean()], matching
+#'   [ggseg::geom_brain()], so the same data gives the same value in 2D and
+#'   in 3D. Any function reducing a vector to a single value works (e.g.
+#'   [median()], [max()]). It applies to numeric columns only; non-numeric
+#'   ones take the first value of the group. `NA` values propagate: pass
+#'   `fun = function(x) mean(x, na.rm = TRUE)` to drop them instead of
+#'   drawing the whole region in `na_colour`.
 #' @param ... Type-specific arguments passed to the atlas method.
 #'   See section **Type-specific arguments** below.
 #'
@@ -58,6 +66,7 @@ ggseg3d <- function(
   palette = NULL,
   na_colour = "darkgrey",
   na_alpha = 1,
+  fun = mean,
   ...,
   label = deprecated(),
   text = deprecated(),
@@ -114,6 +123,7 @@ ggseg3d <- function(
     palette = palette,
     na_colour = na_colour,
     na_alpha = na_alpha,
+    fun = fun,
     ...
   )
 
@@ -165,12 +175,13 @@ prepare_brain_meshes.cortical_atlas <- function(
   edge_by = NULL,
   brain_meshes = NULL,
   split_boundaries = TRUE,
+  fun = mean,
   ...
 ) {
   surface <- if (surface == "LCBC") "inflated" else surface
   hemisphere <- normalize_hemisphere(hemisphere)
 
-  atlas_data <- prepare_atlas_data(atlas, .data)
+  atlas_data <- prepare_atlas_data(atlas, .data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
     colour_by,
@@ -209,9 +220,10 @@ prepare_brain_meshes.subcortical_atlas <- function(
   palette = NULL,
   na_colour = "darkgrey",
   na_alpha = 1,
+  fun = mean,
   ...
 ) {
-  atlas_data <- prepare_mesh_atlas_data(atlas, .data)
+  atlas_data <- prepare_mesh_atlas_data(atlas, .data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
     colour_by,
@@ -254,13 +266,14 @@ prepare_brain_meshes.cerebellar_atlas <- function(
   na_alpha = 1,
   surface_opacity = NULL,
   split_boundaries = TRUE,
+  fun = mean,
   ...
 ) {
   has_deep <- ggseg.formats::has_atlas_meshes(atlas)
   surface_opacity <- surface_opacity %||% if (has_deep) 0.3 else 1
 
-  atlas_data <- prepare_atlas_data(atlas, .data)
-  deep_data <- if (has_deep) prepare_mesh_atlas_data(atlas, .data)
+  atlas_data <- prepare_atlas_data(atlas, .data, fun)
+  deep_data <- if (has_deep) prepare_mesh_atlas_data(atlas, .data, fun)
 
   # One pass over surface and nuclei: separately, each got its own range.
   result <- apply_colours_and_legend(
@@ -325,12 +338,13 @@ prepare_brain_meshes.tract_atlas <- function(
   tract_color = c("palette", "orientation"),
   tube_radius = 2,
   tube_segments = 10,
+  fun = mean,
   ...
 ) {
   tract_color <- match.arg(tract_color)
   color_by <- if (tract_color == "orientation") "orientation" else "colour"
 
-  atlas_data <- prepare_mesh_atlas_data(atlas, .data)
+  atlas_data <- prepare_mesh_atlas_data(atlas, .data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
     colour_by,

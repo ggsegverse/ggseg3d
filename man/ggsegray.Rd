@@ -80,6 +80,12 @@ Useful material list entries:
 See \code{\link[rgl:material3d]{rgl::material3d()}} for the full list.
 }
 
+\section{Aggregating repeated rows}{
+
+\code{.data} rows mapping to the same region are combined with \code{fun}, \code{\link[=mean]{mean()}}
+by default, exactly as in \code{\link[=ggseg3d]{ggseg3d()}}.
+}
+
 \section{Type-specific arguments}{
 
 Cortical atlases (\code{cortical_atlas}):
