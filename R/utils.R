@@ -192,8 +192,13 @@ find_boundary_edges <- function(faces, vertex_colors) {
   min_v <- pmin(boundary_v1, boundary_v2)
   max_v <- pmax(boundary_v1, boundary_v2)
 
-  n_vertices <- max(c(boundary_v1, boundary_v2))
-  edge_keys <- min_v + (max_v - 1L) * n_vertices
+  # In doubles, not integers: the key is a vertex pair packed into one
+  # number, and `(max_v - 1) * n_vertices` overflows past ~46,341 vertices.
+  # An overflowed key is NA, and `duplicated()` calls every NA after the
+  # first a duplicate -- so the edges are dropped rather than deduplicated.
+  # Measured on a 169,628-vertex mesh: 7 of 2,000 boundary edges survived.
+  n_vertices <- as.double(max(c(boundary_v1, boundary_v2)))
+  edge_keys <- as.double(min_v) + (as.double(max_v) - 1) * n_vertices
 
   unique_idx <- !duplicated(edge_keys)
   unique_v1 <- boundary_v1[unique_idx]

@@ -185,11 +185,12 @@ normalize_cortical_mesh <- function(mesh, hemisphere) {
 #' drawing of the atlas but the wrong vertices entirely, since the same index
 #' means a different place in each space.
 #'
-#' This warns rather than aborts because the atlas's 2D geometry is unaffected
-#' and still correct: only the 3D rendering is wrong, so a user plotting in 2D
-#' should not be stopped.
+#' This aborts rather than warns. An atlas may legitimately ship 2D geometry
+#' only, and building one is allowed, but there is no useful 3D rendering to
+#' fall back on here: what would be drawn is the wrong anatomy, not a partial
+#' version of the right one. 2D plotting is untouched and still correct.
 #' @noRd
-warn_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
+abort_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
   idx <- unlist(atlas_data$vertices, use.names = FALSE)
   if (length(idx) == 0) {
     return(invisible(NULL))
@@ -201,16 +202,18 @@ warn_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
   }
 
   pct <- round(100 * outside / length(idx), 1) # nolint: object_usage_linter
-  cli::cli_warn(c(
+  cli::cli_abort(c(
     "Atlas vertices do not fit the {.val {surface}} mesh.",
     "x" = "{outside} of {length(idx)} ({pct}%) fall outside its
-           {n_vertices} vertices and are not drawn.",
+           {n_vertices} vertices.",
     "i" = "The atlas was built against a different surface, so the indices
-           that do fit point at the wrong places.",
-    "i" = "The 2D geometry is unaffected; this concerns 3D rendering only."
+           that do fit point at the wrong places -- what would be drawn is
+           not this atlas.",
+    "i" = "Rebuild it against the surface this package draws, or pass the
+           matching mesh as {.arg brain_meshes}.",
+    "i" = "The 2D geometry is unaffected: {.fn ggseg::geom_brain} still
+           works."
   ))
-
-  invisible(NULL)
 }
 
 
@@ -437,7 +440,7 @@ build_cortical_meshes <- function(
     }
 
     n_vertices <- nrow(mesh$vertices)
-    warn_vertex_space_mismatch(hemi_data, n_vertices, surface)
+    abort_vertex_space_mismatch(hemi_data, n_vertices, surface)
     vertex_colors <- vertices_to_colors(hemi_data, n_vertices, na_colour)
     vertex_labels <- vertices_to_labels(
       hemi_data,
@@ -529,7 +532,7 @@ build_cerebellar_meshes <- function(
   mesh <- as_one_based_mesh(mesh)
 
   n_vertices <- nrow(mesh$vertices)
-  warn_vertex_space_mismatch(atlas_data, n_vertices, "suit")
+  abort_vertex_space_mismatch(atlas_data, n_vertices, "suit")
   vertex_colors <- vertices_to_colors(atlas_data, n_vertices, na_colour)
   vertex_labels <- vertices_to_labels(
     atlas_data,
