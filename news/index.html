@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9023</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9024</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
-<ul><li><p><code><a href="../reference/ggseg3d.html">ggseg3d()</a></code> gains <code>fun</code>, and combines repeated <code>.data</code> rows for a region with it (<code>mean</code> by default) instead of drawing the region once per row, as <code>ggseg::geom_brain()</code> does. <code><a href="../reference/ggsegray.html">ggsegray()</a></code> and <code><a href="../reference/add_atlas.html">add_atlas()</a></code> take it through <code>...</code>.</p></li>
+<ul><li><p>A 3D plot refuses an atlas whose vertex indices do not fit the mesh being drawn, instead of warning and drawing whichever indices happened to land. What came out was not a partial version of the atlas but the wrong anatomy. The error says how to fix it: rebuild against that surface, or pass the matching mesh as <code>brain_meshes</code>. 2D plotting is unaffected, so an atlas may still ship geometry only.</p></li>
+<li><p>Region boundaries are no longer lost on meshes above about 46,000 vertices. The edge key was built in integer arithmetic and overflowed to <code>NA</code>, and <code><a href="https://rdrr.io/r/base/duplicated.html" class="external-link">duplicated()</a></code> treats every <code>NA</code> after the first as a duplicate, so the edges were dropped rather than merged: 7 of 2,000 survived on a 169,628-vertex mesh.</p></li>
+<li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html" class="external-link">atlas_surface()</a></code> is re-exported.</p></li>
+<li><p><code><a href="../reference/ggseg3d.html">ggseg3d()</a></code> gains <code>fun</code>, and combines repeated <code>.data</code> rows for a region with it (<code>mean</code> by default) instead of drawing the region once per row, as <code>ggseg::geom_brain()</code> does. <code><a href="../reference/ggsegray.html">ggsegray()</a></code> and <code><a href="../reference/add_atlas.html">add_atlas()</a></code> take it through <code>...</code>.</p></li>
 <li><p>A <code>.data</code> column that shadows one of the atlas’s own is dropped and the atlas’s kept, as <code>ggseg::geom_brain()</code> does, instead of renaming the atlas’s to <code>atlas_&lt;name&gt;</code>. Passing <code>hemi</code> alongside <code>label</code> drew nothing at all for the hemisphere the data did not name.</p></li>
 <li><p><code><a href="../reference/add_atlas.html">add_atlas()</a></code> refuses two atlases whose coordinates cannot be known to line up, instead of drawing one of them in the wrong place. A host drawn on a surface this package supplies is unaffected, since the surface positions it.</p></li>
 <li><p><code><a href="../reference/add_glassbrain.html">add_glassbrain()</a></code> scales an inflated shell onto the extent a real cortex occupies when the plot it joins carries coordinates of its own. Raw, an inflated surface is 47 mm too long front to back and sits off-centre around a mesh atlas. <code>fit = FALSE</code> restores it; anatomical surfaces never move.</p></li>

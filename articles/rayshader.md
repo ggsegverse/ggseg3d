@@ -43,6 +43,14 @@ rgl::snapshot3d("img/ray-first.png")
 rgl::close3d()
 ```
 
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-first.png"): webshot2::webshot() failed;
+    ## trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
+
 ![Left hemisphere of the DK atlas rendered in rgl, each region in its
 atlas colour, viewed from the lateral
 side.](img/ray-first.png "Basic rgl render of the DK atlas")
@@ -76,6 +84,14 @@ ggsegray(
 rgl::snapshot3d("img/ray-data.png")
 rgl::close3d()
 ```
+
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-data.png"): webshot2::webshot() failed;
+    ## trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
 
 ![Left hemisphere with four cortical regions mapped to a green-white-red
 palette, rendered in rgl with lighting and
@@ -240,6 +256,14 @@ rgl::snapshot3d("img/ray-dark.png")
 rgl::close3d()
 ```
 
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-dark.png"): webshot2::webshot() failed;
+    ## trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
+
 ![Left hemisphere rendered in rgl against a black background, region
 colours vivid against the dark
 canvas.](img/ray-dark.png "Dark background rgl render")
@@ -261,6 +285,14 @@ ggsegray(atlas = aseg()) |>
 rgl::snapshot3d("img/ray-glassbrain.png")
 rgl::close3d()
 ```
+
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-glassbrain.png"): webshot2::webshot()
+    ## failed; trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
 
 ![Subcortical structures visible through a faint grey cortical shell,
 rendered in rgl from the right lateral
@@ -289,6 +321,14 @@ rgl::snapshot3d("img/ray-tracula.png")
 rgl::close3d()
 ```
 
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-tracula.png"): webshot2::webshot() failed;
+    ## trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
+
 ![White matter tracts as coloured tubes inside a faint cortical outline,
 viewed from the right
 side.](img/ray-tracula.png "TRACULA tracts in rgl with glass brain")
@@ -308,6 +348,14 @@ ggsegray(atlas = tracula(), tract_color = "orientation") |>
 rgl::snapshot3d("img/ray-tracula-orient.png")
 rgl::close3d()
 ```
+
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-tracula-orient.png"): webshot2::webshot()
+    ## failed; trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
 
 ![Tracts coloured by fibre orientation — red, green, and blue channels
 encoding direction — against a black background in
@@ -340,6 +388,14 @@ ggsegray(
 rgl::snapshot3d("img/ray-glossy.png")
 rgl::close3d()
 ```
+
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-glossy.png"): webshot2::webshot() failed;
+    ## trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
 
 ![Left hemisphere with a glossy surface finish — white specular
 highlights visible on the cortical
@@ -374,6 +430,14 @@ rgl::snapshot3d("img/ray-flat.png")
 rgl::close3d()
 ```
 
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-flat.png"): webshot2::webshot() failed;
+    ## trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
+
 ![Left hemisphere with precentral gyrus in solid red and all other
 regions in white — no shading, no shadows, exact colour
 reproduction.](img/ray-flat.png "Flat unlit render for mask extraction")
@@ -396,6 +460,14 @@ ggsegray(
 rgl::snapshot3d("img/ray-wireframe.png")
 rgl::close3d()
 ```
+
+    ## Error : Chromote: timed out waiting for response to command Page.disable
+
+    ## Warning in rgl::snapshot3d("img/ray-wireframe.png"): webshot2::webshot()
+    ## failed; trying rgl.snapshot()
+
+    ## Warning in rgl.snapshot(filename, fmt, top): this build of rgl does not support
+    ## snapshots
 
 ![Left hemisphere rendered as a wireframe — the triangular mesh
 structure visible with each region in a different line
