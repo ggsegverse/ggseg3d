@@ -3,7 +3,8 @@ test_that("camera_preset_to_position returns correct vectors", {
   expect_identical(camera_preset_to_position("right lateral"), c(350, 0, 0))
   expect_identical(camera_preset_to_position("left medial"), c(350, 0, 0))
   expect_identical(camera_preset_to_position("right medial"), c(-350, 0, 0))
-  expect_identical(camera_preset_to_position("left superior"), c(0, 0, 350))
+  expect_identical(camera_preset_to_position("left superior"), c(-120, 0, 350))
+  expect_identical(camera_preset_to_position("right superior"), c(120, 0, 350))
   expect_identical(camera_preset_to_position("right inferior"), c(120, 0, -330))
   expect_identical(camera_preset_to_position("left anterior"), c(-120, 330, 0))
   expect_identical(
@@ -21,6 +22,20 @@ test_that("camera_preset_to_position accepts underscore variants", {
     camera_preset_to_position("right_superior"),
     camera_preset_to_position("right superior")
   )
+})
+
+test_that("superior and inferior lean away from the midline, equally", {
+  # A straight-down superior showed a sliver of the medial wall along the top
+  # edge -- visible but not interpretable, which made the panel read as some
+  # other view. Both now lean by the same offset, each hemisphere outward.
+  for (hemi in c("left", "right")) {
+    sup <- camera_preset_to_position(paste(hemi, "superior"))
+    inf <- camera_preset_to_position(paste(hemi, "inferior"))
+    expect_identical(abs(sup[[1]]), 120)
+    expect_identical(sign(sup[[1]]), sign(inf[[1]]))
+    expect_gt(sup[[3]], 0)
+    expect_lt(inf[[3]], 0)
+  }
 })
 
 test_that("camera_preset_to_position errors on unknown preset", {
