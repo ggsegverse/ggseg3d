@@ -9,7 +9,7 @@
 - Region boundaries are no longer lost on meshes above about 46,000
   vertices. The edge key was built in integer arithmetic and overflowed to
   `NA`, and `duplicated()` treats every `NA` after the first as a duplicate,
-  so the edges were dropped rather than deduplicated: 7 of 2,000 survived on
+  so the edges were dropped rather than merged: 7 of 2,000 survived on
   a 169,628-vertex mesh.
 - `atlas_surface()` is re-exported.
 
