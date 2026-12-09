@@ -1,5 +1,13 @@
 # ggseg3d (development version)
 
+- The superior viewpoint leans outward by the same offset as the inferior
+  one, instead of looking straight down. A straight-down view showed a
+  sliver of the medial wall along the top edge: visible but not
+  interpretable, which made the panel read as a view from somewhere other
+  than above. Measured on `dk`'s left hemisphere, counting regions with a
+  quarter of their vertices visible, the lean costs four -- all medial bank,
+  which the medial view is there to show.
+
 - A 3D plot refuses an atlas whose vertex indices do not fit the mesh being
   drawn, instead of warning and drawing whichever indices happened to land.
   What came out was not a partial version of the atlas but the wrong

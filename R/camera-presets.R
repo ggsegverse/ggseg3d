@@ -11,14 +11,19 @@
 #' a figure framed differently from every other figure in the ecosystem rather
 #' than an error.
 #'
-#' Superior looks straight down; inferior does not. That asymmetry is measured,
-#' not an oversight. The superior surface is flat enough that a straight-down
-#' view captures it, and tilting only trades the medial bank -- cingulate,
-#' precuneus, retrosplenial -- for lateral regions the lateral view already
-#' shows. The inferior surface curves up under the temporal lobe, so a tilt
-#' there reveals geometry no other view reaches. Measured on Glasser and `dk`,
-#' both hemispheres, counting regions with a quarter of their vertices visible:
-#' a tilted superior loses 17, a tilted inferior gains 33.
+#' Superior and inferior both lean outward by the same offset, away from the
+#' midline. Superior looked straight down until 2026-12-09, on the measured
+#' ground that it loses regions: counting regions with a quarter of their
+#' vertices visible on `dk`'s left hemisphere, 19 are visible straight down
+#' and 15 at this lean.
+#'
+#' Those four are the medial bank -- cingulate, precuneus, retrosplenial --
+#' and the medial view is where they are read. What the straight-down view
+#' gave instead was a sliver of the medial wall along the top edge, enough to
+#' be seen but not enough to interpret, which made the panel read as a view
+#' from somewhere other than above. Seven medial-bank regions intrude at
+#' straight down, three at half this lean, none here. The lean costs regions
+#' that are covered elsewhere and buys a panel that reads as superior.
 #'
 #' Hemispheres are named `left` and `right`, the ecosystem's words, and either
 #' a space or an underscore separates the two parts. A caller holding
@@ -46,10 +51,10 @@ camera_preset_to_position <- function(preset) {
     "right_lateral" = c(350, 0, 0),
     "right medial" = c(-350, 0, 0),
     "right_medial" = c(-350, 0, 0),
-    "left superior" = c(0, 0, 350),
-    "left_superior" = c(0, 0, 350),
-    "right superior" = c(0, 0, 350),
-    "right_superior" = c(0, 0, 350),
+    "left superior" = c(-120, 0, 350),
+    "left_superior" = c(-120, 0, 350),
+    "right superior" = c(120, 0, 350),
+    "right_superior" = c(120, 0, 350),
     "left inferior" = c(-120, 0, -330),
     "left_inferior" = c(-120, 0, -330),
     "right inferior" = c(120, 0, -330),
