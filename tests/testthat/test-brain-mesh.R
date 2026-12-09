@@ -714,7 +714,7 @@ test_that("resolve_brain_mesh reaches the midthickness surface", {
 })
 
 
-describe("warn_vertex_space_mismatch()", {
+describe("abort_vertex_space_mismatch()", {
   atlas_rows <- function(idx) {
     d <- data.frame(label = "a", stringsAsFactors = FALSE)
     d$vertices <- list(idx)
@@ -722,36 +722,44 @@ describe("warn_vertex_space_mismatch()", {
   }
 
   it("says nothing when every index fits the mesh", {
-    expect_no_warning(
-      warn_vertex_space_mismatch(atlas_rows(0:99), 100, "inflated")
+    expect_no_error(
+      abort_vertex_space_mismatch(atlas_rows(0:99), 100, "inflated")
     )
   })
 
-  it("warns when indices address a denser surface than the mesh", {
-    # Guards an atlas built on fsaverage7 and drawn on fsaverage5.
-    expect_warning(
-      warn_vertex_space_mismatch(atlas_rows(0:999), 100, "inflated"),
+  it("refuses when indices address a denser surface than the mesh", {
+    # An atlas built on fsaverage7 and drawn on fsaverage5 would render the
+    # wrong anatomy, not a partial version of the right one.
+    expect_error(
+      abort_vertex_space_mismatch(atlas_rows(0:999), 100, "inflated"),
       "do not fit"
     )
   })
 
   it("reports how many fall outside, not just that some do", {
-    expect_warning(
-      warn_vertex_space_mismatch(atlas_rows(0:199), 100, "inflated"),
+    expect_error(
+      abort_vertex_space_mismatch(atlas_rows(0:199), 100, "inflated"),
       "100 of 200"
     )
   })
 
   it("says the 2D geometry is unaffected, because it is", {
-    expect_warning(
-      warn_vertex_space_mismatch(atlas_rows(0:199), 100, "inflated"),
+    expect_error(
+      abort_vertex_space_mismatch(atlas_rows(0:199), 100, "inflated"),
       "2D geometry is unaffected"
     )
   })
 
-  it("warns on a negative index, which no mesh has", {
-    expect_warning(
-      warn_vertex_space_mismatch(atlas_rows(-5:5), 100, "inflated"),
+  it("says how to get a 3D plot: rebuild, or bring the matching mesh", {
+    expect_error(
+      abort_vertex_space_mismatch(atlas_rows(0:199), 100, "inflated"),
+      "brain_meshes"
+    )
+  })
+
+  it("refuses a negative index, which no mesh has", {
+    expect_error(
+      abort_vertex_space_mismatch(atlas_rows(-5:5), 100, "inflated"),
       "do not fit"
     )
   })
@@ -759,7 +767,7 @@ describe("warn_vertex_space_mismatch()", {
   it("says nothing for an atlas carrying no vertices", {
     d <- data.frame(label = character(0), stringsAsFactors = FALSE)
     d$vertices <- list()
-    expect_no_warning(warn_vertex_space_mismatch(d, 100, "inflated"))
+    expect_no_warning(abort_vertex_space_mismatch(d, 100, "inflated"))
   })
 
   it("stays silent for a correctly built atlas", {

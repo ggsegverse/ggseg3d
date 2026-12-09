@@ -1,5 +1,18 @@
 # ggseg3d (development version)
 
+- A 3D plot refuses an atlas whose vertex indices do not fit the mesh being
+  drawn, instead of warning and drawing whichever indices happened to land.
+  What came out was not a partial version of the atlas but the wrong
+  anatomy. The error says how to fix it: rebuild against that surface, or
+  pass the matching mesh as `brain_meshes`. 2D plotting is unaffected, so an
+  atlas may still ship geometry only.
+- Region boundaries are no longer lost on meshes above about 46,000
+  vertices. The edge key was built in integer arithmetic and overflowed to
+  `NA`, and `duplicated()` treats every `NA` after the first as a duplicate,
+  so the edges were dropped rather than merged: 7 of 2,000 survived on
+  a 169,628-vertex mesh.
+- `atlas_surface()` is re-exported.
+
 - `ggseg3d()` gains `fun`, and combines repeated `.data` rows for a region
   with it (`mean` by default) instead of drawing the region once per row,
   as `ggseg::geom_brain()` does. `ggsegray()` and `add_atlas()` take it

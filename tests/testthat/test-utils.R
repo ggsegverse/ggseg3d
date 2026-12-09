@@ -100,3 +100,26 @@ test_that("range_norm normalizes correctly", {
   expect_identical(range_norm(c(10, 20)), c(0, 1))
   expect_equal(range_norm(c(-10, 0, 10)), c(0, 0.5, 1))
 })
+
+
+describe("find_boundary_edges() on a large mesh", {
+  it("keeps every boundary edge past the integer-overflow threshold", {
+    # The edge key packs a vertex pair into one number. In integer
+    # arithmetic that overflows above ~46,341 vertices, and an NA key is
+    # treated as a duplicate, so the edges vanish instead of deduplicating.
+    n <- 169628L
+    faces <- data.frame(
+      i = c(1L, 3L, 5L),
+      j = c(n - 2L, n - 1L, n),
+      k = c(2L, 4L, 6L)
+    )
+    colors <- rep("a", n)
+    colors[faces$j] <- "b"
+
+    edges <- find_boundary_edges(faces, colors)
+
+    # Each face contributes two differently-coloured pairs.
+    expect_length(edges, 6)
+    expect_false(anyNA(unlist(edges)))
+  })
+})
