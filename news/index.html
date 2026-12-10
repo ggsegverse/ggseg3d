@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9025</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
-<ul><li><p>The superior viewpoint leans outward by the same offset as the inferior one, instead of looking straight down. A straight-down view showed a sliver of the medial wall along the top edge: visible but not interpretable, which made the panel read as a view from somewhere other than above. Measured on <code>dk</code>’s left hemisphere, counting regions with a quarter of their vertices visible, the lean costs four – all medial bank, which the medial view is there to show.</p></li>
+<ul><li><p>Two test fixtures caught up with ggseg.formats 0.0.4.9051, where <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/tracula.html" class="external-link">tracula()</a></code> began recording its space. <code>as_legacy_list_atlas()</code> now carries <code>space</code> across when it degrades an atlas to the legacy tagged list – as an attribute, which is where <code>as_ggseg_atlas()</code> reads it, so a round trip no longer silently drops it. And the <code><a href="../reference/add_atlas.html">add_atlas()</a></code> space warning is matched without its verb, because the message counts how many atlases lack a space and that count is now one, which changes its wording.</p></li>
+<li><p>The superior viewpoint leans outward by the same offset as the inferior one, instead of looking straight down. A straight-down view showed a sliver of the medial wall along the top edge: visible but not interpretable, which made the panel read as a view from somewhere other than above. Measured on <code>dk</code>’s left hemisphere, counting regions with a quarter of their vertices visible, the lean costs four – all medial bank, which the medial view is there to show.</p></li>
 <li><p>A 3D plot refuses an atlas whose vertex indices do not fit the mesh being drawn, instead of warning and drawing whichever indices happened to land. What came out was not a partial version of the atlas but the wrong anatomy. The error says how to fix it: rebuild against that surface, or pass the matching mesh as <code>brain_meshes</code>. 2D plotting is unaffected, so an atlas may still ship geometry only.</p></li>
 <li><p>Region boundaries are no longer lost on meshes above about 46,000 vertices. The edge key was built in integer arithmetic and overflowed to <code>NA</code>, and <code><a href="https://rdrr.io/r/base/duplicated.html" class="external-link">duplicated()</a></code> treats every <code>NA</code> after the first as a duplicate, so the edges were dropped rather than merged: 7 of 2,000 survived on a 169,628-vertex mesh.</p></li>
 <li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html" class="external-link">atlas_surface()</a></code> is re-exported.</p></li>
