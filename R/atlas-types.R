@@ -190,3 +190,32 @@ centerline_metadata <- function(atlas) {
 mesh_metadata <- function(atlas_data) {
   atlas_data[setdiff(names(atlas_data), c("vertices", "mesh"))]
 }
+
+
+#' Report data rows that matched neither geometry slot
+#'
+#' A cerebellar atlas carrying deep nuclei joins its surface and its nuclei
+#' separately, so each join sees only half the labels and would report the
+#' other half as unmatched. Only rows matching neither slot are really
+#' unmatched.
+#'
+#' @param .data Optional user data, as passed to the renderer.
+#' @param ... Prepared geometry frames, `NULL` entries ignored.
+#'
+#' @return `invisible(NULL)`, called for the warning.
+#' @keywords internal
+#' @noRd
+warn_unmatched_across_slots <- function(.data, ...) {
+  slots <- Filter(Negate(is.null), list(...))
+  if (is.null(.data) || !length(slots)) {
+    return(invisible(NULL))
+  }
+
+  keys <- ggseg.formats::resolve_join_keys(.data, slots[[1]], arg = ".data")
+  drawn <- unique(do.call(
+    rbind,
+    lapply(slots, function(slot) as.data.frame(slot)[keys])
+  ))
+
+  ggseg.formats::warn_unmatched_atlas_data(.data, drawn, keys, arg = ".data")
+}

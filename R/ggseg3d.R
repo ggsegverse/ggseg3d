@@ -272,8 +272,23 @@ prepare_brain_meshes.cerebellar_atlas <- function(
   has_deep <- ggseg.formats::has_atlas_meshes(atlas)
   surface_opacity <- surface_opacity %||% if (has_deep) 0.3 else 1
 
-  atlas_data <- prepare_atlas_data(atlas, .data, fun)
-  deep_data <- if (has_deep) prepare_mesh_atlas_data(atlas, .data, fun)
+  if (has_deep) {
+    # Each slot joins separately, so on its own each reports the other's
+    # labels as unmatched while both are drawn. Warn once, against the union.
+    muffle <- function(cnd) invokeRestart("muffleWarning")
+    atlas_data <- withCallingHandlers(
+      prepare_atlas_data(atlas, .data, fun),
+      ggseg_unmatched_data = muffle
+    )
+    deep_data <- withCallingHandlers(
+      prepare_mesh_atlas_data(atlas, .data, fun),
+      ggseg_unmatched_data = muffle
+    )
+    warn_unmatched_across_slots(.data, atlas_data, deep_data)
+  } else {
+    atlas_data <- prepare_atlas_data(atlas, .data, fun)
+    deep_data <- NULL
+  }
 
   # One pass over surface and nuclei: separately, each got its own range.
   result <- apply_colours_and_legend(
