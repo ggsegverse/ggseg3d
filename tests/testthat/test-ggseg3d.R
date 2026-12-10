@@ -401,8 +401,8 @@ test_that("cerebellar surface_opacity can be overridden", {
 test_that("deep nuclei share the surface colour scale and legend", {
   atlas <- cerebellar_with_nuclei()
 
-  # The surface merge reports the nuclei labels as unmatched.
-  expect_warning(
+  # One label per slot, so both are drawn and neither is unmatched.
+  expect_no_warning(
     prepared <- prepare_brain_meshes(
       atlas,
       .data = data.frame(
@@ -424,6 +424,38 @@ test_that("deep nuclei share the surface colour scale and legend", {
   expect_identical(prepared$legend_data$type, "continuous")
   expect_identical(prepared$legend_data$min, 1)
   expect_identical(prepared$legend_data$max, 5)
+})
+
+test_that("a cerebellar atlas warns only for labels neither slot draws", {
+  atlas <- cerebellar_with_nuclei()
+  surface <- "left_I-IV"
+  nucleus <- "Left-Dentate"
+
+  draw <- function(labels) {
+    prepare_brain_meshes(
+      atlas,
+      .data = data.frame(
+        label = labels,
+        p = seq_along(labels),
+        stringsAsFactors = FALSE
+      ),
+      colour_by = "p"
+    )
+  }
+
+  expect_no_warning(draw(surface), class = "ggseg_unmatched_data")
+  expect_no_warning(draw(nucleus), class = "ggseg_unmatched_data")
+  expect_no_warning(draw(c(surface, nucleus)), class = "ggseg_unmatched_data")
+
+  # Still reported when it is real, naming only the label nothing drew.
+  cnd <- expect_warning(
+    draw(c(surface, nucleus, "no_such_region")),
+    class = "ggseg_unmatched_data"
+  )
+  expect_match(conditionMessage(cnd), "1 row")
+  expect_match(conditionMessage(cnd), "no_such_region")
+  expect_false(grepl(nucleus, conditionMessage(cnd), fixed = TRUE))
+  expect_false(grepl(surface, conditionMessage(cnd), fixed = TRUE))
 })
 
 test_that("build_cerebellar_meshes errors when mesh unavailable", {

@@ -1,5 +1,13 @@
 # ggseg3d (development version)
 
+- A cerebellar atlas carrying deep nuclei no longer reports its own drawn
+  regions as unmatched. Its surface and its nuclei are joined separately, so
+  each join saw only half the labels and warned about the other half while both
+  were in fact drawn: plotting `suit()` with data for all 34 of its regions
+  produced two warnings naming 6 and 28 of them. Unmatched rows are now
+  resolved against the union of the two slots, so only a label neither draws is
+  reported.
+
 - Two test fixtures caught up with ggseg.formats 0.0.4.9051, where `tracula()`
   began recording its space. `as_legacy_list_atlas()` now carries `space`
   across when it degrades an atlas to the legacy tagged list -- as an
