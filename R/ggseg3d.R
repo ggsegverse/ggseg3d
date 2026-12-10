@@ -178,6 +178,11 @@ prepare_brain_meshes.cortical_atlas <- function(
   fun = mean,
   ...
 ) {
+  # An unknown argument used to land in `...` and vanish: asking a subcortical
+  # atlas for `hemisphere` -- which only the cortical method takes -- returned
+  # both hemispheres and said nothing.
+  rlang::check_dots_empty()
+
   surface <- if (surface == "LCBC") "inflated" else surface
   hemisphere <- normalize_hemisphere(hemisphere)
 
@@ -223,6 +228,11 @@ prepare_brain_meshes.subcortical_atlas <- function(
   fun = mean,
   ...
 ) {
+  # An unknown argument used to land in `...` and vanish: asking a subcortical
+  # atlas for `hemisphere` -- which only the cortical method takes -- returned
+  # both hemispheres and said nothing.
+  rlang::check_dots_empty()
+
   atlas_data <- prepare_mesh_atlas_data(atlas, .data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
@@ -269,6 +279,11 @@ prepare_brain_meshes.cerebellar_atlas <- function(
   fun = mean,
   ...
 ) {
+  # An unknown argument used to land in `...` and vanish: asking a subcortical
+  # atlas for `hemisphere` -- which only the cortical method takes -- returned
+  # both hemispheres and said nothing.
+  rlang::check_dots_empty()
+
   has_deep <- ggseg.formats::has_atlas_meshes(atlas)
   surface_opacity <- surface_opacity %||% if (has_deep) 0.3 else 1
 
@@ -356,6 +371,11 @@ prepare_brain_meshes.tract_atlas <- function(
   fun = mean,
   ...
 ) {
+  # An unknown argument used to land in `...` and vanish: asking a subcortical
+  # atlas for `hemisphere` -- which only the cortical method takes -- returned
+  # both hemispheres and said nothing.
+  rlang::check_dots_empty()
+
   tract_color <- match.arg(tract_color)
   color_by <- if (tract_color == "orientation") "orientation" else "colour"
 

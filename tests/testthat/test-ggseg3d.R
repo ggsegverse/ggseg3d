@@ -162,7 +162,10 @@ test_that("ggseg3d unified atlas without user data", {
 })
 
 test_that("ggseg3d with aseg mesh atlas", {
-  p <- ggseg3d(atlas = aseg(), hemisphere = "subcort")
+  # No `hemisphere` here: it is a cortical-only argument, and "subcort" was
+  # never a value in any hemisphere vocabulary -- it only passed because the
+  # subcortical method swallowed unknown arguments.
+  p <- ggseg3d(atlas = aseg())
   expect_s3_class(p, c("ggseg3d", "htmlwidget"))
   expect_gt(length(p$x$meshes), 0)
 })
@@ -702,4 +705,46 @@ test_that("the unknown-column error names the columns available", {
     ggseg3d(hemisphere = "left", colour_by = "p_vlaue"),
     "Available columns"
   )
+})
+
+
+describe("an argument the atlas type does not take is an error", {
+  # `hemisphere` is a formal of the cortical method only. On every other type
+  # it landed in `...` and vanished, so asking a subcortical atlas for one
+  # hemisphere returned both and said nothing.
+  it("refuses hemisphere on an atlas whose method has none", {
+    expect_error(
+      ggseg3d(atlas = aseg(), hemisphere = "left"),
+      class = "rlib_error_dots_nonempty"
+    )
+    expect_error(
+      ggseg3d(atlas = tracula(), hemisphere = "left"),
+      class = "rlib_error_dots_nonempty"
+    )
+  })
+
+  it("refuses a misspelled argument on every type", {
+    for (atlas in list(dk(), aseg(), tracula())) {
+      expect_error(
+        ggseg3d(atlas = atlas, na_color = "red"),
+        class = "rlib_error_dots_nonempty"
+      )
+    }
+  })
+
+  it("still takes hemisphere where the method declares one", {
+    both <- ggseg3d(atlas = dk())
+    one <- ggseg3d(atlas = dk(), hemisphere = "left")
+
+    expect_lt(length(one$x$meshes), length(both$x$meshes))
+  })
+
+  it("adds a mesh atlas to a surface host without forwarding surface", {
+    # add_atlas() passes the host's surface so the two are drawn alike, but
+    # only a cortical method takes one.
+    host <- ggseg3d(atlas = dk(), hemisphere = "left", surface = "pial")
+
+    expect_no_error(result <- add_atlas(host, aseg()))
+    expect_gt(length(result$x$meshes), length(host$x$meshes))
+  })
 })
