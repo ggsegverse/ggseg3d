@@ -1,5 +1,11 @@
 # ggseg3d (development version)
 
+- `suit()` is reachable after `library(ggseg3d)`. It was the one atlas the
+  re-export block omitted, while this package rendered cerebellar atlases
+  and its own tests reached into ggseg.formats for it.
+- The intro vignette's four images reach the tarball. `.Rbuildignore`
+  carried a bare `img`, which as a regex with no anchors also matched
+  `vignettes/img/`.
 - An argument the atlas type does not take is now an error instead of being
   silently dropped. `hemisphere` is a formal of the cortical method only, so
   `ggseg3d(atlas = aseg(), hemisphere = "left")` returned *both* hemispheres
