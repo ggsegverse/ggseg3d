@@ -1,5 +1,11 @@
 # ggseg3d (development version)
 
+- `add_atlas()` combines `aseg()` with `tracula()` instead of refusing them.
+  Both record `mni305` since ggseg.formats 0.0.4.9053, so there is no longer an
+  unknown space to refuse on; the test that pinned the refusal asserted a fact
+  that stopped being true, and main was red against a current ggseg.formats.
+  The refusal itself is still covered, against an atlas built without a space.
+
 - A cerebellar atlas carrying deep nuclei no longer reports its own drawn
   regions as unmatched. Its surface and its nuclei are joined separately, so
   each join saw only half the labels and warned about the other half while both
