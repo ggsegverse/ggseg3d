@@ -339,10 +339,26 @@ describe("space_mismatch_defect()", {
 
 
 describe("add_atlas() space handling", {
-  it("skips a mesh atlas whose space cannot be compared with the host's", {
-    # aseg's pipeline cannot declare a space yet, so the pair cannot be
-    # compared. The verb is left out of the match: it agrees with a count.
+  it("combines two mesh atlases that agree on their space", {
+    # Both record mni305 since ggseg.formats 0.0.4.9053, which is what the
+    # space property was added for: this pairing used to be refused.
     p <- ggseg3d(atlas = aseg())
+    before <- length(p$x$meshes)
+
+    expect_no_warning(result <- add_atlas(p, tracula()))
+    expect_gt(length(result$x$meshes), before)
+  })
+
+  it("skips a mesh atlas whose space cannot be compared with the host's", {
+    # Built without a space rather than borrowing a bundled atlas that
+    # happens to lack one: every bundled mesh atlas now records it.
+    unrecorded <- ggseg.formats::ggseg_atlas(
+      atlas = "unrecorded",
+      type = "subcortical",
+      core = ggseg.formats::atlas_core(aseg()),
+      data = ggseg.formats::atlas_data(aseg())
+    )
+    p <- ggseg3d(atlas = unrecorded)
     before <- length(p$x$meshes)
 
     expect_warning(
