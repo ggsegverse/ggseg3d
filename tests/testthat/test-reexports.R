@@ -1,3 +1,21 @@
+# Pull one Rd tag's contents out of a parsed help page. Both blocks below
+# derive their expected set from ggseg.formats' own Rd families rather than
+# listing names, so a new export cannot go missing unnoticed.
+rd_parts <- function(rd, what) {
+  tags <- vapply(
+    rd,
+    function(x) {
+      tag <- attr(x, "Rd_tag")
+      if (is.null(tag)) "" else tag
+    },
+    character(1)
+  )
+  unlist(lapply(
+    rd[tags == what],
+    function(x) trimws(paste(unlist(x), collapse = ""))
+  ))
+}
+
 describe("re-exported ggseg.formats accessors (ggsegverse/ggseg#183)", {
   accessors <- c(
     "atlas_name",
@@ -47,20 +65,6 @@ describe("re-exported ggseg.formats accessors (ggsegverse/ggseg#183)", {
 
   # ggseg.formats groups read-only accessors with @family.
   formats_accessors <- function() {
-    rd_parts <- function(rd, what) {
-      tags <- vapply(
-        rd,
-        function(x) {
-          tag <- attr(x, "Rd_tag")
-          if (is.null(tag)) "" else tag
-        },
-        character(1)
-      )
-      unlist(lapply(
-        rd[tags == what],
-        function(x) trimws(paste(unlist(x), collapse = ""))
-      ))
-    }
     db <- tools::Rd_db("ggseg.formats")
     family <- Filter(
       function(rd) "atlas accessors" %in% rd_parts(rd, "\\concept"),
@@ -111,51 +115,33 @@ describe("re-exported bundled atlases", {
   # rather than listed here, so a fifth bundled atlas cannot go missing
   # without failing.
   bundled_atlases <- function() {
-    rd_concepts <- function(rd) {
-      tags <- vapply(
-        rd,
-        function(x) {
-          tag <- attr(x, "Rd_tag")
-          if (is.null(tag)) "" else tag
-        },
-        character(1)
-      )
-      unlist(lapply(
-        rd[tags == "\\concept"],
-        function(x) trimws(paste(unlist(x), collapse = ""))
-      ))
-    }
-    rd_aliases <- function(rd) {
-      tags <- vapply(
-        rd,
-        function(x) {
-          tag <- attr(x, "Rd_tag")
-          if (is.null(tag)) "" else tag
-        },
-        character(1)
-      )
-      unlist(lapply(
-        rd[tags == "\\alias"],
-        function(x) trimws(paste(unlist(x), collapse = ""))
-      ))
-    }
     db <- tools::Rd_db("ggseg.formats")
-    family <- Filter(function(rd) "ggseg_atlases" %in% rd_concepts(rd), db)
-    aliases <- sort(unique(unlist(lapply(family, rd_aliases))))
+    family <- Filter(
+      function(rd) "ggseg_atlases" %in% rd_parts(rd, "\\concept"),
+      db
+    )
+    aliases <- sort(unique(unlist(lapply(family, rd_parts, "\\alias"))))
     intersect(aliases, getNamespaceExports("ggseg.formats"))
   }
 
-  it("are reachable after library(ggseg3d) alone", {
-    atlases <- bundled_atlases()
+  atlases <- bundled_atlases()
+
+  it("are a set this test can see", {
+    # Guards both tests below: on an empty set the second would report zero
+    # expectations, which testthat 3e records as a skip, not a failure.
     expect_gte(length(atlases), 4L)
+  })
+
+  it("are reachable after library(ggseg3d) alone", {
     expect_in(atlases, getNamespaceExports("ggseg3d"))
   })
 
   it("are the ggseg.formats functions, not copies", {
-    for (name in bundled_atlases()) {
+    for (name in atlases) {
       expect_identical(
         getExportedValue("ggseg3d", name),
-        getExportedValue("ggseg.formats", name)
+        getExportedValue("ggseg.formats", name),
+        label = name
       )
     }
   })

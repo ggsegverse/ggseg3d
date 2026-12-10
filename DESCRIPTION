@@ -43,7 +43,7 @@ Suggests:
     rmarkdown,
     shiny,
     spelling,
-    testthat (>= 3.0.0),
+    testthat (>= 3.1.10),
     webshot2
 VignetteBuilder: 
     knitr
