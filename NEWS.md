@@ -1,5 +1,14 @@
 # ggseg3d (development version)
 
+- An argument the atlas type does not take is now an error instead of being
+  silently dropped. `hemisphere` is a formal of the cortical method only, so
+  `ggseg3d(atlas = aseg(), hemisphere = "left")` returned *both* hemispheres
+  and warned nothing, while the same request in 2D was honoured; a misspelled
+  argument vanished the same way. The error names the offending argument.
+- `add_atlas()` no longer forwards the host's `surface` to an atlas whose
+  method has no `surface` argument. It passed it to every type, which was
+  invisible only because the argument was being swallowed.
+
 - `add_atlas()` combines `aseg()` with `tracula()` instead of refusing them.
   Both record `mni305` since ggseg.formats 0.0.4.9053, so there is no longer an
   unknown space to refuse on; the test that pinned the refusal asserted a fact

@@ -501,12 +501,30 @@ added_atlas_meshes <- function(p, atlas, is_rgl, ...) {
   dots <- list(...)
   if (!is_rgl && !"surface" %in% names(dots)) {
     host <- host_surface(p)
-    if (!is.null(host)) {
+    # Only a cortical atlas is drawn on a chosen surface; the rest carry their
+    # own geometry. Passing it regardless used to be invisible, because the
+    # method dropped it into `...`.
+    if (!is.null(host) && accepts_surface(atlas)) {
       dots$surface <- host
     }
   }
   prepared <- do.call(prepare_brain_meshes, c(list(atlas), dots))
   prepared$meshes %||% list()
+}
+
+
+#' Whether this atlas's mesh method takes a `surface`
+#'
+#' Asked of the method rather than hard-coded against the type, so a new atlas
+#' type that gains a surface argument needs no change here.
+#' @noRd
+accepts_surface <- function(atlas) {
+  method <- utils::getS3method(
+    "prepare_brain_meshes",
+    class(atlas)[1],
+    optional = TRUE
+  )
+  !is.null(method) && "surface" %in% names(formals(method))
 }
 
 
