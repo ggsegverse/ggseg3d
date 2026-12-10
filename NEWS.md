@@ -1,5 +1,13 @@
 # ggseg3d (development version)
 
+- Two test fixtures caught up with ggseg.formats 0.0.4.9051, where `tracula()`
+  began recording its space. `as_legacy_list_atlas()` now carries `space`
+  across when it degrades an atlas to the legacy tagged list -- as an
+  attribute, which is where `as_ggseg_atlas()` reads it, so a round trip no
+  longer silently drops it. And the `add_atlas()` space warning is matched
+  without its verb, because the message counts how many atlases
+  lack a space and that count is now one, which changes its wording.
+
 - The superior viewpoint leans outward by the same offset as the inferior
   one, instead of looking straight down. A straight-down view showed a
   sliver of the medial wall along the top edge: visible but not

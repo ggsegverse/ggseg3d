@@ -244,7 +244,9 @@ as_legacy_list_atlas <- function(
       data = ggseg.formats::atlas_data(atlas),
       provenance = ggseg.formats::atlas_provenance(atlas)
     ),
-    class = c(type, "ggseg_atlas", "list")
+    class = c(type, "ggseg_atlas", "list"),
+    # An attribute, not a list element: read with `attr()`, not `$`.
+    space = ggseg.formats::atlas_space(atlas)
   )
 }
 

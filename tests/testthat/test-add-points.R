@@ -340,14 +340,14 @@ describe("space_mismatch_defect()", {
 
 describe("add_atlas() space handling", {
   it("skips a mesh atlas whose space cannot be compared with the host's", {
-    # Both carry coordinates and neither records a space, so they cannot be
-    # known to line up -- aseg is MNI305 and tracula was built in MNI152.
+    # aseg's pipeline cannot declare a space yet, so the pair cannot be
+    # compared. The verb is left out of the match: it agrees with a count.
     p <- ggseg3d(atlas = aseg())
     before <- length(p$x$meshes)
 
     expect_warning(
       result <- add_atlas(p, tracula()),
-      "do not record which coordinate space"
+      "record which coordinate space"
     )
     expect_length(result$x$meshes, before)
   })
