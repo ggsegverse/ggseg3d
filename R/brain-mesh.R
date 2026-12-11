@@ -250,7 +250,7 @@ map_vertex_values <- function(atlas_data, n_vertices, values, fill) {
 
 #' Map atlas vertex indices to mesh colors
 #'
-#' Given a ggseg_atlas with vertices column and a brain mesh, creates a color
+#' Given a ggseg_atlas with vertices column and a brain mesh, creates a colour
 #' vector for each mesh vertex based on which region it belongs to.
 #'
 #' @param atlas_data Data frame with region, colour, and vertices columns

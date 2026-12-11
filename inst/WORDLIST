@@ -3,6 +3,7 @@ aseg
 Athanasia
 cancelled
 caudate
+centered
 centerline
 centerlines
 centre
@@ -13,6 +14,7 @@ cingulate
 CMD
 colorbar
 colorMode
+colors
 colour
 Colour
 coloured
@@ -25,6 +27,8 @@ doi
 dOutput
 dplyr
 DTI
+etc
+extra's
 fibre
 flatmap
 flatmaps
@@ -63,6 +67,7 @@ occipital
 Optimising
 OrbitControls
 ORCID
+org
 parcellation
 parcellations
 pial
@@ -79,6 +84,7 @@ putamen
 rayshader
 Rayshader
 rayshader's
+regex
 renderer
 renderGgseg
 repositioned
@@ -101,6 +107,7 @@ tractography
 tracula
 UI
 unrecognised
+urls
 userMatrix
 walkthrough
 WebGL
