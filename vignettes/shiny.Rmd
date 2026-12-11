@@ -51,7 +51,7 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   output$brain <- renderGgseg3d({
-    hemi <- if (input$hemi == "both") NULL else input$hemi
+    hemi <- if (input$hemi == "both") c("left", "right") else input$hemi
 
     ggseg3d(hemisphere = hemi) |>
       pan_camera("left lateral")
@@ -139,11 +139,11 @@ server <- function(input, output, session) {
   })
 
   observeEvent(input$view, {
-    updateGgseg3dCamera("brain", input$view)
+    updateGgseg3dCamera(session, "brain", input$view)
   })
 
   observeEvent(input$bg, {
-    updateGgseg3dBackground("brain", input$bg)
+    updateGgseg3dBackground(session, "brain", input$bg)
   })
 }
 ```

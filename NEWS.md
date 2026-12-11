@@ -1,5 +1,12 @@
 # ggseg3d (development version)
 
+- The Shiny vignette passes `session` to `updateGgseg3dCamera()` and
+  `updateGgseg3dBackground()`. Both take `(session, outputId, ...)`, and the
+  worked example supplied two arguments, binding the output id to `session`.
+  The vignette runs with `eval = FALSE`, so nothing caught it.
+- Its worked app renders both hemispheres for the "both" choice instead of
+  passing `hemisphere = NULL`, which overrode the default and drew an empty
+  brain with no warning.
 - `suit()` is reachable after `library(ggseg3d)`. It was the one atlas the
   re-export block omitted, while this package rendered cerebellar atlases
   and its own tests reached into ggseg.formats for it.
