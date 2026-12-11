@@ -43,4 +43,5 @@ to see their documentation.
   [`is_atlas_polygon()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geometry_type.html),
   [`is_atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_geometry_type.html),
   [`legacy_region_map()`](https://ggsegverse.github.io/ggseg.formats/reference/legacy_region_map.html),
+  [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.html),
   [`tracula()`](https://ggsegverse.github.io/ggseg.formats/reference/tracula.html)

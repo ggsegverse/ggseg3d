@@ -2,6 +2,19 @@
 
 ## ggseg3d (development version)
 
+- [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.html)
+  is reachable after
+  [`library(ggseg3d)`](https://github.com/ggsegverse/ggseg3d). It was
+  the one atlas the re-export block omitted, while this package rendered
+  cerebellar atlases and its own tests reached into ggseg.formats for
+  it.
+
+- The tarball can rebuild its own intro vignette. `.Rbuildignore`
+  carried a bare `img`, which as a regex with no anchors also stripped
+  `vignettes/img/`, so rebuilding from the tarball lost all four
+  figures. The shipped HTML was unaffected – vignettes are rendered
+  before those patterns are applied – but `R CMD check` rebuilds them.
+
 - An argument the atlas type does not take is now an error instead of
   being silently dropped. `hemisphere` is a formal of the cortical
   method only, so `ggseg3d(atlas = aseg(), hemisphere = "left")`
@@ -28,10 +41,11 @@
 - A cerebellar atlas carrying deep nuclei no longer reports its own
   drawn regions as unmatched. Its surface and its nuclei are joined
   separately, so each join saw only half the labels and warned about the
-  other half while both were in fact drawn: plotting `suit()` with data
-  for all 34 of its regions produced two warnings naming 6 and 28 of
-  them. Unmatched rows are now resolved against the union of the two
-  slots, so only a label neither draws is reported.
+  other half while both were in fact drawn: plotting
+  [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.html)
+  with data for all 34 of its regions produced two warnings naming 6 and
+  28 of them. Unmatched rows are now resolved against the union of the
+  two slots, so only a label neither draws is reported.
 
 - Two test fixtures caught up with ggseg.formats 0.0.4.9051, where
   [`tracula()`](https://ggsegverse.github.io/ggseg.formats/reference/tracula.html)
