@@ -1,4 +1,5 @@
-#' @importFrom ggseg.formats dk aseg tracula atlas_name atlas_core atlas_data
+#' @importFrom ggseg.formats dk aseg tracula suit atlas_name atlas_core
+#'   atlas_data
 #'   atlas_regions atlas_labels
 #'   atlas_hemi atlas_display atlas_type atlas_views atlas_context
 #'   atlas_undrawn atlas_views_empty atlas_region_semantics atlas_palette
@@ -7,6 +8,9 @@
 #'   atlas_centerlines atlas_meshes atlas_provenance atlas_space
 #'   atlas_surface is_atlas_sf
 #'   is_atlas_polygon legacy_region_map
+#'   atlas_schema atlas_schema_version atlas_schema_is_current
+#'   has_atlas_geom has_atlas_vertices has_atlas_meshes
+#'   has_atlas_centerlines has_atlas_3d
 NULL
 
 #' @export
@@ -17,6 +21,9 @@ ggseg.formats::aseg
 
 #' @export
 ggseg.formats::tracula
+
+#' @export
+ggseg.formats::suit
 
 #' @export
 ggseg.formats::atlas_name

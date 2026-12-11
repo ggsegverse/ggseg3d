@@ -1,3 +1,21 @@
+# Pull one Rd tag's contents out of a parsed help page. Both blocks below
+# derive their expected set from ggseg.formats' own Rd families rather than
+# listing names, so a new export cannot go missing unnoticed.
+rd_parts <- function(rd, what) {
+  tags <- vapply(
+    rd,
+    function(x) {
+      tag <- attr(x, "Rd_tag")
+      if (is.null(tag)) "" else tag
+    },
+    character(1)
+  )
+  unlist(lapply(
+    rd[tags == what],
+    function(x) trimws(paste(unlist(x), collapse = ""))
+  ))
+}
+
 describe("re-exported ggseg.formats accessors (ggsegverse/ggseg#183)", {
   accessors <- c(
     "atlas_name",
@@ -47,20 +65,6 @@ describe("re-exported ggseg.formats accessors (ggsegverse/ggseg#183)", {
 
   # ggseg.formats groups read-only accessors with @family.
   formats_accessors <- function() {
-    rd_parts <- function(rd, what) {
-      tags <- vapply(
-        rd,
-        function(x) {
-          tag <- attr(x, "Rd_tag")
-          if (is.null(tag)) "" else tag
-        },
-        character(1)
-      )
-      unlist(lapply(
-        rd[tags == what],
-        function(x) trimws(paste(unlist(x), collapse = ""))
-      ))
-    }
     db <- tools::Rd_db("ggseg.formats")
     family <- Filter(
       function(rd) "atlas accessors" %in% rd_parts(rd, "\\concept"),
@@ -101,5 +105,25 @@ describe("re-exported ggseg.formats accessors (ggsegverse/ggseg#183)", {
 
   it("really withholds the accessors it says it withholds", {
     expect_false(any(names(not_reexported) %in% getNamespaceExports("ggseg3d")))
+  })
+})
+
+describe("re-exported bundled atlases", {
+  # suit() was the one gap in a 41-entry block: ggseg re-exported it, ggseg3d
+  # did not, while ggseg3d rendered cerebellar atlases and its own tests
+  # reached for ggseg.formats::suit(). The set is derived from the Rd concept
+  # rather than listed here, so a fifth bundled atlas cannot go missing
+  # without failing.
+  it("are reachable after library(ggseg3d) alone", {
+    db <- tools::Rd_db("ggseg.formats")
+    family <- Filter(
+      function(rd) "ggseg_atlases" %in% rd_parts(rd, "\\concept"),
+      db
+    )
+    aliases <- sort(unique(unlist(lapply(family, rd_parts, "\\alias"))))
+    atlases <- intersect(aliases, getNamespaceExports("ggseg.formats"))
+
+    expect_gte(length(atlases), 4L)
+    expect_in(atlases, getNamespaceExports("ggseg3d"))
   })
 })
