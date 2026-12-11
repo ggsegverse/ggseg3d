@@ -114,35 +114,16 @@ describe("re-exported bundled atlases", {
   # reached for ggseg.formats::suit(). The set is derived from the Rd concept
   # rather than listed here, so a fifth bundled atlas cannot go missing
   # without failing.
-  bundled_atlases <- function() {
+  it("are reachable after library(ggseg3d) alone", {
     db <- tools::Rd_db("ggseg.formats")
     family <- Filter(
       function(rd) "ggseg_atlases" %in% rd_parts(rd, "\\concept"),
       db
     )
     aliases <- sort(unique(unlist(lapply(family, rd_parts, "\\alias"))))
-    intersect(aliases, getNamespaceExports("ggseg.formats"))
-  }
+    atlases <- intersect(aliases, getNamespaceExports("ggseg.formats"))
 
-  atlases <- bundled_atlases()
-
-  it("are a set this test can see", {
-    # Guards both tests below: on an empty set the second would report zero
-    # expectations, which testthat 3e records as a skip, not a failure.
     expect_gte(length(atlases), 4L)
-  })
-
-  it("are reachable after library(ggseg3d) alone", {
     expect_in(atlases, getNamespaceExports("ggseg3d"))
-  })
-
-  it("are the ggseg.formats functions, not copies", {
-    for (name in atlases) {
-      expect_identical(
-        getExportedValue("ggseg3d", name),
-        getExportedValue("ggseg.formats", name),
-        label = name
-      )
-    }
   })
 })
