@@ -1,8 +1,8 @@
 # ggseg3d (development version)
 
 - `Language` is en-GB, matching the prose and the rest of the ecosystem.
-  Eight roxygen lines said "color" while describing a parameter named
-  `colour`; they now agree.
+  Eight documentation lines used the American spelling of colour while
+  describing a parameter named `colour`; they now agree.
 - The Shiny vignette passes `session` to `updateGgseg3dCamera()` and
   `updateGgseg3dBackground()`. Both take `(session, outputId, ...)`, and the
   worked example supplied two arguments, binding the output id to `session`.
