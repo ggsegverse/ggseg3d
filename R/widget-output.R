@@ -73,12 +73,12 @@ updateGgseg3dCamera <- function(session, outputId, camera) {
 
 #' Update background in Shiny
 #'
-#' Sends a message to update the background color of a ggseg3d widget
+#' Sends a message to update the background colour of a ggseg3d widget
 #' in a Shiny app.
 #'
 #' @param session The Shiny session object
 #' @param outputId The output ID of the ggseg3d widget
-#' @param colour Background color (hex or named color)
+#' @param colour Background colour (hex or named colour)
 #'
 #' @return None, called for side effects (sends message to client)
 #'

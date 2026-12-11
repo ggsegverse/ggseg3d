@@ -11,13 +11,13 @@ updateGgseg3dBackground(session, outputId, colour)
 
 \item{outputId}{The output ID of the ggseg3d widget}
 
-\item{colour}{Background color (hex or named color)}
+\item{colour}{Background colour (hex or named colour)}
 }
 \value{
 None, called for side effects (sends message to client)
 }
 \description{
-Sends a message to update the background color of a ggseg3d widget
+Sends a message to update the background colour of a ggseg3d widget
 in a Shiny app.
 }
 \examples{

@@ -2,20 +2,20 @@
 % Please edit documentation in R/additions.R
 \name{set_background}
 \alias{set_background}
-\title{Set background color of ggseg3d plot}
+\title{Set background colour of ggseg3d plot}
 \usage{
 set_background(p, colour = "#ffffff")
 }
 \arguments{
 \item{p}{A \code{ggseg3d} widget or \code{ggsegray} rgl object.}
 
-\item{colour}{string. Background color (hex or named color)}
+\item{colour}{string. Background colour (hex or named colour)}
 }
 \value{
 The input object (modified), for piping.
 }
 \description{
-Changes the background color of a ggseg3d widget or ggsegray rgl scene.
+Changes the background colour of a ggseg3d widget or ggsegray rgl scene.
 }
 \examples{
 ggseg3d() |> set_background("black")

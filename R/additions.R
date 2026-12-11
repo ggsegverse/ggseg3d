@@ -178,12 +178,12 @@ pan_camera <- function(p, camera) {
 }
 
 
-#' Set background color of ggseg3d plot
+#' Set background colour of ggseg3d plot
 #'
-#' Changes the background color of a ggseg3d widget or ggsegray rgl scene.
+#' Changes the background colour of a ggseg3d widget or ggsegray rgl scene.
 #'
 #' @inheritParams add_glassbrain
-#' @param colour string. Background color (hex or named color)
+#' @param colour string. Background colour (hex or named colour)
 #'
 #' @return The input object (modified), for piping.
 #' @family brain modifiers
@@ -284,7 +284,7 @@ set_dimensions <- function(p, width = NULL, height = NULL) {
 #' edges must have been computed at creation time via `edge_by`.
 #'
 #' @inheritParams add_glassbrain
-#' @param colour string. Edge colour (hex or named color). Set to NULL to
+#' @param colour string. Edge colour (hex or named colour). Set to NULL to
 #'   hide edges.
 #' @param width numeric. Width of edge lines (default: 1). Note: line width > 1
 #'   may not render on all systems due to WebGL limitations.
@@ -350,7 +350,7 @@ set_edges <- function(p, colour = "black", width = 1) {
 #' Enable flat shading for ggseg3d plot
 #'
 #' Disables lighting effects to show colors exactly as specified.
-#' Useful for screenshots where accurate color reproduction is needed,
+#' Useful for screenshots where accurate colour reproduction is needed,
 #' such as atlas creation pipelines that extract contours from images.
 #'
 #' @inheritParams set_dimensions

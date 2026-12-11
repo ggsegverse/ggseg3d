@@ -9,7 +9,7 @@ set_edges(p, colour = "black", width = 1)
 \arguments{
 \item{p}{A \code{ggseg3d} widget or \code{ggsegray} rgl object.}
 
-\item{colour}{string. Edge colour (hex or named color). Set to NULL to
+\item{colour}{string. Edge colour (hex or named colour). Set to NULL to
 hide edges.}
 
 \item{width}{numeric. Width of edge lines (default: 1). Note: line width > 1
