@@ -22,7 +22,7 @@ Pipe-friendly functions to modify the 3D widget
 - [`pan_camera()`](https://ggsegverse.github.io/ggseg3d/reference/pan_camera.md)
   : Pan camera position of ggseg3d plot
 - [`set_background()`](https://ggsegverse.github.io/ggseg3d/reference/set_background.md)
-  : Set background color of ggseg3d plot
+  : Set background colour of ggseg3d plot
 - [`set_dimensions()`](https://ggsegverse.github.io/ggseg3d/reference/set_dimensions.md)
   : Set widget dimensions
 - [`set_edges()`](https://ggsegverse.github.io/ggseg3d/reference/set_edges.md)

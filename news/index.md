@@ -2,6 +2,10 @@
 
 ## ggseg3d (development version)
 
+- `Language` is en-GB, matching the prose and the rest of the ecosystem.
+  Eight documentation lines used the American spelling of colour while
+  describing a parameter named `colour`; they now agree.
+
 - The Shiny vignette passes `session` to
   [`updateGgseg3dCamera()`](https://ggsegverse.github.io/ggseg3d/reference/updateGgseg3dCamera.md)
   and

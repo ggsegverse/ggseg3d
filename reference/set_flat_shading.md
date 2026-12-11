@@ -1,7 +1,7 @@
 # Enable flat shading for ggseg3d plot
 
 Disables lighting effects to show colors exactly as specified. Useful
-for screenshots where accurate color reproduction is needed, such as
+for screenshots where accurate colour reproduction is needed, such as
 atlas creation pipelines that extract contours from images.
 
 ## Usage

@@ -1,6 +1,6 @@
-# Set background color of ggseg3d plot
+# Set background colour of ggseg3d plot
 
-Changes the background color of a ggseg3d widget or ggsegray rgl scene.
+Changes the background colour of a ggseg3d widget or ggsegray rgl scene.
 
 ## Usage
 
@@ -16,7 +16,7 @@ set_background(p, colour = "#ffffff")
 
 - colour:
 
-  string. Background color (hex or named color)
+  string. Background colour (hex or named colour)
 
 ## Value
 

@@ -19,7 +19,7 @@ set_edges(p, colour = "black", width = 1)
 
 - colour:
 
-  string. Edge colour (hex or named color). Set to NULL to hide edges.
+  string. Edge colour (hex or named colour). Set to NULL to hide edges.
 
 - width:
 
