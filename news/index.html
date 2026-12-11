@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9030</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9031</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
-<ul><li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/suit.html" class="external-link">suit()</a></code> is reachable after <code><a href="https://github.com/ggsegverse/ggseg3d" class="external-link">library(ggseg3d)</a></code>. It was the one atlas the re-export block omitted, while this package rendered cerebellar atlases and its own tests reached into ggseg.formats for it.</p></li>
+<ul><li><p>The Shiny vignette passes <code>session</code> to <code><a href="../reference/updateGgseg3dCamera.html">updateGgseg3dCamera()</a></code> and <code><a href="../reference/updateGgseg3dBackground.html">updateGgseg3dBackground()</a></code>. Both take <code>(session, outputId, ...)</code>, and the worked example supplied two arguments, binding the output id to <code>session</code>.</p></li>
+<li><p>Its worked app renders both hemispheres for the “both” choice instead of passing <code>hemisphere = NULL</code>, which overrode the default and drew an empty brain with no warning.</p></li>
+<li><p>Spelling failures fail <code>R CMD check</code>. <code>tests/spelling.R</code> ran with <code>error = FALSE</code>, where the gate was the <code>spelling.Rout.save</code> output comparison instead; that file is gone, so the test now errors directly.</p></li>
+<li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/suit.html" class="external-link">suit()</a></code> is reachable after <code><a href="https://github.com/ggsegverse/ggseg3d" class="external-link">library(ggseg3d)</a></code>. It was the one atlas the re-export block omitted, while this package rendered cerebellar atlases and its own tests reached into ggseg.formats for it.</p></li>
 <li><p>The tarball can rebuild its own intro vignette. <code>.Rbuildignore</code> carried a bare <code>img</code>, which as a regex with no anchors also stripped <code>vignettes/img/</code>, so rebuilding from the tarball lost all four figures. The shipped HTML was unaffected – vignettes are rendered before those patterns are applied – but <code>R CMD check</code> rebuilds them.</p></li>
 <li><p>An argument the atlas type does not take is now an error instead of being silently dropped. <code>hemisphere</code> is a formal of the cortical method only, so <code>ggseg3d(atlas = aseg(), hemisphere = "left")</code> returned <em>both</em> hemispheres and warned nothing, while the same request in 2D was honoured; a misspelled argument vanished the same way. The error names the offending argument.</p></li>
 <li><p><code><a href="../reference/add_atlas.html">add_atlas()</a></code> no longer forwards the host’s <code>surface</code> to an atlas whose method has no <code>surface</code> argument. It passed it to every type, which was invisible only because the argument was being swallowed.</p></li>

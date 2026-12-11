@@ -2,6 +2,22 @@
 
 ## ggseg3d (development version)
 
+- The Shiny vignette passes `session` to
+  [`updateGgseg3dCamera()`](https://ggsegverse.github.io/ggseg3d/reference/updateGgseg3dCamera.md)
+  and
+  [`updateGgseg3dBackground()`](https://ggsegverse.github.io/ggseg3d/reference/updateGgseg3dBackground.md).
+  Both take `(session, outputId, ...)`, and the worked example supplied
+  two arguments, binding the output id to `session`.
+
+- Its worked app renders both hemispheres for the “both” choice instead
+  of passing `hemisphere = NULL`, which overrode the default and drew an
+  empty brain with no warning.
+
+- Spelling failures fail `R CMD check`. `tests/spelling.R` ran with
+  `error = FALSE`, where the gate was the `spelling.Rout.save` output
+  comparison instead; that file is gone, so the test now errors
+  directly.
+
 - [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.html)
   is reachable after
   [`library(ggseg3d)`](https://github.com/ggsegverse/ggseg3d). It was

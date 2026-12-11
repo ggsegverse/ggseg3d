@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9030</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9031</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -115,7 +115,7 @@ output and render functions, plus reactive updates.</p>
 <span></span>
 <span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">output</span><span class="op">$</span><span class="va">brain</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ggseg3d-shiny.html">renderGgseg3d</a></span><span class="op">(</span><span class="op">{</span></span>
-<span>    <span class="va">hemi</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">hemi</span> <span class="op">==</span> <span class="st">"both"</span><span class="op">)</span> <span class="cn">NULL</span> <span class="kw">else</span> <span class="va">input</span><span class="op">$</span><span class="va">hemi</span></span>
+<span>    <span class="va">hemi</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">hemi</span> <span class="op">==</span> <span class="st">"both"</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span> <span class="kw">else</span> <span class="va">input</span><span class="op">$</span><span class="va">hemi</span></span>
 <span></span>
 <span>    <span class="fu"><a href="../reference/ggseg3d.html">ggseg3d</a></span><span class="op">(</span>hemisphere <span class="op">=</span> <span class="va">hemi</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>      <span class="fu"><a href="../reference/pan_camera.html">pan_camera</a></span><span class="op">(</span><span class="st">"left lateral"</span><span class="op">)</span></span>
@@ -195,11 +195,11 @@ without re-rendering:</p>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">view</span>, <span class="op">{</span></span>
-<span>    <span class="fu"><a href="../reference/updateGgseg3dCamera.html">updateGgseg3dCamera</a></span><span class="op">(</span><span class="st">"brain"</span>, <span class="va">input</span><span class="op">$</span><span class="va">view</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="../reference/updateGgseg3dCamera.html">updateGgseg3dCamera</a></span><span class="op">(</span><span class="va">session</span>, <span class="st">"brain"</span>, <span class="va">input</span><span class="op">$</span><span class="va">view</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">bg</span>, <span class="op">{</span></span>
-<span>    <span class="fu"><a href="../reference/updateGgseg3dBackground.html">updateGgseg3dBackground</a></span><span class="op">(</span><span class="st">"brain"</span>, <span class="va">input</span><span class="op">$</span><span class="va">bg</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="../reference/updateGgseg3dBackground.html">updateGgseg3dBackground</a></span><span class="op">(</span><span class="va">session</span>, <span class="st">"brain"</span>, <span class="va">input</span><span class="op">$</span><span class="va">bg</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 <p>These updates are faster than re-rendering the entire widget.</p>
