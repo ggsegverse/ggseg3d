@@ -3,7 +3,6 @@
 - The Shiny vignette passes `session` to `updateGgseg3dCamera()` and
   `updateGgseg3dBackground()`. Both take `(session, outputId, ...)`, and the
   worked example supplied two arguments, binding the output id to `session`.
-  The vignette runs with `eval = FALSE`, so nothing caught it.
 - Its worked app renders both hemispheres for the "both" choice instead of
   passing `hemisphere = NULL`, which overrode the default and drew an empty
   brain with no warning.
