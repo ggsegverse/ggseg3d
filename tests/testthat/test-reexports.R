@@ -43,6 +43,7 @@ describe("re-exported ggseg.formats accessors (ggsegverse/ggseg#183)", {
     "atlas_provenance",
     "atlas_space",
     "atlas_surface",
+    "atlas_template",
     "atlas_schema",
     "atlas_schema_version",
     "atlas_schema_is_current",
