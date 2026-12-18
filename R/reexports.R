@@ -6,7 +6,7 @@
 #'   atlas_plot_palette
 #'   atlas_geom atlas_geometry_type atlas_sf atlas_polygons atlas_vertices
 #'   atlas_centerlines atlas_meshes atlas_provenance atlas_space
-#'   atlas_surface is_atlas_sf
+#'   atlas_surface atlas_template is_atlas_sf
 #'   is_atlas_polygon legacy_region_map
 #'   atlas_schema atlas_schema_version atlas_schema_is_current
 #'   has_atlas_geom has_atlas_vertices has_atlas_meshes
@@ -99,6 +99,9 @@ ggseg.formats::atlas_space
 
 #' @export
 ggseg.formats::atlas_surface
+
+#' @export
+ggseg.formats::atlas_template
 
 #' @export
 ggseg.formats::legacy_region_map

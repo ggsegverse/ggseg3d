@@ -1,3 +1,9 @@
+# ggseg3d 2.1.2.9033
+
+- `atlas_template()` is re-exported. ggseg3d imports ggseg.formats rather
+  than attaching it, so only the deprecated `atlas_surface()` was reachable
+  and following its advice gave `could not find function "atlas_template"`.
+
 # ggseg3d (development version)
 
 - `Language` is en-GB, matching the prose and the rest of the ecosystem.
