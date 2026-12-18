@@ -1,5 +1,14 @@
 # Changelog
 
+## ggseg3d 2.1.2.9033
+
+- [`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
+  is re-exported. ggseg3d imports ggseg.formats rather than attaching
+  it, so only the deprecated
+  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
+  was reachable and following its advice gave
+  `could not find function "atlas_template"`.
+
 ## ggseg3d (development version)
 
 - `Language` is en-GB, matching the prose and the rest of the ecosystem.
@@ -100,7 +109,7 @@
   dropped rather than merged: 7 of 2,000 survived on a 169,628-vertex
   mesh.
 
-- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html)
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html)
   is re-exported.
 
 - [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)

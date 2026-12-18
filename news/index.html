@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9032</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9033</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,6 +48,11 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.1.2.9033" id="ggseg3d-2129033">ggseg3d 2.1.2.9033<a class="anchor" aria-label="anchor" href="#ggseg3d-2129033"></a></h2>
+<ul><li>
+<code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html" class="external-link">atlas_template()</a></code> is re-exported. ggseg3d imports ggseg.formats rather than attaching it, so only the deprecated <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html" class="external-link">atlas_surface()</a></code> was reachable and following its advice gave <code>could not find function "atlas_template"</code>.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="ggseg3d-development-version">ggseg3d (development version)<a class="anchor" aria-label="anchor" href="#ggseg3d-development-version"></a></h2>
 <ul><li><p><code>Language</code> is en-GB, matching the prose and the rest of the ecosystem. Eight documentation lines used the American spelling of colour while describing a parameter named <code>colour</code>; they now agree.</p></li>
 <li><p>The Shiny vignette passes <code>session</code> to <code><a href="../reference/updateGgseg3dCamera.html">updateGgseg3dCamera()</a></code> and <code><a href="../reference/updateGgseg3dBackground.html">updateGgseg3dBackground()</a></code>. Both take <code>(session, outputId, ...)</code>, and the worked example supplied two arguments, binding the output id to <code>session</code>.</p></li>
@@ -63,7 +68,7 @@
 <li><p>The superior viewpoint leans outward by the same offset as the inferior one, instead of looking straight down. A straight-down view showed a sliver of the medial wall along the top edge: visible but not interpretable, which made the panel read as a view from somewhere other than above. Measured on <code>dk</code>’s left hemisphere, counting regions with a quarter of their vertices visible, the lean costs four – all medial bank, which the medial view is there to show.</p></li>
 <li><p>A 3D plot refuses an atlas whose vertex indices do not fit the mesh being drawn, instead of warning and drawing whichever indices happened to land. What came out was not a partial version of the atlas but the wrong anatomy. The error says how to fix it: rebuild against that surface, or pass the matching mesh as <code>brain_meshes</code>. 2D plotting is unaffected, so an atlas may still ship geometry only.</p></li>
 <li><p>Region boundaries are no longer lost on meshes above about 46,000 vertices. The edge key was built in integer arithmetic and overflowed to <code>NA</code>, and <code><a href="https://rdrr.io/r/base/duplicated.html" class="external-link">duplicated()</a></code> treats every <code>NA</code> after the first as a duplicate, so the edges were dropped rather than merged: 7 of 2,000 survived on a 169,628-vertex mesh.</p></li>
-<li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.html" class="external-link">atlas_surface()</a></code> is re-exported.</p></li>
+<li><p><code><a href="https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.html" class="external-link">atlas_surface()</a></code> is re-exported.</p></li>
 <li><p><code><a href="../reference/ggseg3d.html">ggseg3d()</a></code> gains <code>fun</code>, and combines repeated <code>.data</code> rows for a region with it (<code>mean</code> by default) instead of drawing the region once per row, as <code>ggseg::geom_brain()</code> does. <code><a href="../reference/ggsegray.html">ggsegray()</a></code> and <code><a href="../reference/add_atlas.html">add_atlas()</a></code> take it through <code>...</code>.</p></li>
 <li><p>A <code>.data</code> column that shadows one of the atlas’s own is dropped and the atlas’s kept, as <code>ggseg::geom_brain()</code> does, instead of renaming the atlas’s to <code>atlas_&lt;name&gt;</code>. Passing <code>hemi</code> alongside <code>label</code> drew nothing at all for the hemisphere the data did not name.</p></li>
 <li><p><code><a href="../reference/add_atlas.html">add_atlas()</a></code> refuses two atlases whose coordinates cannot be known to line up, instead of drawing one of them in the wrong place. A host drawn on a surface this package supplies is unaffected, since the surface positions it.</p></li>
