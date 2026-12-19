@@ -1,3 +1,8 @@
+# ggseg3d 2.1.2.9036
+
+- A `# nolint` directive that sat on its own line is removed. It named a
+  check but applied to the comment line itself, so it suppressed nothing.
+
 # ggseg3d 2.1.2.9034
 
 ## Breaking changes

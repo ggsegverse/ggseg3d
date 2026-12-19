@@ -910,7 +910,6 @@ tube_quad_faces <- function(n_points, segments) {
 #' @keywords internal
 #' @noRd
 compute_parallel_transp_fr <- function(curve) {
-  # nolint: object_length_linter
   n <- nrow(curve)
 
   tangents <- matrix(0, nrow = n, ncol = 3)
