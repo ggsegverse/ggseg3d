@@ -1,3 +1,9 @@
+# ggseg3d 2.1.2.9035
+
+- Three `# nolint` directives are removed. The bracket form is not valid
+  syntax, so each suppressed every check on its line rather than the one it
+  named, and none of the three was suppressing anything.
+
 # ggseg3d 2.1.2.9034
 
 ## Breaking changes

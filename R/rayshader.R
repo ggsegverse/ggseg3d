@@ -51,7 +51,7 @@
 #' @export
 ggsegray <- function(
   .data = NULL,
-  atlas = dk(), # nolint [object_usage_linter]
+  atlas = dk(),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
