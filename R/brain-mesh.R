@@ -201,7 +201,7 @@ abort_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
     return(invisible(NULL))
   }
 
-  pct <- round(100 * outside / length(idx), 1) # nolint: object_usage_linter
+  pct <- round(100 * outside / length(idx), 1) # nolint: object_usage_linter.
   cli::cli_abort(c(
     "Atlas vertices do not fit the {.val {surface}} mesh.",
     "x" = "{outside} of {length(idx)} ({pct}%) fall outside its

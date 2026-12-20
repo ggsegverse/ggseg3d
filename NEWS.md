@@ -1,3 +1,9 @@
+# ggseg3d 2.1.2.9037
+
+- 10 `# nolint` directives named a check but omitted the trailing period the
+  syntax requires, so each suppressed every check on its line instead of the
+  one it named.
+
 # ggseg3d 2.1.2.9034
 
 ## Breaking changes
