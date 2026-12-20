@@ -72,7 +72,7 @@ camera_preset_to_position <- function(preset) {
   pos <- presets[[preset]]
   if (is.null(pos)) {
     # nolint next: object_usage_linter.
-    available <- unique(gsub("_", " ", names(presets)))
+    available <- unique(gsub("_", " ", names(presets), fixed = TRUE))
     cli::cli_abort(c(
       "Unknown camera preset {.val {preset}}.",
       "i" = "Available presets: {.val {available}}"
