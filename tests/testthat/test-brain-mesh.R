@@ -840,3 +840,20 @@ describe("edge_by reaches the boundary-edge computation", {
     ))
   })
 })
+
+
+describe("the cortical surface vocabulary", {
+  it("is ggseg.meshes' list plus the inflated surface ggseg.formats bundles", {
+    # `resolve_brain_mesh()` cannot derive its default from
+    # ggseg.meshes::available_cortical_surfaces(): ggseg.meshes is a Suggests,
+    # so evaluating it would fail where the package is absent. The literal is
+    # therefore load-bearing, and this is what stops it drifting.
+    skip_if_not_installed("ggseg.meshes")
+
+    literal <- eval(formals(resolve_brain_mesh)$surface)
+    expect_setequal(
+      literal,
+      c("inflated", ggseg.meshes::available_cortical_surfaces())
+    )
+  })
+})
