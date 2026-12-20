@@ -319,7 +319,7 @@ resolve_markers <- function(data, coords, colour, size, text) {
   # A missing coordinate would otherwise draw at the origin, inside the brain.
   keep <- stats::complete.cases(out$x, out$y, out$z)
   if (!all(keep)) {
-    dropped <- sum(!keep) # nolint: object_usage_linter
+    dropped <- sum(!keep) # nolint: object_usage_linter.
     cli::cli_warn("Dropped {dropped} marker{?s} with missing coordinates.")
     out <- lapply(out, function(v) if (is.null(v)) NULL else v[keep])
     if (length(out$x) == 0L) {

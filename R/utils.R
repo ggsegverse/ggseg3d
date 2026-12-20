@@ -5,7 +5,7 @@ check_ggseg3d <- function(
 ) {
   if (!inherits(p, "ggseg3d")) {
     cli::cli_abort(
-      "{.arg {arg}} must be a {.cls ggseg3d} widget, not {.obj_type_friendly {p}}.", # nolint: line_length_linter
+      "{.arg {arg}} must be a {.cls ggseg3d} widget, not {.obj_type_friendly {p}}.", # nolint: line_length_linter.
       call = call
     )
   }
@@ -43,7 +43,7 @@ check_plot_columns <- function(
 
   # Geometry columns are list columns, never colour or label candidates.
   geometry_cols <- c("vertices", "mesh", "points", "tangents")
-  available <- setdiff(names(atlas_data), geometry_cols) # nolint: object_usage_linter, line_length_linter
+  available <- setdiff(names(atlas_data), geometry_cols) # nolint: object_usage_linter, line_length_linter.
 
   cli::cli_abort(
     c(
@@ -79,7 +79,7 @@ normalize_hemisphere <- function(hemisphere, call = rlang::caller_env()) {
   matched <- canonical[as.character(hemisphere)]
 
   if (anyNA(matched)) {
-    unknown <- unique(hemisphere[is.na(matched)]) # nolint: object_usage_linter
+    unknown <- unique(hemisphere[is.na(matched)]) # nolint: object_usage_linter.
     cli::cli_abort(
       c(
         "{.arg hemisphere} must be {.val left} or {.val right}, not
