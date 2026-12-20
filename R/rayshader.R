@@ -51,7 +51,7 @@
 #' @export
 ggsegray <- function(
   .data = NULL,
-  atlas = dk(), # nolint [object_usage_linter]
+  atlas = dk(),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -297,7 +297,7 @@ check_ggsegray <- function(
 ) {
   if (!inherits(p, "ggsegray")) {
     cli::cli_abort(
-      "{.arg {arg}} must be a {.cls ggsegray} object, not {.obj_type_friendly {p}}.", # nolint: line_length_linter
+      "{.arg {arg}} must be a {.cls ggsegray} object, not {.obj_type_friendly {p}}.", # nolint: line_length_linter.
       call = call
     )
   }

@@ -98,7 +98,7 @@ add_glassbrain <- function(
 
   if (is_rgl) {
     lapply(entries, function(entry) {
-      mesh3d <- mesh_entry_to_mesh3d(entry) # nolint [object_usage_linter]
+      mesh3d <- mesh_entry_to_mesh3d(entry)
       rgl::shade3d(mesh3d)
     })
   } else {
@@ -160,7 +160,7 @@ pan_camera <- function(p, camera) {
       ))
     }
 
-    um <- look_at_origin(cam_pos) # nolint [object_usage_linter]
+    um <- look_at_origin(cam_pos)
     rgl::view3d(userMatrix = um, fov = 0)
     return(p)
   }

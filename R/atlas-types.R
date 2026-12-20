@@ -66,7 +66,7 @@ drop_duplicate_labels <- function(atlas_data) {
     return(atlas_data)
   }
 
-  dupes <- unique(atlas_data$label[is_duplicate]) # nolint: object_usage_linter
+  dupes <- unique(atlas_data$label[is_duplicate]) # nolint: object_usage_linter.
   cli::cli_warn(c(
     "Dropping {sum(is_duplicate)} duplicated atlas row{?s}: {.val {dupes}}.",
     "i" = "{.field label} must be unique; a duplicate draws the same region

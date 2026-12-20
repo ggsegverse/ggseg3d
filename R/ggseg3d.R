@@ -138,7 +138,7 @@ ggseg3d <- function(
 #' @export
 #' @keywords internal
 prepare_brain_meshes.default <- function(atlas, ...) {
-  cls <- paste(class(atlas), collapse = "/") # nolint: object_usage_linter
+  cls <- paste(class(atlas), collapse = "/") # nolint: object_usage_linter.
   cli::cli_abort(c(
     "No method for atlas of class {.val {cls}}.",
     "i" = "Expected {.cls cortical_atlas}, {.cls subcortical_atlas},
