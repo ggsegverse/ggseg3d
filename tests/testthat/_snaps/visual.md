@@ -114,9 +114,21 @@
       print(widget_summary(p), row.names = FALSE)
     Output
              name n_vertices n_faces x_min x_max y_min y_max z_min z_max  color_mode
-       cerebellum      30595   58239 -53.6    56 -91.7     0 -64.6     0 vertexcolor
+       cerebellum      39449   66927 -53.6  56.0 -91.7   0.0 -64.6   0.0 vertexcolor
+          Dentate        735    1466 -21.1  -6.7 -68.9 -49.0 -42.5 -26.0   facecolor
+          Dentate        794    1584   7.2  22.2 -69.1 -48.3 -43.5 -25.8   facecolor
+       Interposed        162     320  -8.9  -4.1 -62.3 -53.4 -33.1 -24.9   facecolor
+       Interposed        174     344   5.1  10.6 -61.9 -53.2 -33.5 -24.8   facecolor
+        Fastigial         11      18  -1.4  -1.2 -54.8 -54.6 -27.4 -27.2   facecolor
+        Fastigial         12      20   2.3   2.5 -54.7 -54.5 -27.4 -27.1   facecolor
        n_colors opacity is_flatmap
-              3       1      FALSE
+             21     0.3      FALSE
+              1     1.0      FALSE
+              1     1.0      FALSE
+              1     1.0      FALSE
+              1     1.0      FALSE
+              1     1.0      FALSE
+              1     1.0      FALSE
 
 # cortical + glassbrain composes as expected
 
@@ -210,11 +222,23 @@
       print(widget_summary(p), row.names = FALSE)
     Output
                     name n_vertices n_faces x_min x_max  y_min y_max z_min z_max
-        glass brain left      10242   20480 -83.0   0.0 -108.0 108.0 -72.9  73.0
-       glass brain right      10242   20480   0.0  81.8 -107.7 107.7 -73.3  73.3
-              cerebellum      30595   58239 -53.6  56.0  -91.7   0.0 -64.6   0.0
+        glass brain left      10242   20480 -66.7   0.0 -102.7  66.0 -44.2  76.2
+       glass brain right      10242   20480   0.0  65.7 -102.5  65.8 -44.5  76.5
+              cerebellum      39449   66927 -53.6  56.0  -91.7   0.0 -64.6   0.0
+                 Dentate        735    1466 -21.1  -6.7  -68.9 -49.0 -42.5 -26.0
+                 Dentate        794    1584   7.2  22.2  -69.1 -48.3 -43.5 -25.8
+              Interposed        162     320  -8.9  -4.1  -62.3 -53.4 -33.1 -24.9
+              Interposed        174     344   5.1  10.6  -61.9 -53.2 -33.5 -24.8
+               Fastigial         11      18  -1.4  -1.2  -54.8 -54.6 -27.4 -27.2
+               Fastigial         12      20   2.3   2.5  -54.7 -54.5 -27.4 -27.1
         color_mode n_colors opacity is_flatmap
        vertexcolor        1    0.15      FALSE
        vertexcolor        1    0.15      FALSE
-       vertexcolor        3    1.00      FALSE
+       vertexcolor       21    0.30      FALSE
+         facecolor        1    1.00      FALSE
+         facecolor        1    1.00      FALSE
+         facecolor        1    1.00      FALSE
+         facecolor        1    1.00      FALSE
+         facecolor        1    1.00      FALSE
+         facecolor        1    1.00      FALSE
 

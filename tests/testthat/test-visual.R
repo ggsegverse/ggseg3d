@@ -28,7 +28,7 @@ test_that("aseg subcortical atlas produces stable mesh layout", {
 
 test_that("cerebellar atlas produces stable mesh layout", {
   skip_on_cran()
-  p <- ggseg3d(atlas = make_test_cerebellar_atlas())
+  p <- ggseg3d(atlas = ggseg.formats::suit())
   expect_snapshot(print(widget_summary(p), row.names = FALSE))
 })
 
@@ -48,7 +48,7 @@ test_that("aseg + glassbrain composes as expected", {
 
 test_that("cerebellar + glassbrain composes as expected", {
   skip_on_cran()
-  p <- ggseg3d(atlas = make_test_cerebellar_atlas()) |>
+  p <- ggseg3d(atlas = ggseg.formats::suit()) |>
     add_glassbrain(hemisphere = c("left", "right"), opacity = 0.15)
   expect_snapshot(print(widget_summary(p), row.names = FALSE))
 })
