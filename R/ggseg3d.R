@@ -260,6 +260,9 @@ prepare_brain_meshes.subcortical_atlas <- function(
 #'   removes the roughly one-triangle-wide fringe along every border -- about
 #'   3 mm on an fsaverage5 surface. It costs around half the vertices again on
 #'   the surfaces it touches; set `FALSE` for the smaller widget.
+#' @param surface For a cerebellar atlas, `"suit"` (the default) draws the
+#'   3D SUIT surface and `"suit_flat"` the SUIT flatmap, which needs
+#'   ggseg.meshes. For a cortical atlas, see [resolve_brain_mesh()].
 #' @param surface_opacity Numeric opacity for the cerebellar surface mesh.
 #'   Defaults to `0.3` when deep nuclei are present and `1` otherwise.
 #' @export
@@ -268,6 +271,7 @@ prepare_brain_meshes.subcortical_atlas <- function(
 prepare_brain_meshes.cerebellar_atlas <- function(
   atlas,
   .data = NULL,
+  surface = c("suit", "suit_flat"),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -283,6 +287,7 @@ prepare_brain_meshes.cerebellar_atlas <- function(
   # atlas for `hemisphere` -- which only the cortical method takes -- returned
   # both hemispheres and said nothing.
   rlang::check_dots_empty()
+  surface <- match.arg(surface)
 
   has_deep <- ggseg.formats::has_atlas_meshes(atlas)
   surface_opacity <- surface_opacity %||% if (has_deep) 0.3 else 1
@@ -327,7 +332,8 @@ prepare_brain_meshes.cerebellar_atlas <- function(
     label_by = label_by,
     opacity = surface_opacity,
     na_alpha = na_alpha,
-    split_boundaries = split_boundaries
+    split_boundaries = split_boundaries,
+    surface = surface
   )
 
   if (has_deep) {

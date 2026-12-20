@@ -42,6 +42,7 @@
 \method{prepare_brain_meshes}{cerebellar_atlas}(
   atlas,
   .data = NULL,
+  surface = c("suit", "suit_flat"),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -78,9 +79,9 @@ prepare_brain_meshes(atlas, ...)
 \item{.data}{A data.frame to use for plot aesthetics. Must include a
 column called "region" corresponding to regions.}
 
-\item{surface}{Surface type: \code{"inflated"}, \code{"semi-inflated"}, \code{"white"},
-\code{"pial"}, \code{"midthickness"}, \code{"sphere"}, \code{"smoothwm"} or \code{"orig"}.
-\code{\link[=ggseg3d]{ggseg3d()}} additionally accepts \code{"LCBC"}, an alias for \code{"inflated"}.}
+\item{surface}{For a cerebellar atlas, \code{"suit"} (the default) draws the
+3D SUIT surface and \code{"suit_flat"} the SUIT flatmap, which needs
+ggseg.meshes. For a cortical atlas, see \code{\link[=resolve_brain_mesh]{resolve_brain_mesh()}}.}
 
 \item{hemisphere}{Character vector of hemispheres: \code{"left"}, \code{"right"}.
 \code{"lh"} and \code{"rh"} are accepted as well.}
