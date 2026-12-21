@@ -1,5 +1,5 @@
 describe("colour_join_digest()", {
-  it("changes when regions keep their colours but swap which region has which", {
+  it("changes when regions swap which colour they carry", {
     # The guard for the snapshots has to be guarded itself. A mis-join
     # permutes the colour vector without changing its contents, which is
     # exactly what `n_colors` cannot see -- so rotate the palette within a
