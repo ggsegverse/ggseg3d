@@ -521,18 +521,24 @@ build_cerebellar_meshes <- function(
   label_by = "region",
   opacity = 1,
   na_alpha = 1,
-  split_boundaries = TRUE
+  split_boundaries = TRUE,
+  surface = "suit"
 ) {
-  mesh <- ggseg.formats::get_cerebellar_mesh()
+  mesh <- if (surface == "suit_flat") {
+    check_ggseg_meshes(surface)
+    ggseg.meshes::get_cerebellar_flatmap()
+  } else {
+    ggseg.formats::get_cerebellar_mesh()
+  }
 
   if (is.null(mesh)) {
-    cli::cli_abort("SUIT cerebellar mesh not available.")
+    cli::cli_abort("SUIT cerebellar {.val {surface}} mesh not available.")
   }
 
   mesh <- as_one_based_mesh(mesh)
 
   n_vertices <- nrow(mesh$vertices)
-  abort_vertex_space_mismatch(atlas_data, n_vertices, "suit")
+  abort_vertex_space_mismatch(atlas_data, n_vertices, surface)
   vertex_colors <- vertices_to_colors(atlas_data, n_vertices, na_colour)
   vertex_labels <- vertices_to_labels(
     atlas_data,
