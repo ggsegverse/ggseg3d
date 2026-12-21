@@ -18,7 +18,8 @@ add_glassbrain(
 \item{p}{A \code{ggseg3d} widget or \code{ggsegray} rgl object.}
 
 \item{hemisphere}{Character vector. Hemispheres to add: \code{"left"},
-\code{"right"}, or both. \code{"lh"} and \code{"rh"} are accepted as well.}
+\code{"right"}, or both. \code{"lh"} and \code{"rh"} are accepted as well. The order
+given is the order the hemispheres are drawn in.}
 
 \item{surface}{Surface type: \code{"inflated"}, \code{"semi-inflated"}, \code{"white"},
 \code{"pial"}, \code{"midthickness"}, \code{"sphere"}, \code{"smoothwm"} or \code{"orig"}.

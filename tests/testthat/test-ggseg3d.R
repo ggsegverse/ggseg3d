@@ -739,6 +739,16 @@ describe("an argument the atlas type does not take is an error", {
     expect_lt(length(one$x$meshes), length(both$x$meshes))
   })
 
+  it("draws hemispheres in the order given, left first by default", {
+    default_order <- widget_summary(ggseg3d(atlas = dk()))$name
+    reversed <- widget_summary(
+      ggseg3d(atlas = dk(), hemisphere = c("right", "left"))
+    )$name
+
+    expect_equal(default_order, c("left inflated", "right inflated"))
+    expect_equal(reversed, rev(default_order))
+  })
+
   it("adds a mesh atlas to a surface host without forwarding surface", {
     # add_atlas() passes the host's surface so the two are drawn alike, but
     # only a cortical method takes one.

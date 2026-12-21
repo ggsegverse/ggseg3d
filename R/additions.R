@@ -8,7 +8,8 @@
 #'
 #' @param p A `ggseg3d` widget or `ggsegray` rgl object.
 #' @param hemisphere Character vector. Hemispheres to add: `"left"`,
-#'   `"right"`, or both. `"lh"` and `"rh"` are accepted as well.
+#'   `"right"`, or both. `"lh"` and `"rh"` are accepted as well. The order
+#'   given is the order the hemispheres are drawn in.
 #' @param colour Character. Colour for the glass brain surface (hex or named).
 #' @param opacity Numeric. Transparency of the glass brain (0-1).
 #' @param fit Whether to scale an `"inflated"` glass brain onto the extent a
