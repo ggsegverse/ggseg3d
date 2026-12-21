@@ -6,9 +6,9 @@
                  name n_vertices n_faces x_min x_max  y_min y_max z_min z_max
         left inflated      15444   25614   -83   0.0 -108.0 108.0 -72.9  73.0
        right inflated      15446   25616     0  81.8 -107.7 107.7 -73.3  73.3
-        color_mode n_colors opacity is_flatmap
-       vertexcolor       36       1      FALSE
-       vertexcolor       36       1      FALSE
+        color_mode n_colors colour_join opacity is_flatmap
+       vertexcolor       36    78001f96       1      FALSE
+       vertexcolor       36    78001f96       1      FALSE
 
 # dk single hemisphere has medial edge at midline
 
@@ -17,8 +17,8 @@
     Output
                 name n_vertices n_faces x_min x_max y_min y_max z_min z_max
        left inflated      15444   25614   -83     0  -108   108 -72.9    73
-        color_mode n_colors opacity is_flatmap
-       vertexcolor       36       1      FALSE
+        color_mode n_colors colour_join opacity is_flatmap
+       vertexcolor       36    78001f96       1      FALSE
 
 ---
 
@@ -27,8 +27,8 @@
     Output
                  name n_vertices n_faces x_min x_max  y_min y_max z_min z_max
        right inflated      15446   25616     0  81.8 -107.7 107.7 -73.3  73.3
-        color_mode n_colors opacity is_flatmap
-       vertexcolor       36       1      FALSE
+        color_mode n_colors colour_join opacity is_flatmap
+       vertexcolor       36    78001f96       1      FALSE
 
 # dk pial surface produces stable mesh layout
 
@@ -38,9 +38,9 @@
              name n_vertices n_faces x_min x_max  y_min y_max z_min z_max  color_mode
         left pial      15444   25614   -70     0 -104.7  68.9 -48.3  78.1 vertexcolor
        right pial      15446   25616     0    70 -104.4  69.2 -48.4  79.2 vertexcolor
-       n_colors opacity is_flatmap
-             36       1      FALSE
-             36       1      FALSE
+       n_colors colour_join opacity is_flatmap
+             36    78001f96       1      FALSE
+             36    78001f96       1      FALSE
 
 # aseg subcortical atlas produces stable mesh layout
 
@@ -77,36 +77,36 @@
               cc central        267     530  -2.4   2.4 -10.6   4.9  21.4  29.6
          cc mid anterior        305     606  -2.4   2.4   4.4  19.8  13.1  26.2
              cc anterior        504    1004  -2.5   3.0  15.3  32.9  -3.3  17.0
-       color_mode n_colors opacity is_flatmap
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
-        facecolor        1       1      FALSE
+       color_mode n_colors colour_join opacity is_flatmap
+        facecolor        1    76f1b6ce       1      FALSE
+        facecolor        1    05f59523       1      FALSE
+        facecolor        1    f061984b       1      FALSE
+        facecolor        1    009f441e       1      FALSE
+        facecolor        1    1ba6b055       1      FALSE
+        facecolor        1    88f4f0b6       1      FALSE
+        facecolor        1    3c776ce0       1      FALSE
+        facecolor        1    efcf60a2       1      FALSE
+        facecolor        1    2bdf3f88       1      FALSE
+        facecolor        1    8c5ea8f1       1      FALSE
+        facecolor        1    ca9e2bc9       1      FALSE
+        facecolor        1    f093d8b6       1      FALSE
+        facecolor        1    76f1b6ce       1      FALSE
+        facecolor        1    05f59523       1      FALSE
+        facecolor        1    f061984b       1      FALSE
+        facecolor        1    009f441e       1      FALSE
+        facecolor        1    b3e9c6c1       1      FALSE
+        facecolor        1    3c776ce0       1      FALSE
+        facecolor        1    efcf60a2       1      FALSE
+        facecolor        1    2bdf3f88       1      FALSE
+        facecolor        1    8c5ea8f1       1      FALSE
+        facecolor        1    ca9e2bc9       1      FALSE
+        facecolor        1    de08cd34       1      FALSE
+        facecolor        1    3c89dd8f       1      FALSE
+        facecolor        1    62bc78ae       1      FALSE
+        facecolor        1    90f4a7fb       1      FALSE
+        facecolor        1    d0963e7d       1      FALSE
+        facecolor        1    892ab818       1      FALSE
+        facecolor        1    ad29bad5       1      FALSE
 
 # cerebellar atlas produces stable mesh layout
 
@@ -121,14 +121,14 @@
        Interposed        174     344   5.1  10.6 -61.9 -53.2 -33.5 -24.8   facecolor
         Fastigial         11      18  -1.4  -1.2 -54.8 -54.6 -27.4 -27.2   facecolor
         Fastigial         12      20   2.3   2.5 -54.7 -54.5 -27.4 -27.1   facecolor
-       n_colors opacity is_flatmap
-             21     0.3      FALSE
-              1     1.0      FALSE
-              1     1.0      FALSE
-              1     1.0      FALSE
-              1     1.0      FALSE
-              1     1.0      FALSE
-              1     1.0      FALSE
+       n_colors colour_join opacity is_flatmap
+             21    1c88cc6e     0.3      FALSE
+              1    35783805     1.0      FALSE
+              1    35783805     1.0      FALSE
+              1    c9b3429e     1.0      FALSE
+              1    c9b3429e     1.0      FALSE
+              1    dc4363e7     1.0      FALSE
+              1    dc4363e7     1.0      FALSE
 
 # cortical + glassbrain composes as expected
 
@@ -140,11 +140,11 @@
        glass brain right      10242   20480     0  81.8 -107.7 107.7 -73.3  73.3
            left inflated      15444   25614   -83   0.0 -108.0 108.0 -72.9  73.0
           right inflated      15446   25616     0  81.8 -107.7 107.7 -73.3  73.3
-        color_mode n_colors opacity is_flatmap
-       vertexcolor        1     0.2      FALSE
-       vertexcolor        1     0.2      FALSE
-       vertexcolor       36     1.0      FALSE
-       vertexcolor       36     1.0      FALSE
+        color_mode n_colors colour_join opacity is_flatmap
+       vertexcolor        1    871fe47e     0.2      FALSE
+       vertexcolor        1    74fd20d1     0.2      FALSE
+       vertexcolor       36    78001f96     1.0      FALSE
+       vertexcolor       36    78001f96     1.0      FALSE
 
 # aseg + glassbrain composes as expected
 
@@ -183,38 +183,38 @@
               cc central        267     530  -2.4   2.4  -10.6   4.9  21.4  29.6
          cc mid anterior        305     606  -2.4   2.4    4.4  19.8  13.1  26.2
              cc anterior        504    1004  -2.5   3.0   15.3  32.9  -3.3  17.0
-        color_mode n_colors opacity is_flatmap
-       vertexcolor        1    0.15      FALSE
-       vertexcolor        1    0.15      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
+        color_mode n_colors colour_join opacity is_flatmap
+       vertexcolor        1    871fe47e    0.15      FALSE
+       vertexcolor        1    74fd20d1    0.15      FALSE
+         facecolor        1    76f1b6ce    1.00      FALSE
+         facecolor        1    05f59523    1.00      FALSE
+         facecolor        1    f061984b    1.00      FALSE
+         facecolor        1    009f441e    1.00      FALSE
+         facecolor        1    1ba6b055    1.00      FALSE
+         facecolor        1    88f4f0b6    1.00      FALSE
+         facecolor        1    3c776ce0    1.00      FALSE
+         facecolor        1    efcf60a2    1.00      FALSE
+         facecolor        1    2bdf3f88    1.00      FALSE
+         facecolor        1    8c5ea8f1    1.00      FALSE
+         facecolor        1    ca9e2bc9    1.00      FALSE
+         facecolor        1    f093d8b6    1.00      FALSE
+         facecolor        1    76f1b6ce    1.00      FALSE
+         facecolor        1    05f59523    1.00      FALSE
+         facecolor        1    f061984b    1.00      FALSE
+         facecolor        1    009f441e    1.00      FALSE
+         facecolor        1    b3e9c6c1    1.00      FALSE
+         facecolor        1    3c776ce0    1.00      FALSE
+         facecolor        1    efcf60a2    1.00      FALSE
+         facecolor        1    2bdf3f88    1.00      FALSE
+         facecolor        1    8c5ea8f1    1.00      FALSE
+         facecolor        1    ca9e2bc9    1.00      FALSE
+         facecolor        1    de08cd34    1.00      FALSE
+         facecolor        1    3c89dd8f    1.00      FALSE
+         facecolor        1    62bc78ae    1.00      FALSE
+         facecolor        1    90f4a7fb    1.00      FALSE
+         facecolor        1    d0963e7d    1.00      FALSE
+         facecolor        1    892ab818    1.00      FALSE
+         facecolor        1    ad29bad5    1.00      FALSE
 
 # cerebellar + glassbrain composes as expected
 
@@ -231,14 +231,14 @@
               Interposed        174     344   5.1  10.6  -61.9 -53.2 -33.5 -24.8
                Fastigial         11      18  -1.4  -1.2  -54.8 -54.6 -27.4 -27.2
                Fastigial         12      20   2.3   2.5  -54.7 -54.5 -27.4 -27.1
-        color_mode n_colors opacity is_flatmap
-       vertexcolor        1    0.15      FALSE
-       vertexcolor        1    0.15      FALSE
-       vertexcolor       21    0.30      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
-         facecolor        1    1.00      FALSE
+        color_mode n_colors colour_join opacity is_flatmap
+       vertexcolor        1    871fe47e    0.15      FALSE
+       vertexcolor        1    74fd20d1    0.15      FALSE
+       vertexcolor       21    1c88cc6e    0.30      FALSE
+         facecolor        1    35783805    1.00      FALSE
+         facecolor        1    35783805    1.00      FALSE
+         facecolor        1    c9b3429e    1.00      FALSE
+         facecolor        1    c9b3429e    1.00      FALSE
+         facecolor        1    dc4363e7    1.00      FALSE
+         facecolor        1    dc4363e7    1.00      FALSE
 
