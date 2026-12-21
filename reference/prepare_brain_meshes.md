@@ -43,6 +43,7 @@ prepare_brain_meshes(
 prepare_brain_meshes(
   atlas,
   .data = NULL,
+  surface = c("suit", "suit_flat"),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -88,10 +89,10 @@ prepare_brain_meshes(atlas, ...)
 
 - surface:
 
-  Surface type: `"inflated"`, `"semi-inflated"`, `"white"`, `"pial"`,
-  `"midthickness"`, `"sphere"`, `"smoothwm"` or `"orig"`.
-  [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)
-  additionally accepts `"LCBC"`, an alias for `"inflated"`.
+  For a cerebellar atlas, `"suit"` (the default) draws the 3D SUIT
+  surface and `"suit_flat"` the SUIT flatmap, which needs ggseg.meshes.
+  For a cortical atlas, see
+  [`resolve_brain_mesh()`](https://ggsegverse.github.io/ggseg3d/reference/resolve_brain_mesh.md).
 
 - hemisphere:
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## ggseg3d 2.1.2.9035
+
+- A cerebellar atlas can be drawn on the SUIT flatmap:
+  `ggseg3d(atlas = suit(), surface = "suit_flat")`. The flatmap shipped
+  in ggseg.meshes but no rendering path could select it, because the
+  cerebellar method took no `surface` argument.
+
 ## ggseg3d 2.1.2.9034
 
 ### Breaking changes

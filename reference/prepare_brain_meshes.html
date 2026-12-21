@@ -11,7 +11,7 @@ Builds mesh data structures and legend data from a ggseg_atlas."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9034</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9035</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -94,6 +94,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span><span class="fu">prepare_brain_meshes</span><span class="op">(</span></span>
 <span>  <span class="va">atlas</span>,</span>
 <span>  .data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  surface <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"suit"</span>, <span class="st">"suit_flat"</span><span class="op">)</span>,</span>
 <span>  label_by <span class="op">=</span> <span class="st">"region"</span>,</span>
 <span>  text_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_by <span class="op">=</span> <span class="st">"colour"</span>,</span>
@@ -140,9 +141,9 @@ column called "region" corresponding to regions.</p></dd>
 
 
 <dt id="arg-surface">surface<a class="anchor" aria-label="anchor" href="#arg-surface"></a></dt>
-<dd><p>Surface type: <code>"inflated"</code>, <code>"semi-inflated"</code>, <code>"white"</code>,
-<code>"pial"</code>, <code>"midthickness"</code>, <code>"sphere"</code>, <code>"smoothwm"</code> or <code>"orig"</code>.
-<code><a href="ggseg3d.html">ggseg3d()</a></code> additionally accepts <code>"LCBC"</code>, an alias for <code>"inflated"</code>.</p></dd>
+<dd><p>For a cerebellar atlas, <code>"suit"</code> (the default) draws the
+3D SUIT surface and <code>"suit_flat"</code> the SUIT flatmap, which needs
+ggseg.meshes. For a cortical atlas, see <code><a href="resolve_brain_mesh.html">resolve_brain_mesh()</a></code>.</p></dd>
 
 
 <dt id="arg-hemisphere">hemisphere<a class="anchor" aria-label="anchor" href="#arg-hemisphere"></a></dt>
