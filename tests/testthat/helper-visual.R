@@ -1,5 +1,20 @@
 # Textual mesh summary for expect_snapshot().
 
+# Short digest of the region -> colour pairing, which `n_colors` cannot see:
+# any permutation of the palette across regions leaves the count identical.
+# shortcut: digests the exact hex, so a snapshot of an interpolated (gradient)
+# fill could differ marginally by platform; swap in a rank-coded pairing if a
+# continuous-fill plot is ever snapshotted.
+colour_join_digest <- function(m) {
+  colors <- m$colors %||% character(0)
+  if (length(colors) == 0) {
+    return(NA_character_)
+  }
+  labels <- m$vertexLabels %||% rep(m$name %||% NA_character_, length(colors))
+  pairs <- sort(unique(paste(labels, colors, sep = "=")))
+  substr(rlang::hash(pairs), 1, 8)
+}
+
 widget_summary <- function(p, coord_digits = 1) {
   meshes <- p$x$meshes
   if (length(meshes) == 0) {
@@ -28,7 +43,7 @@ widget_summary <- function(p, coord_digits = 1) {
       z_max = z_range[2],
       color_mode = m$colorMode %||% NA_character_,
       n_colors = length(unique(colors)),
-      # No hash of exact colours: interpolation differs marginally by platform.
+      colour_join = colour_join_digest(m),
       opacity = m$opacity %||% 1,
       is_flatmap = isTRUE(m$isFlatmap),
       stringsAsFactors = FALSE
