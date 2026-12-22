@@ -149,7 +149,8 @@ prepare_brain_meshes.default <- function(atlas, ...) {
 #' @method prepare_brain_meshes cortical_atlas
 #' @inheritParams ggseg3d
 #' @param hemisphere Character vector of hemispheres: `"left"`, `"right"`.
-#'   `"lh"` and `"rh"` are accepted as well.
+#'   `"lh"` and `"rh"` are accepted as well. The order given is the order the
+#'   hemispheres are drawn in.
 #' @param edge_by Column name for region boundary edge grouping
 #' @param split_boundaries Draw parcel borders where the parcellation puts
 #'   them, rather than on the nearest mesh edge (`TRUE`, the default). Faces
@@ -165,7 +166,7 @@ prepare_brain_meshes.cortical_atlas <- function(
   atlas,
   .data = NULL,
   surface = "LCBC",
-  hemisphere = c("right", "left"),
+  hemisphere = c("left", "right"),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",

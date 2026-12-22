@@ -12,7 +12,7 @@
   atlas,
   .data = NULL,
   surface = "LCBC",
-  hemisphere = c("right", "left"),
+  hemisphere = c("left", "right"),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -84,7 +84,8 @@ column called "region" corresponding to regions.}
 ggseg.meshes. For a cortical atlas, see \code{\link[=resolve_brain_mesh]{resolve_brain_mesh()}}.}
 
 \item{hemisphere}{Character vector of hemispheres: \code{"left"}, \code{"right"}.
-\code{"lh"} and \code{"rh"} are accepted as well.}
+\code{"lh"} and \code{"rh"} are accepted as well. The order given is the order the
+hemispheres are drawn in.}
 
 \item{label_by}{String. Column name used as hover label for each region.}
 

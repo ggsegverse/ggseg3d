@@ -802,8 +802,18 @@ describe("splitting boundary faces leaves the edges intact", {
   it("finds the same cortical edges with the split on and off", {
     on <- prepare_brain_meshes(ggseg.formats::dk(), split_boundaries = TRUE)
     off <- prepare_brain_meshes(ggseg.formats::dk(), split_boundaries = FALSE)
-    edges <- function(p) p$meshes[[1]]$boundaryEdges
-    expect_gt(length(edges(on)), 0)
+    edges <- function(p) {
+      stats::setNames(
+        lapply(p$meshes, function(mesh) mesh$boundaryEdges),
+        vapply(p$meshes, function(mesh) mesh$name, character(1))
+      )
+    }
+    expect_named(
+      edges(on),
+      c("left inflated", "right inflated"),
+      ignore.order = TRUE
+    )
+    expect_true(all(lengths(edges(on)) > 0))
     expect_identical(edges(on), edges(off))
   })
 
