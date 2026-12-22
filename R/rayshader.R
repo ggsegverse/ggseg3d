@@ -24,7 +24,7 @@
 #' See [rgl::material3d()] for the full list.
 #'
 #' @section Aggregating repeated rows:
-#' `.data` rows mapping to the same region are combined with `fun`, [mean()]
+#' `data` rows mapping to the same region are combined with `fun`, [mean()]
 #' by default, exactly as in [ggseg3d()].
 #'
 #' @template type-specific-args
@@ -50,7 +50,7 @@
 #' @family brain plots
 #' @export
 ggsegray <- function(
-  .data = NULL,
+  data = NULL,
   atlas = dk(),
   label_by = "region",
   text_by = NULL,
@@ -62,8 +62,13 @@ ggsegray <- function(
   ...,
   label = deprecated(),
   text = deprecated(),
-  colour = deprecated()
+  colour = deprecated(),
+  .data = deprecated()
 ) {
+  if (lifecycle::is_present(.data)) {
+    lifecycle::deprecate_warn("3.0.0", "ggsegray(.data)", "ggsegray(data)")
+    data <- .data
+  }
   if (lifecycle::is_present(label)) {
     lifecycle::deprecate_warn(
       "2.1.0",
@@ -99,7 +104,7 @@ ggsegray <- function(
 
   prepared <- prepare_brain_meshes(
     atlas,
-    .data = .data,
+    data = data,
     label_by = label_by,
     text_by = text_by,
     colour_by = colour_by,

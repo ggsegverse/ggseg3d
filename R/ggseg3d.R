@@ -6,7 +6,7 @@
 #'
 #' @author Athanasia Mowinckel and Didac Piñeiro
 #'
-#' @param .data A data.frame to use for plot aesthetics. Must include a
+#' @param data A data.frame to use for plot aesthetics. Must include a
 #'   column called "region" corresponding to regions.
 #' @param atlas A `ggseg_atlas` object containing 3D vertex mappings, or a
 #'   string naming an atlas function (deprecated).
@@ -16,16 +16,17 @@
 #' @param colour_by String. Column name mapped to mesh colours.
 #' @param label,text,colour `r lifecycle::badge("deprecated")` Use
 #'   `label_by`, `text_by`, and `colour_by` instead.
+#' @param .data `r lifecycle::badge("deprecated")` Use `data` instead.
 #' @param palette Character vector of colour names or hex colours. May
 #'   instead be a named numeric vector whose names are the colours and whose
 #'   values are the breakpoints those colours sit at.
 #' @param na_colour String. Colour drawn for regions with no value in
-#'   `.data`, as a colour name or a hex code.
+#'   `data`, as a colour name or a hex code.
 #' @param na_alpha Numeric between 0 and 1. Opacity of regions with no
-#'   value in `.data`: `1` (default) draws them opaque in `na_colour`,
+#'   value in `data`: `1` (default) draws them opaque in `na_colour`,
 #'   lower values fade them. Cortical and cerebellar surfaces fade
 #'   per vertex, subcortical structures and tracts per mesh.
-#' @param fun Function used to combine multiple `.data` rows that map to the
+#' @param fun Function used to combine multiple `data` rows that map to the
 #'   same atlas region. Defaults to [mean()], matching
 #'   [ggseg::geom_brain()], so the same data gives the same value in 2D and
 #'   in 3D. Any function reducing a vector to a single value works (e.g.
@@ -58,7 +59,7 @@
 #' @family brain plots
 #' @export
 ggseg3d <- function(
-  .data = NULL,
+  data = NULL,
   atlas = dk(),
   label_by = "region",
   text_by = NULL,
@@ -70,8 +71,13 @@ ggseg3d <- function(
   ...,
   label = deprecated(),
   text = deprecated(),
-  colour = deprecated()
+  colour = deprecated(),
+  .data = deprecated()
 ) {
+  if (lifecycle::is_present(.data)) {
+    lifecycle::deprecate_warn("3.0.0", "ggseg3d(.data)", "ggseg3d(data)")
+    data <- .data
+  }
   if (lifecycle::is_present(label)) {
     lifecycle::deprecate_warn("2.1.0", "ggseg3d(label=)", "ggseg3d(label_by=)")
     label_by <- label
@@ -116,7 +122,7 @@ ggseg3d <- function(
 
   prepared <- prepare_brain_meshes(
     atlas,
-    .data = .data,
+    data = data,
     label_by = label_by,
     text_by = text_by,
     colour_by = colour_by,
@@ -164,7 +170,7 @@ prepare_brain_meshes.default <- function(atlas, ...) {
 #' @keywords internal
 prepare_brain_meshes.cortical_atlas <- function(
   atlas,
-  .data = NULL,
+  data = NULL,
   surface = "LCBC",
   hemisphere = c("left", "right"),
   label_by = "region",
@@ -187,7 +193,7 @@ prepare_brain_meshes.cortical_atlas <- function(
   surface <- if (surface == "LCBC") "inflated" else surface
   hemisphere <- normalize_hemisphere(hemisphere)
 
-  atlas_data <- prepare_atlas_data(atlas, .data, fun)
+  atlas_data <- prepare_atlas_data(atlas, data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
     colour_by,
@@ -219,7 +225,7 @@ prepare_brain_meshes.cortical_atlas <- function(
 #' @keywords internal
 prepare_brain_meshes.subcortical_atlas <- function(
   atlas,
-  .data = NULL,
+  data = NULL,
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -234,7 +240,7 @@ prepare_brain_meshes.subcortical_atlas <- function(
   # both hemispheres and said nothing.
   rlang::check_dots_empty()
 
-  atlas_data <- prepare_mesh_atlas_data(atlas, .data, fun)
+  atlas_data <- prepare_mesh_atlas_data(atlas, data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
     colour_by,
@@ -271,7 +277,7 @@ prepare_brain_meshes.subcortical_atlas <- function(
 #' @keywords internal
 prepare_brain_meshes.cerebellar_atlas <- function(
   atlas,
-  .data = NULL,
+  data = NULL,
   surface = c("suit", "suit_flat"),
   label_by = "region",
   text_by = NULL,
@@ -298,16 +304,16 @@ prepare_brain_meshes.cerebellar_atlas <- function(
     # labels as unmatched while both are drawn. Warn once, against the union.
     muffle <- function(cnd) invokeRestart("muffleWarning")
     atlas_data <- withCallingHandlers(
-      prepare_atlas_data(atlas, .data, fun),
+      prepare_atlas_data(atlas, data, fun),
       ggseg_unmatched_data = muffle
     )
     deep_data <- withCallingHandlers(
-      prepare_mesh_atlas_data(atlas, .data, fun),
+      prepare_mesh_atlas_data(atlas, data, fun),
       ggseg_unmatched_data = muffle
     )
-    warn_unmatched_across_slots(.data, atlas_data, deep_data)
+    warn_unmatched_across_slots(data, atlas_data, deep_data)
   } else {
-    atlas_data <- prepare_atlas_data(atlas, .data, fun)
+    atlas_data <- prepare_atlas_data(atlas, data, fun)
     deep_data <- NULL
   }
 
@@ -365,7 +371,7 @@ prepare_brain_meshes.cerebellar_atlas <- function(
 #' @keywords internal
 prepare_brain_meshes.tract_atlas <- function(
   atlas,
-  .data = NULL,
+  data = NULL,
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -386,7 +392,7 @@ prepare_brain_meshes.tract_atlas <- function(
   tract_color <- match.arg(tract_color)
   color_by <- if (tract_color == "orientation") "orientation" else "colour"
 
-  atlas_data <- prepare_mesh_atlas_data(atlas, .data, fun)
+  atlas_data <- prepare_mesh_atlas_data(atlas, data, fun)
   result <- apply_colours_and_legend(
     atlas_data,
     colour_by,

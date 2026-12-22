@@ -5,7 +5,7 @@
 \title{Render brain atlas with rgl}
 \usage{
 ggsegray(
-  .data = NULL,
+  data = NULL,
   atlas = dk(),
   label_by = "region",
   text_by = NULL,
@@ -17,11 +17,12 @@ ggsegray(
   ...,
   label = deprecated(),
   text = deprecated(),
-  colour = deprecated()
+  colour = deprecated(),
+  .data = deprecated()
 )
 }
 \arguments{
-\item{.data}{A data.frame to use for plot aesthetics. Must include a
+\item{data, .data}{A data.frame to use for plot aesthetics. Must include a
 column called "region" corresponding to regions.}
 
 \item{atlas}{A \code{ggseg_atlas} object carrying 3D geometry.}
@@ -38,10 +39,10 @@ instead be a named numeric vector whose names are the colours and whose
 values are the breakpoints those colours sit at.}
 
 \item{na_colour}{String. Colour drawn for regions with no value in
-\code{.data}, as a colour name or a hex code.}
+\code{data}, as a colour name or a hex code.}
 
 \item{na_alpha}{Numeric between 0 and 1. Opacity of regions with no
-value in \code{.data}: \code{1} (default) draws them opaque in \code{na_colour},
+value in \code{data}: \code{1} (default) draws them opaque in \code{na_colour},
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.}
 
@@ -82,7 +83,7 @@ See \code{\link[rgl:material3d]{rgl::material3d()}} for the full list.
 
 \section{Aggregating repeated rows}{
 
-\code{.data} rows mapping to the same region are combined with \code{fun}, \code{\link[=mean]{mean()}}
+\code{data} rows mapping to the same region are combined with \code{fun}, \code{\link[=mean]{mean()}}
 by default, exactly as in \code{\link[=ggseg3d]{ggseg3d()}}.
 }
 

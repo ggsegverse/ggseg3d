@@ -10,7 +10,7 @@
 \usage{
 \method{prepare_brain_meshes}{cortical_atlas}(
   atlas,
-  .data = NULL,
+  data = NULL,
   surface = "LCBC",
   hemisphere = c("left", "right"),
   label_by = "region",
@@ -28,7 +28,7 @@
 
 \method{prepare_brain_meshes}{subcortical_atlas}(
   atlas,
-  .data = NULL,
+  data = NULL,
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -41,7 +41,7 @@
 
 \method{prepare_brain_meshes}{cerebellar_atlas}(
   atlas,
-  .data = NULL,
+  data = NULL,
   surface = c("suit", "suit_flat"),
   label_by = "region",
   text_by = NULL,
@@ -57,7 +57,7 @@
 
 \method{prepare_brain_meshes}{tract_atlas}(
   atlas,
-  .data = NULL,
+  data = NULL,
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -76,7 +76,7 @@ prepare_brain_meshes(atlas, ...)
 \arguments{
 \item{atlas}{A \code{ggseg_atlas} object}
 
-\item{.data}{A data.frame to use for plot aesthetics. Must include a
+\item{data}{A data.frame to use for plot aesthetics. Must include a
 column called "region" corresponding to regions.}
 
 \item{surface}{For a cerebellar atlas, \code{"suit"} (the default) draws the
@@ -99,10 +99,10 @@ instead be a named numeric vector whose names are the colours and whose
 values are the breakpoints those colours sit at.}
 
 \item{na_colour}{String. Colour drawn for regions with no value in
-\code{.data}, as a colour name or a hex code.}
+\code{data}, as a colour name or a hex code.}
 
 \item{na_alpha}{Numeric between 0 and 1. Opacity of regions with no
-value in \code{.data}: \code{1} (default) draws them opaque in \code{na_colour},
+value in \code{data}: \code{1} (default) draws them opaque in \code{na_colour},
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.}
 
@@ -118,7 +118,7 @@ removes the roughly one-triangle-wide fringe along every border -- about
 3 mm on an fsaverage5 surface. It costs around half the vertices again on
 the surfaces it touches; set \code{FALSE} for the smaller widget.}
 
-\item{fun}{Function used to combine multiple \code{.data} rows that map to the
+\item{fun}{Function used to combine multiple \code{data} rows that map to the
 same atlas region. Defaults to \code{\link[=mean]{mean()}}, matching
 \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}}, so the same data gives the same value in 2D and
 in 3D. Any function reducing a vector to a single value works (e.g.

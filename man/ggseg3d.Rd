@@ -5,7 +5,7 @@
 \title{Plot 3D brain parcellations}
 \usage{
 ggseg3d(
-  .data = NULL,
+  data = NULL,
   atlas = dk(),
   label_by = "region",
   text_by = NULL,
@@ -17,11 +17,12 @@ ggseg3d(
   ...,
   label = deprecated(),
   text = deprecated(),
-  colour = deprecated()
+  colour = deprecated(),
+  .data = deprecated()
 )
 }
 \arguments{
-\item{.data}{A data.frame to use for plot aesthetics. Must include a
+\item{data}{A data.frame to use for plot aesthetics. Must include a
 column called "region" corresponding to regions.}
 
 \item{atlas}{A \code{ggseg_atlas} object containing 3D vertex mappings, or a
@@ -39,14 +40,14 @@ instead be a named numeric vector whose names are the colours and whose
 values are the breakpoints those colours sit at.}
 
 \item{na_colour}{String. Colour drawn for regions with no value in
-\code{.data}, as a colour name or a hex code.}
+\code{data}, as a colour name or a hex code.}
 
 \item{na_alpha}{Numeric between 0 and 1. Opacity of regions with no
-value in \code{.data}: \code{1} (default) draws them opaque in \code{na_colour},
+value in \code{data}: \code{1} (default) draws them opaque in \code{na_colour},
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.}
 
-\item{fun}{Function used to combine multiple \code{.data} rows that map to the
+\item{fun}{Function used to combine multiple \code{data} rows that map to the
 same atlas region. Defaults to \code{\link[=mean]{mean()}}, matching
 \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}}, so the same data gives the same value in 2D and
 in 3D. Any function reducing a vector to a single value works (e.g.
@@ -60,6 +61,8 @@ See section \strong{Type-specific arguments} below.}
 
 \item{label, text, colour}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use
 \code{label_by}, \code{text_by}, and \code{colour_by} instead.}
+
+\item{.data}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{data} instead.}
 }
 \value{
 an htmlwidget object for interactive 3D brain visualization

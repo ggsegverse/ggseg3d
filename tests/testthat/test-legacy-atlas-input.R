@@ -114,7 +114,7 @@ describe("prepare_brain_meshes() dispatch on a legacy list", {
           c(
             list(
               atlas = legacy,
-              .data = NULL,
+              data = NULL,
               label_by = "region",
               text_by = NULL,
               colour_by = "colour",
