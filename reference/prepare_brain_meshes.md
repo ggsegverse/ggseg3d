@@ -11,7 +11,7 @@ prepare_brain_meshes(
   atlas,
   .data = NULL,
   surface = "LCBC",
-  hemisphere = c("right", "left"),
+  hemisphere = c("left", "right"),
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -97,7 +97,8 @@ prepare_brain_meshes(atlas, ...)
 - hemisphere:
 
   Character vector of hemispheres: `"left"`, `"right"`. `"lh"` and
-  `"rh"` are accepted as well.
+  `"rh"` are accepted as well. The order given is the order the
+  hemispheres are drawn in.
 
 - label_by:
 

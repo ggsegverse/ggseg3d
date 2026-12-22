@@ -1,5 +1,12 @@
 # Changelog
 
+## ggseg3d 2.1.2.9036
+
+- [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)
+  draws the left hemisphere first by default, matching
+  [`add_glassbrain()`](https://ggsegverse.github.io/ggseg3d/reference/add_glassbrain.md)
+  and the order the hemispheres are listed in.
+
 ## ggseg3d 2.1.2.9035
 
 - A cerebellar atlas can be drawn on the SUIT flatmap:

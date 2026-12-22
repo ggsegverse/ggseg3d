@@ -30,7 +30,8 @@ add_glassbrain(
 - hemisphere:
 
   Character vector. Hemispheres to add: `"left"`, `"right"`, or both.
-  `"lh"` and `"rh"` are accepted as well.
+  `"lh"` and `"rh"` are accepted as well. The order given is the order
+  the hemispheres are drawn in.
 
 - surface:
 
