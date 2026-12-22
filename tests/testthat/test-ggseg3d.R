@@ -745,8 +745,8 @@ describe("an argument the atlas type does not take is an error", {
       ggseg3d(atlas = dk(), hemisphere = c("right", "left"))
     )$name
 
-    expect_equal(default_order, c("left inflated", "right inflated"))
-    expect_equal(reversed, rev(default_order))
+    expect_identical(default_order, c("left inflated", "right inflated"))
+    expect_identical(reversed, rev(default_order))
   })
 
   it("adds a mesh atlas to a surface host without forwarding surface", {
