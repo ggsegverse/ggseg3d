@@ -1,3 +1,8 @@
+# ggseg3d 2.1.2.9037
+
+- `ggseg3d()` and `ggsegray()` take the user data as `data`, matching
+  `ggseg::geom_brain()`. `.data` still works but is deprecated.
+
 # ggseg3d 2.1.2.9036
 
 - `ggseg3d()` draws the left hemisphere first by default, matching

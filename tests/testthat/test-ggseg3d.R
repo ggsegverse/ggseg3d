@@ -16,7 +16,7 @@ test_that("Check that ggseg3d is working", {
 
   expect_warning(
     ggseg3d(
-      .data = data.frame(
+      data = data.frame(
         region = c(
           "transverse tempral",
           "insula",
@@ -38,7 +38,7 @@ test_that("Check that ggseg3d is working", {
   )
 
   p <- ggseg3d(
-    .data = some_data,
+    data = some_data,
     colour_by = "p",
     text_by = "p",
     palette = c("black", "white")
@@ -46,7 +46,7 @@ test_that("Check that ggseg3d is working", {
   expect_s3_class(p, c("ggseg3d", "htmlwidget"))
 
   p <- ggseg3d(
-    .data = some_data,
+    data = some_data,
     colour_by = "p",
     text_by = "p",
     palette = c("black", "white")
@@ -88,7 +88,7 @@ test_that("ggseg3d handles edge_by parameter", {
   )
 
   p <- ggseg3d(
-    .data = some_data,
+    data = some_data,
     hemisphere = "left",
     edge_by = "lobe"
   )
@@ -108,7 +108,7 @@ test_that("ggseg3d with custom palette", {
   )
 
   p <- ggseg3d(
-    .data = some_data,
+    data = some_data,
     hemisphere = "left",
     colour_by = "p",
     palette = c("blue" = 0, "white" = 0.5, "red" = 1)
@@ -141,7 +141,7 @@ test_that("deprecated params trigger warnings", {
     ggseg3d(hemisphere = "left", label = "label")
   )
   lifecycle::expect_deprecated(
-    ggseg3d(.data = some_data, text = "p")
+    ggseg3d(data = some_data, text = "p")
   )
 })
 
@@ -157,7 +157,7 @@ test_that("ggseg3d with atlas object instead of string", {
 })
 
 test_that("ggseg3d unified atlas without user data", {
-  p <- ggseg3d(atlas = dk(), hemisphere = "left", .data = NULL)
+  p <- ggseg3d(atlas = dk(), hemisphere = "left", data = NULL)
   expect_s3_class(p, c("ggseg3d", "htmlwidget"))
 })
 
@@ -408,7 +408,7 @@ test_that("deep nuclei share the surface colour scale and legend", {
   expect_no_warning(
     prepared <- prepare_brain_meshes(
       atlas,
-      .data = data.frame(
+      data = data.frame(
         label = c("left_I-IV", "Left-Dentate"),
         p = c(1, 5),
         stringsAsFactors = FALSE
@@ -437,7 +437,7 @@ test_that("a cerebellar atlas warns only for labels neither slot draws", {
   draw <- function(labels) {
     prepare_brain_meshes(
       atlas,
-      .data = data.frame(
+      data = data.frame(
         label = labels,
         p = seq_along(labels),
         stringsAsFactors = FALSE
@@ -577,7 +577,7 @@ test_that("text_by works with subcortical atlas", {
     stringsAsFactors = FALSE
   )
 
-  p <- ggseg3d(.data = some_data, atlas = aseg(), text_by = "p")
+  p <- ggseg3d(data = some_data, atlas = aseg(), text_by = "p")
   expect_s3_class(p, c("ggseg3d", "htmlwidget"))
 
   hover_texts <- vapply(
@@ -596,7 +596,7 @@ test_that("text_by works with tract atlas", {
     stringsAsFactors = FALSE
   )
 
-  p <- ggseg3d(.data = some_data, atlas = tracula(), text_by = "fa")
+  p <- ggseg3d(data = some_data, atlas = tracula(), text_by = "fa")
   expect_s3_class(p, c("ggseg3d", "htmlwidget"))
 
   hover_texts <- vapply(
@@ -609,7 +609,7 @@ test_that("text_by works with tract atlas", {
 
 test_that("one matched region does not paint the rest of the hemisphere", {
   p <- ggseg3d(
-    .data = data.frame(region = "precentral", p = 0.5),
+    data = data.frame(region = "precentral", p = 0.5),
     hemisphere = "left",
     colour_by = "p",
     na_colour = "darkgrey"
@@ -625,7 +625,7 @@ test_that("one matched region does not paint the rest of the hemisphere", {
 test_that("na_colour reaches the widget as hex, not an R colour name", {
   # three.js knows CSS keywords only, so "grey90" is left white.
   p <- ggseg3d(
-    .data = data.frame(region = "precentral", p = 0.5),
+    data = data.frame(region = "precentral", p = 0.5),
     hemisphere = "left",
     colour_by = "p",
     na_colour = "grey90"
@@ -640,7 +640,7 @@ test_that("na_colour reaches the widget as hex, not an R colour name", {
 
 test_that("na_alpha fades unmatched cortical regions per vertex", {
   args <- list(
-    .data = data.frame(region = "precentral", p = 0.5),
+    data = data.frame(region = "precentral", p = 0.5),
     hemisphere = "left",
     colour_by = "p"
   )
@@ -659,7 +659,7 @@ test_that("na_alpha fades unmatched cortical regions per vertex", {
 
 test_that("na_alpha fades unmatched subcortical regions per mesh", {
   args <- list(
-    .data = data.frame(region = "thalamus", p = 0.5),
+    data = data.frame(region = "thalamus", p = 0.5),
     atlas = aseg(),
     colour_by = "p"
   )
@@ -756,5 +756,47 @@ describe("an argument the atlas type does not take is an error", {
 
     expect_no_error(result <- add_atlas(host, aseg()))
     expect_gt(length(result$x$meshes), length(host$x$meshes))
+  })
+})
+
+describe("the renamed data argument", {
+  some_data <- data.frame(
+    region = "precentral",
+    p = 0.5,
+    stringsAsFactors = FALSE
+  )
+
+  it("warns that `.data` is deprecated", {
+    expect_warning(
+      ggseg3d(.data = some_data, atlas = dk(), hemisphere = "left"),
+      class = "lifecycle_warning_deprecated"
+    )
+  })
+
+  it("still joins the data passed as `.data`", {
+    muffle <- function(w) invokeRestart("muffleWarning")
+    deprecated <- withCallingHandlers(
+      ggseg3d(
+        .data = some_data,
+        atlas = dk(),
+        hemisphere = "left",
+        colour_by = "p"
+      ),
+      lifecycle_warning_deprecated = muffle
+    )
+    renamed <- ggseg3d(
+      data = some_data,
+      atlas = dk(),
+      hemisphere = "left",
+      colour_by = "p"
+    )
+
+    expect_identical(widget_summary(deprecated), widget_summary(renamed))
+    expect_false(
+      identical(
+        widget_summary(deprecated),
+        widget_summary(ggseg3d(atlas = dk(), hemisphere = "left"))
+      )
+    )
   })
 })

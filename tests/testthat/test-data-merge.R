@@ -227,7 +227,7 @@ describe("fun reaches the aggregation from the user's call", {
   it("through ggseg3d() itself", {
     expect_gt(
       calls_via(ggseg.formats::dk(), function(atlas, values, fun) {
-        ggseg3d(atlas = atlas, .data = values, colour_by = "p", fun = fun)
+        ggseg3d(atlas = atlas, data = values, colour_by = "p", fun = fun)
       }),
       0L
     )
@@ -245,7 +245,7 @@ describe("fun reaches the aggregation from the user's call", {
       calls_via,
       integer(1),
       plot = function(atlas, values, fun) {
-        prepare_brain_meshes(atlas, .data = values, fun = fun)
+        prepare_brain_meshes(atlas, data = values, fun = fun)
       }
     )
 
@@ -260,7 +260,7 @@ describe("fun reaches the aggregation from the user's call", {
 
     expect_identical(
       calls_via(atlas, function(atlas, values, fun) {
-        prepare_brain_meshes(atlas, .data = values, fun = fun)
+        prepare_brain_meshes(atlas, data = values, fun = fun)
       }),
       2L
     )

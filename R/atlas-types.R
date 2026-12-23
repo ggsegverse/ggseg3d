@@ -83,19 +83,19 @@ drop_duplicate_labels <- function(atlas_data) {
 #' Joins vertices with core region info and plot palette colours.
 #'
 #' @param atlas A ggseg_atlas object
-#' @param .data Optional user data to merge
+#' @param data Optional user data to merge
 #' @param fun Function reducing each region's numeric values to one value
 #'
 #' @return Prepared data frame with hemi, region, label, colour, and vertices
 #' @keywords internal
 #' @noRd
-prepare_atlas_data <- function(atlas, .data, fun = mean) {
+prepare_atlas_data <- function(atlas, data, fun = mean) {
   atlas_data <- with_plot_colours(
     atlas,
     ggseg.formats::atlas_vertices(atlas)
   )
 
-  join_user_data(atlas_data, .data, fun)
+  join_user_data(atlas_data, data, fun)
 }
 
 
@@ -106,20 +106,20 @@ prepare_atlas_data <- function(atlas, .data, fun = mean) {
 #' and plot palette colours.
 #'
 #' @param atlas A mesh-based ggseg_atlas object
-#' @param .data Optional user data to merge
+#' @param data Optional user data to merge
 #' @param fun Function reducing each region's numeric values to one value
 #'
 #' @return Prepared data frame with hemi, region, label, colour, and mesh
 #' @keywords internal
 #' @noRd
-prepare_mesh_atlas_data <- function(atlas, .data, fun = mean) {
+prepare_mesh_atlas_data <- function(atlas, data, fun = mean) {
   base_data <- if (ggseg.formats::has_atlas_centerlines(atlas)) {
     centerline_metadata(atlas)
   } else {
     ggseg.formats::atlas_meshes(atlas)
   }
 
-  join_user_data(with_plot_colours(atlas, base_data), .data, fun)
+  join_user_data(with_plot_colours(atlas, base_data), data, fun)
 }
 
 
@@ -128,33 +128,33 @@ prepare_mesh_atlas_data <- function(atlas, .data, fun = mean) {
 #' A left join fans an atlas row into one copy per matching data row, and
 #' a user column that shadows an atlas one renames the atlas's to
 #' `atlas_<name>` -- which the renderer never looks for, so a `hemi` column
-#' in `.data` draws nothing at all for the other hemisphere. ggseg collapses
+#' in `data` draws nothing at all for the other hemisphere. ggseg collapses
 #' and drops before joining, and the same data has to give the same number
 #' in 3D as it does in 2D.
 #'
 #' @param atlas_data Geometry rows, already carrying plot colours
-#' @param .data Optional user data
+#' @param data Optional user data
 #' @param fun Function reducing each region's numeric values to one value
 #'
 #' @return `atlas_data` with the user columns joined on
 #' @keywords internal
 #' @noRd
-join_user_data <- function(atlas_data, .data, fun) {
-  if (is.null(.data)) {
+join_user_data <- function(atlas_data, data, fun) {
+  if (is.null(data)) {
     return(atlas_data)
   }
 
-  keys <- ggseg.formats::resolve_join_keys(.data, atlas_data, arg = ".data")
+  keys <- ggseg.formats::resolve_join_keys(data, atlas_data, arg = "data")
   ggseg.formats::join_atlas_data(
     ggseg.formats::aggregate_brain_values(
-      .data,
+      data,
       keys,
       fun = fun,
-      ignore = intersect(names(.data), setdiff(names(atlas_data), keys))
+      ignore = intersect(names(data), setdiff(names(atlas_data), keys))
     ),
     atlas_data,
     keys = keys,
-    arg = ".data"
+    arg = "data"
   )
 }
 
@@ -199,23 +199,23 @@ mesh_metadata <- function(atlas_data) {
 #' other half as unmatched. Only rows matching neither slot are really
 #' unmatched.
 #'
-#' @param .data Optional user data, as passed to the renderer.
+#' @param data Optional user data, as passed to the renderer.
 #' @param ... Prepared geometry frames, `NULL` entries ignored.
 #'
 #' @return `invisible(NULL)`, called for the warning.
 #' @keywords internal
 #' @noRd
-warn_unmatched_across_slots <- function(.data, ...) {
+warn_unmatched_across_slots <- function(data, ...) {
   slots <- Filter(Negate(is.null), list(...))
-  if (is.null(.data) || !length(slots)) {
+  if (is.null(data) || !length(slots)) {
     return(invisible(NULL))
   }
 
-  keys <- ggseg.formats::resolve_join_keys(.data, slots[[1]], arg = ".data")
+  keys <- ggseg.formats::resolve_join_keys(data, slots[[1]], arg = "data")
   drawn <- unique(do.call(
     rbind,
     lapply(slots, function(slot) as.data.frame(slot)[keys])
   ))
 
-  ggseg.formats::warn_unmatched_atlas_data(.data, drawn, keys, arg = ".data")
+  ggseg.formats::warn_unmatched_atlas_data(data, drawn, keys, arg = "data")
 }

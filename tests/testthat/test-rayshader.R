@@ -342,7 +342,7 @@ test_that("set_legend renders continuous legend for numeric data", {
   )
 
   p <- ggsegray(
-    .data = some_data,
+    data = some_data,
     atlas = dk(),
     colour_by = "p",
     hemisphere = "left"
@@ -370,7 +370,13 @@ test_that("ggsegray deprecated params trigger warnings", {
     stringsAsFactors = FALSE
   )
   lifecycle::expect_deprecated(
-    p <- ggsegray(.data = some_data, atlas = dk(), text = "p")
+    p <- ggsegray(data = some_data, atlas = dk(), text = "p")
+  )
+  rgl::close3d()
+
+  expect_warning(
+    p <- ggsegray(.data = some_data, atlas = dk()),
+    class = "lifecycle_warning_deprecated"
   )
   rgl::close3d()
 })

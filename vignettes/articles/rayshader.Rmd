@@ -77,7 +77,7 @@ Provide a data frame with a `region` column, point `colour_by` at a numeric or c
 #| label: ray-data
 #| eval: false
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left",
@@ -93,7 +93,7 @@ rgl::close3d()
 #| label: ray-snap-data
 #| echo: false
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left",
@@ -132,7 +132,7 @@ Build the scene with `ggsegray()` and pipe functions, then call `render_highqual
 #| label: ray-raytrace
 #| eval: false
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left"
@@ -414,7 +414,7 @@ highlight <- tibble(
 )
 
 ggsegray(
-  .data = highlight,
+  data = highlight,
   atlas = dk(),
   hemisphere = "left",
   colour_by = "highlight",
@@ -437,7 +437,7 @@ highlight <- tibble(
 )
 
 ggsegray(
-  .data = highlight,
+  data = highlight,
   atlas = dk(),
   hemisphere = "left",
   colour_by = "highlight",
@@ -501,7 +501,7 @@ Depth of field blurs regions away from a focal point, pulling attention to a spe
 #| label: ray-depth
 #| eval: false
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left"
@@ -546,7 +546,7 @@ rgl::close3d()
 #| label: ray-animation
 #| eval: false
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left"
@@ -595,7 +595,7 @@ for (i in seq_along(views)) {
   hemi <- if (grepl("left", views[i], fixed = TRUE)) "left" else "right"
 
   ggsegray(
-    .data = some_data,
+    data = some_data,
     atlas = dk(),
     colour_by = "p",
     hemisphere = hemi
