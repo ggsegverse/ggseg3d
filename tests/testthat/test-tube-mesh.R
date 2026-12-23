@@ -1,7 +1,7 @@
 describe("tube_ring_vertices", {
   it("keeps radius second and frames third in its signature", {
-    expect_identical(
-      names(formals(tube_ring_vertices)),
+    expect_named(
+      formals(tube_ring_vertices),
       c("centerline", "radius", "frames", "segments")
     )
   })
