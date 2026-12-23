@@ -9,7 +9,7 @@ Builds mesh data structures and legend data from a `ggseg_atlas`.
 # S3 method for class 'cortical_atlas'
 prepare_brain_meshes(
   atlas,
-  .data = NULL,
+  data = NULL,
   surface = "LCBC",
   hemisphere = c("left", "right"),
   label_by = "region",
@@ -28,7 +28,7 @@ prepare_brain_meshes(
 # S3 method for class 'subcortical_atlas'
 prepare_brain_meshes(
   atlas,
-  .data = NULL,
+  data = NULL,
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -42,7 +42,7 @@ prepare_brain_meshes(
 # S3 method for class 'cerebellar_atlas'
 prepare_brain_meshes(
   atlas,
-  .data = NULL,
+  data = NULL,
   surface = c("suit", "suit_flat"),
   label_by = "region",
   text_by = NULL,
@@ -59,7 +59,7 @@ prepare_brain_meshes(
 # S3 method for class 'tract_atlas'
 prepare_brain_meshes(
   atlas,
-  .data = NULL,
+  data = NULL,
   label_by = "region",
   text_by = NULL,
   colour_by = "colour",
@@ -82,7 +82,7 @@ prepare_brain_meshes(atlas, ...)
 
   A `ggseg_atlas` object
 
-- .data:
+- data:
 
   A data.frame to use for plot aesthetics. Must include a column called
   "region" corresponding to regions.
@@ -120,12 +120,12 @@ prepare_brain_meshes(atlas, ...)
 
 - na_colour:
 
-  String. Colour drawn for regions with no value in `.data`, as a colour
+  String. Colour drawn for regions with no value in `data`, as a colour
   name or a hex code.
 
 - na_alpha:
 
-  Numeric between 0 and 1. Opacity of regions with no value in `.data`:
+  Numeric between 0 and 1. Opacity of regions with no value in `data`:
   `1` (default) draws them opaque in `na_colour`, lower values fade
   them. Cortical and cerebellar surfaces fade per vertex, subcortical
   structures and tracts per mesh.
@@ -151,7 +151,7 @@ prepare_brain_meshes(atlas, ...)
 
 - fun:
 
-  Function used to combine multiple `.data` rows that map to the same
+  Function used to combine multiple `data` rows that map to the same
   atlas region. Defaults to
   [`mean()`](https://rdrr.io/r/base/mean.html), matching
   `ggseg::geom_brain()`, so the same data gives the same value in 2D and

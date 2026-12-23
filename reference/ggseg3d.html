@@ -3,7 +3,7 @@
 visualization. Dispatches to atlas-type-specific methods via
 prepare_brain_meshes()."><meta property="og:description" content="ggseg3d creates and returns an interactive Three.js brain mesh
 visualization. Dispatches to atlas-type-specific methods via
-prepare_brain_meshes()."><meta property="og:image" content="https://ggsegverse.github.io/ggseg3d/logo.svg"><!-- dependencies from examples --><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/three-0.168.0/three.min.js"></script><script src="libs/three-0.168.0/OrbitControls.js"></script><link href="libs/ggseg3d-core-2.0.0/ggseg3d.css" rel="stylesheet"><script src="libs/ggseg3d-core-2.0.0/BrainMeshRenderer.js"></script><script src="libs/ggseg3d-core-2.0.0/TooltipManager.js"></script><script src="libs/ggseg3d-core-2.0.0/ColorbarOverlay.js"></script><script src="libs/ggseg3d-binding-2.1.2.9036/ggseg3d.js"></script></head><body>
+prepare_brain_meshes()."><meta property="og:image" content="https://ggsegverse.github.io/ggseg3d/logo.svg"><!-- dependencies from examples --><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/three-0.168.0/three.min.js"></script><script src="libs/three-0.168.0/OrbitControls.js"></script><link href="libs/ggseg3d-core-2.0.0/ggseg3d.css" rel="stylesheet"><script src="libs/ggseg3d-core-2.0.0/BrainMeshRenderer.js"></script><script src="libs/ggseg3d-core-2.0.0/TooltipManager.js"></script><script src="libs/ggseg3d-core-2.0.0/ColorbarOverlay.js"></script><script src="libs/ggseg3d-binding-2.1.2.9037/ggseg3d.js"></script></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@ prepare_brain_meshes()."><meta property="og:image" content="https://ggsegverse.g
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9036</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9037</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@ visualization. Dispatches to atlas-type-specific methods via
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">ggseg3d</span><span class="op">(</span></span>
-<span>  .data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  atlas <span class="op">=</span> <span class="fu"><a href="https://ggsegverse.github.io/ggseg.formats/reference/dk.html" class="external-link">dk</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  label_by <span class="op">=</span> <span class="st">"region"</span>,</span>
 <span>  text_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -73,7 +73,8 @@ visualization. Dispatches to atlas-type-specific methods via
 <span>  <span class="va">...</span>,</span>
 <span>  label <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  text <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  colour <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span></span>
+<span>  colour <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  .data <span class="op">=</span> <span class="fu">deprecated</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -81,7 +82,7 @@ visualization. Dispatches to atlas-type-specific methods via
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg--data">.data<a class="anchor" aria-label="anchor" href="#arg--data"></a></dt>
+<dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>A data.frame to use for plot aesthetics. Must include a
 column called "region" corresponding to regions.</p></dd>
 
@@ -112,18 +113,18 @@ values are the breakpoints those colours sit at.</p></dd>
 
 <dt id="arg-na-colour">na_colour<a class="anchor" aria-label="anchor" href="#arg-na-colour"></a></dt>
 <dd><p>String. Colour drawn for regions with no value in
-<code>.data</code>, as a colour name or a hex code.</p></dd>
+<code>data</code>, as a colour name or a hex code.</p></dd>
 
 
 <dt id="arg-na-alpha">na_alpha<a class="anchor" aria-label="anchor" href="#arg-na-alpha"></a></dt>
 <dd><p>Numeric between 0 and 1. Opacity of regions with no
-value in <code>.data</code>: <code>1</code> (default) draws them opaque in <code>na_colour</code>,
+value in <code>data</code>: <code>1</code> (default) draws them opaque in <code>na_colour</code>,
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.</p></dd>
 
 
 <dt id="arg-fun">fun<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
-<dd><p>Function used to combine multiple <code>.data</code> rows that map to the
+<dd><p>Function used to combine multiple <code>data</code> rows that map to the
 same atlas region. Defaults to <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, matching
 <code>ggseg::geom_brain()</code>, so the same data gives the same value in 2D and
 in 3D. Any function reducing a vector to a single value works (e.g.
@@ -141,6 +142,10 @@ See section <strong>Type-specific arguments</strong> below.</p></dd>
 <dt id="arg-label-text-colour">label, text, colour<a class="anchor" aria-label="anchor" href="#arg-label-text-colour"></a></dt>
 <dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Use
 <code>label_by</code>, <code>text_by</code>, and <code>colour_by</code> instead.</p></dd>
+
+
+<dt id="arg--data">.data<a class="anchor" aria-label="anchor" href="#arg--data"></a></dt>
+<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Use <code>data</code> instead.</p></dd>
 
 </dl></div>
     <div class="section level2">

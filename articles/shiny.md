@@ -86,7 +86,7 @@ server <- function(input, output, session) {
 
   output$brain <- renderGgseg3d({
     ggseg3d(
-      .data = brain_data(),
+      data = brain_data(),
       atlas = dk(), # nolint [object_usage_linter]
       colour_by = "value"
     ) |>
@@ -198,7 +198,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   output$brain <- renderGgseg3d({
     p <- ggseg3d(
-      .data = example_data,
+      data = example_data,
       atlas = dk(), # nolint [object_usage_linter]
       colour_by = input$metric,
       text_by = input$metric

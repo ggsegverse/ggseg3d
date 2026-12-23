@@ -73,7 +73,7 @@ numeric or categorical variable, and optionally set a custom palette:
 ``` r
 
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left",
@@ -126,7 +126,7 @@ and pipe functions, then call `render_highquality()`:
 ``` r
 
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left"
@@ -416,7 +416,7 @@ highlight <- tibble(
 )
 
 ggsegray(
-  .data = highlight,
+  data = highlight,
   atlas = dk(),
   hemisphere = "left",
   colour_by = "highlight",
@@ -496,7 +496,7 @@ post-processing step on a snapshot:
 ``` r
 
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left"
@@ -543,7 +543,7 @@ conference talks or supplementary materials:
 ``` r
 
 ggsegray(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   hemisphere = "left"
@@ -593,7 +593,7 @@ for (i in seq_along(views)) {
   hemi <- if (grepl("left", views[i], fixed = TRUE)) "left" else "right"
 
   ggsegray(
-    .data = some_data,
+    data = some_data,
     atlas = dk(),
     colour_by = "p",
     hemisphere = hemi

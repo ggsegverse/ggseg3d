@@ -11,7 +11,7 @@ Builds mesh data structures and legend data from a ggseg_atlas."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">ggseg3d</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9036</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.2.9037</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,7 +60,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'cortical_atlas'</span></span>
 <span><span class="fu">prepare_brain_meshes</span><span class="op">(</span></span>
 <span>  <span class="va">atlas</span>,</span>
-<span>  .data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  surface <span class="op">=</span> <span class="st">"LCBC"</span>,</span>
 <span>  hemisphere <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
 <span>  label_by <span class="op">=</span> <span class="st">"region"</span>,</span>
@@ -79,7 +79,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span><span class="co"># S3 method for class 'subcortical_atlas'</span></span>
 <span><span class="fu">prepare_brain_meshes</span><span class="op">(</span></span>
 <span>  <span class="va">atlas</span>,</span>
-<span>  .data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label_by <span class="op">=</span> <span class="st">"region"</span>,</span>
 <span>  text_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_by <span class="op">=</span> <span class="st">"colour"</span>,</span>
@@ -93,7 +93,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span><span class="co"># S3 method for class 'cerebellar_atlas'</span></span>
 <span><span class="fu">prepare_brain_meshes</span><span class="op">(</span></span>
 <span>  <span class="va">atlas</span>,</span>
-<span>  .data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  surface <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"suit"</span>, <span class="st">"suit_flat"</span><span class="op">)</span>,</span>
 <span>  label_by <span class="op">=</span> <span class="st">"region"</span>,</span>
 <span>  text_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -110,7 +110,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <span><span class="co"># S3 method for class 'tract_atlas'</span></span>
 <span><span class="fu">prepare_brain_meshes</span><span class="op">(</span></span>
 <span>  <span class="va">atlas</span>,</span>
-<span>  .data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label_by <span class="op">=</span> <span class="st">"region"</span>,</span>
 <span>  text_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_by <span class="op">=</span> <span class="st">"colour"</span>,</span>
@@ -135,7 +135,7 @@ Builds mesh data structures and legend data from a <code>ggseg_atlas</code>.</p>
 <dd><p>A <code>ggseg_atlas</code> object</p></dd>
 
 
-<dt id="arg--data">.data<a class="anchor" aria-label="anchor" href="#arg--data"></a></dt>
+<dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>A data.frame to use for plot aesthetics. Must include a
 column called "region" corresponding to regions.</p></dd>
 
@@ -173,12 +173,12 @@ values are the breakpoints those colours sit at.</p></dd>
 
 <dt id="arg-na-colour">na_colour<a class="anchor" aria-label="anchor" href="#arg-na-colour"></a></dt>
 <dd><p>String. Colour drawn for regions with no value in
-<code>.data</code>, as a colour name or a hex code.</p></dd>
+<code>data</code>, as a colour name or a hex code.</p></dd>
 
 
 <dt id="arg-na-alpha">na_alpha<a class="anchor" aria-label="anchor" href="#arg-na-alpha"></a></dt>
 <dd><p>Numeric between 0 and 1. Opacity of regions with no
-value in <code>.data</code>: <code>1</code> (default) draws them opaque in <code>na_colour</code>,
+value in <code>data</code>: <code>1</code> (default) draws them opaque in <code>na_colour</code>,
 lower values fade them. Cortical and cerebellar surfaces fade
 per vertex, subcortical structures and tracts per mesh.</p></dd>
 
@@ -202,7 +202,7 @@ the surfaces it touches; set <code>FALSE</code> for the smaller widget.</p></dd>
 
 
 <dt id="arg-fun">fun<a class="anchor" aria-label="anchor" href="#arg-fun"></a></dt>
-<dd><p>Function used to combine multiple <code>.data</code> rows that map to the
+<dd><p>Function used to combine multiple <code>data</code> rows that map to the
 same atlas region. Defaults to <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, matching
 <code>ggseg::geom_brain()</code>, so the same data gives the same value in 2D and
 in 3D. Any function reducing a vector to a single value works (e.g.

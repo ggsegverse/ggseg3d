@@ -70,7 +70,7 @@ some_data <- tibble(
   p = c(0.01, 0.04, 0.2, 0.5)
 )
 
-ggseg3d(.data = some_data, atlas = dk(), colour_by = "p", text_by = "p") |>
+ggseg3d(data = some_data, atlas = dk(), colour_by = "p", text_by = "p") |>
   pan_camera("right lateral")
 ```
 
@@ -84,7 +84,7 @@ An unnamed vector defines the gradient endpoints:
 ``` r
 
 ggseg3d(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   palette = c("forestgreen", "white", "firebrick")
@@ -97,7 +97,7 @@ scale extend beyond your data range:
 ``` r
 
 ggseg3d(
-  .data = some_data,
+  data = some_data,
   atlas = dk(),
   colour_by = "p",
   text_by = "p",
@@ -166,7 +166,7 @@ lobe_data <- tibble(
   lobe = c("frontal", "parietal", "insula", "parietal")
 )
 
-ggseg3d(.data = lobe_data, atlas = dk(), colour_by = "p", edge_by = "lobe") |>
+ggseg3d(data = lobe_data, atlas = dk(), colour_by = "p", edge_by = "lobe") |>
   set_edges("white", width = 1) |>
   set_background("black")
 ```
@@ -192,7 +192,7 @@ subcort_data <- tibble(
 )
 
 ggseg3d(
-  .data = subcort_data,
+  data = subcort_data,
   atlas = aseg(),
   colour_by = "p",
   text_by = "p",
@@ -243,7 +243,7 @@ tract_data <- tibble(
 )
 
 ggseg3d(
-  .data = tract_data,
+  data = tract_data,
   atlas = tracula(),
   colour_by = "fa",
   text_by = "fa"
@@ -309,7 +309,7 @@ For print, crank up the resolution:
 
 ``` r
 
-ggseg3d(.data = some_data, atlas = dk(), colour_by = "p") |>
+ggseg3d(data = some_data, atlas = dk(), colour_by = "p") |>
   pan_camera("left lateral") |>
   set_background("white") |>
   snapshot_brain(
@@ -333,7 +333,7 @@ Snapshot each view separately, then stitch them together with magick:
 
 library(magick)
 
-base_plot <- ggseg3d(.data = some_data, atlas = dk(), colour_by = "p") |>
+base_plot <- ggseg3d(data = some_data, atlas = dk(), colour_by = "p") |>
   set_background("white")
 
 base_plot |>

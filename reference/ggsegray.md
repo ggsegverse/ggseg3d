@@ -16,7 +16,7 @@ then rendered with rayshader's `render_highquality()` or captured with
 
 ``` r
 ggsegray(
-  .data = NULL,
+  data = NULL,
   atlas = dk(),
   label_by = "region",
   text_by = NULL,
@@ -28,13 +28,14 @@ ggsegray(
   ...,
   label = deprecated(),
   text = deprecated(),
-  colour = deprecated()
+  colour = deprecated(),
+  .data = deprecated()
 )
 ```
 
 ## Arguments
 
-- .data:
+- data, .data:
 
   A data.frame to use for plot aesthetics. Must include a column called
   "region" corresponding to regions.
@@ -63,12 +64,12 @@ ggsegray(
 
 - na_colour:
 
-  String. Colour drawn for regions with no value in `.data`, as a colour
+  String. Colour drawn for regions with no value in `data`, as a colour
   name or a hex code.
 
 - na_alpha:
 
-  Numeric between 0 and 1. Opacity of regions with no value in `.data`:
+  Numeric between 0 and 1. Opacity of regions with no value in `data`:
   `1` (default) draws them opaque in `na_colour`, lower values fade
   them. Cortical and cerebellar surfaces fade per vertex, subcortical
   structures and tracts per mesh.
@@ -128,7 +129,7 @@ for the full list.
 
 ## Aggregating repeated rows
 
-`.data` rows mapping to the same region are combined with `fun`,
+`data` rows mapping to the same region are combined with `fun`,
 [`mean()`](https://rdrr.io/r/base/mean.html) by default, exactly as in
 [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md).
 

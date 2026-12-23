@@ -1,5 +1,13 @@
 # Changelog
 
+## ggseg3d 2.1.2.9037
+
+- [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)
+  and
+  [`ggsegray()`](https://ggsegverse.github.io/ggseg3d/reference/ggsegray.md)
+  take the user data as `data`, matching `ggseg::geom_brain()`. `.data`
+  still works but is deprecated.
+
 ## ggseg3d 2.1.2.9036
 
 - [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)

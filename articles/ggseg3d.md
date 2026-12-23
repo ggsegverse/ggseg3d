@@ -41,7 +41,7 @@ some_data <- tibble(
   p = c(0.01, 0.04, 0.2, 0.5)
 )
 
-ggseg3d(.data = some_data, atlas = dk(), colour_by = "p", text_by = "p") |>
+ggseg3d(data = some_data, atlas = dk(), colour_by = "p", text_by = "p") |>
   pan_camera("right lateral")
 ```
 
@@ -70,7 +70,7 @@ subcort_data <- tibble(
 )
 
 ggseg3d(
-  .data = subcort_data,
+  data = subcort_data,
   atlas = aseg(),
   colour_by = "p",
   na_alpha = 0.5
