@@ -1,5 +1,11 @@
 # Changelog
 
+## ggseg3d 2.1.2.9038
+
+- [`generate_tube_mesh()`](https://ggsegverse.github.io/ggseg3d/reference/generate_tube_mesh.md)
+  is exported for atlas-building packages, which previously carried
+  their own copy of the tube geometry.
+
 ## ggseg3d 2.1.2.9037
 
 - [`ggseg3d()`](https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.md)
