@@ -1,3 +1,8 @@
+# ggseg3d 2.1.2.9038
+
+- `generate_tube_mesh()` is exported for atlas-building packages, which
+  previously carried their own copy of the tube geometry.
+
 # ggseg3d 2.1.2.9037
 
 - `ggseg3d()` and `ggsegray()` take the user data as `data`, matching
