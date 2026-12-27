@@ -1,3 +1,8 @@
+# ggseg3d 2.1.2.9039
+
+- `ggseg3d()` draws `hippocampal` atlases on the per-hemisphere HippUnfold
+  midthickness meshes from ggseg.formats 0.0.4.9074, at their MNI positions.
+
 # ggseg3d 2.1.2.9038
 
 - `generate_tube_mesh()` is exported for atlas-building packages, which

@@ -415,13 +415,14 @@ build_cortical_meshes <- function(
   text_by = NULL,
   label_by = "region",
   na_alpha = 1,
-  split_boundaries = TRUE
+  split_boundaries = TRUE,
+  resolve_mesh = resolve_brain_mesh
 ) {
   hemi_map <- c("right" = "rh", "left" = "lh")
 
   meshes <- lapply(hemisphere, function(current_hemi) {
     hemi_short <- hemi_map[current_hemi]
-    mesh <- resolve_brain_mesh(
+    mesh <- resolve_mesh(
       hemisphere = hemi_short,
       surface = surface,
       brain_meshes = brain_meshes
@@ -498,6 +499,21 @@ build_cortical_meshes <- function(
   })
 
   Filter(Negate(is.null), meshes)
+}
+
+
+#' Resolve the HippUnfold mesh of one hemisphere
+#'
+#' The hippocampal counterpart of [resolve_brain_mesh()]. The meshes sit at
+#' their MNI positions and are drawn there: unlike the inflated cortical
+#' surfaces nothing has moved them, so there is no shift to record.
+#'
+#' @inheritParams resolve_brain_mesh
+#' @return A 1-based mesh.
+#' @keywords internal
+#' @noRd
+resolve_hippocampal_mesh <- function(hemisphere, surface, brain_meshes) {
+  as_one_based_mesh(ggseg.formats::get_hippocampal_mesh(hemisphere))
 }
 
 

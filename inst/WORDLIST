@@ -2,6 +2,7 @@ anisotropy
 aseg
 Athanasia
 cancelled
+cAsym
 caudate
 centered
 centerline
@@ -45,6 +46,9 @@ grey
 gyrus
 hemi
 highquality
+hippocampal
+Hippocampal
+HippUnfold
 honoured
 htmlwidget
 htmlwidgets
@@ -61,6 +65,7 @@ midline
 midthickness
 millimetre
 MNI
+NLin
 normalised
 normalises
 occipital
