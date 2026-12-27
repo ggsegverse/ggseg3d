@@ -55,7 +55,7 @@ describe("prepare_brain_meshes.hippocampal_atlas", {
     expect_identical(unique(colors[201:length(colors)]), "#CCCCCC")
   })
 
-  it("keeps the meshes at their MNI positions, left negative and right positive", {
+  it("keeps the meshes at their MNI positions, left negative, right positive", {
     prepared <- prepare_brain_meshes(
       hippocampal_atlas_fixture(),
       split_boundaries = FALSE
