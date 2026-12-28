@@ -36,7 +36,7 @@ describe("prepare_brain_meshes.hippocampal_atlas", {
     )
     n_template <- nrow(ggseg.formats::get_hippocampal_mesh("lh")$vertices)
     for (mesh in prepared$meshes) {
-      expect_identical(length(mesh$colors), n_template)
+      expect_length(mesh$colors, n_template)
       expect_identical(mesh$colorMode, "vertexcolor")
     }
   })
@@ -80,7 +80,7 @@ describe("prepare_brain_meshes.hippocampal_atlas", {
     expect_s3_class(w, "ggseg3d")
     expect_length(w$x$meshes, 2L)
     for (mesh in w$x$meshes) {
-      expect_identical(length(mesh$colors), length(mesh$vertices[[1]]))
+      expect_length(mesh$colors, length(mesh$vertices[[1]]))
       expect_gte(length(mesh$colors), 7262L)
     }
   })
