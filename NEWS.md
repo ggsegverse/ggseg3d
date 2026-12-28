@@ -1,7 +1,12 @@
+# ggseg3d 2.1.2.9040
+
+- The vertex-mismatch error no longer tells a hippocampal atlas to pass
+  `brain_meshes`, which that method does not take.
+
 # ggseg3d 2.1.2.9039
 
 - `ggseg3d()` draws `hippocampal` atlases on the per-hemisphere HippUnfold
-  midthickness meshes from ggseg.formats 0.0.4.9074, at their MNI positions.
+  midthickness meshes from ggseg.formats 0.0.4.9076, at their MNI positions.
 
 # ggseg3d 2.1.2.9038
 

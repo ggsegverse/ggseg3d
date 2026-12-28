@@ -202,6 +202,14 @@ abort_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
   }
 
   pct <- round(100 * outside / length(idx), 1) # nolint: object_usage_linter.
+  # The hippocampal method takes no `brain_meshes`, so offering it there
+  # sends the reader to a second error.
+  supply <- if (identical(surface, "hippunfold")) {
+    "Rebuild it against the surface this package draws."
+  } else {
+    "Rebuild it against the surface this package draws, or pass the
+     matching mesh as {.arg brain_meshes}."
+  }
   cli::cli_abort(c(
     "Atlas vertices do not fit the {.val {surface}} mesh.",
     "x" = "{outside} of {length(idx)} ({pct}%) fall outside its
@@ -209,8 +217,7 @@ abort_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
     "i" = "The atlas was built against a different surface, so the indices
            that do fit point at the wrong places -- what would be drawn is
            not this atlas.",
-    "i" = "Rebuild it against the surface this package draws, or pass the
-           matching mesh as {.arg brain_meshes}.",
+    "i" = supply,
     "i" = "The 2D geometry is unaffected: {.fn ggseg::geom_brain} still
            works."
   ))

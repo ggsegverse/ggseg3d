@@ -72,7 +72,34 @@ describe("prepare_brain_meshes.hippocampal_atlas", {
     )
   })
 
-  it("renders through ggseg3d()", {
-    expect_s3_class(ggseg3d(atlas = hippocampal_atlas_fixture()), "ggseg3d")
+  it("renders through ggseg3d() with both meshes on the default path", {
+    # Losing the mesh source only warns, and testthat does not fail on a
+    # warning, so asserting the widget type alone let an empty scene pass.
+    expect_no_warning(w <- ggseg3d(atlas = hippocampal_atlas_fixture()))
+
+    expect_s3_class(w, "ggseg3d")
+    expect_length(w$x$meshes, 2L)
+    for (mesh in w$x$meshes) {
+      expect_identical(length(mesh$colors), length(mesh$vertices[[1]]))
+      expect_gte(length(mesh$colors), 7262L)
+    }
+  })
+
+  it("refuses indices that do not fit the HippUnfold mesh", {
+    vertices <- data.frame(label = "left_CA1", stringsAsFactors = FALSE)
+    vertices$vertices <- list(0L:99999L)
+    atlas <- ggseg.formats::ggseg_atlas(
+      atlas = "too_dense",
+      type = "hippocampal",
+      core = data.frame(
+        hemi = "left",
+        region = "ca1",
+        label = "left_CA1",
+        display = "CA1"
+      ),
+      data = ggseg.formats::ggseg_data_hippocampal(vertices = vertices)
+    )
+
+    expect_error(prepare_brain_meshes(atlas), "do not fit")
   })
 })
