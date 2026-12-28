@@ -27,7 +27,7 @@ Depends:
 Imports:
     cli,
     dplyr,
-    ggseg.formats (>= 0.0.4.9074),
+    ggseg.formats (>= 0.0.4.9076),
     htmlwidgets,
     knitr,
     lifecycle,
