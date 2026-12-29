@@ -1,5 +1,10 @@
 # Prepare brain meshes and legend data
 
+For a hippocampal atlas the surface is always the HippUnfold
+midthickness of each hemisphere, from
+[`ggseg.formats::get_hippocampal_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_hippocampal_mesh.html),
+drawn where MNI space puts it.
+
 S3 generic that dispatches to atlas-type-specific preparation methods.
 Builds mesh data structures and legend data from a `ggseg_atlas`.
 
@@ -51,6 +56,23 @@ prepare_brain_meshes(
   na_colour = "darkgrey",
   na_alpha = 1,
   surface_opacity = NULL,
+  split_boundaries = TRUE,
+  fun = mean,
+  ...
+)
+
+# S3 method for class 'hippocampal_atlas'
+prepare_brain_meshes(
+  atlas,
+  data = NULL,
+  hemisphere = c("left", "right"),
+  label_by = "region",
+  text_by = NULL,
+  colour_by = "colour",
+  palette = NULL,
+  na_colour = "darkgrey",
+  na_alpha = 1,
+  edge_by = NULL,
   split_boundaries = TRUE,
   fun = mean,
   ...
