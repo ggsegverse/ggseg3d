@@ -4,6 +4,7 @@
 \alias{prepare_brain_meshes.cortical_atlas}
 \alias{prepare_brain_meshes.subcortical_atlas}
 \alias{prepare_brain_meshes.cerebellar_atlas}
+\alias{prepare_brain_meshes.hippocampal_atlas}
 \alias{prepare_brain_meshes.tract_atlas}
 \alias{prepare_brain_meshes}
 \title{Prepare brain meshes and legend data}
@@ -50,6 +51,22 @@
   na_colour = "darkgrey",
   na_alpha = 1,
   surface_opacity = NULL,
+  split_boundaries = TRUE,
+  fun = mean,
+  ...
+)
+
+\method{prepare_brain_meshes}{hippocampal_atlas}(
+  atlas,
+  data = NULL,
+  hemisphere = c("left", "right"),
+  label_by = "region",
+  text_by = NULL,
+  colour_by = "colour",
+  palette = NULL,
+  na_colour = "darkgrey",
+  na_alpha = 1,
+  edge_by = NULL,
   split_boundaries = TRUE,
   fun = mean,
   ...
@@ -143,6 +160,10 @@ Defaults to \code{0.3} when deep nuclei are present and \code{1} otherwise.}
 List with \code{meshes} (list of mesh entries) and \code{legend_data}
 }
 \description{
+For a hippocampal atlas the surface is always the HippUnfold
+midthickness of each hemisphere, from
+\code{\link[ggseg.formats:get_hippocampal_mesh]{ggseg.formats::get_hippocampal_mesh()}}, drawn where MNI space puts it.
+
 S3 generic that dispatches to atlas-type-specific preparation methods.
 Builds mesh data structures and legend data from a \code{ggseg_atlas}.
 }

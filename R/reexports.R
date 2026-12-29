@@ -1,4 +1,5 @@
-#' @importFrom ggseg.formats dk aseg tracula suit atlas_name atlas_core
+#' @importFrom ggseg.formats dk aseg tracula suit hippunfold atlas_name
+#'   atlas_core
 #'   atlas_data
 #'   atlas_regions atlas_labels
 #'   atlas_hemi atlas_display atlas_type atlas_views atlas_context
@@ -24,6 +25,9 @@ ggseg.formats::tracula
 
 #' @export
 ggseg.formats::suit
+
+#' @export
+ggseg.formats::hippunfold
 
 #' @export
 ggseg.formats::atlas_name

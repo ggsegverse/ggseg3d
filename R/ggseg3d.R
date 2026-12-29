@@ -148,7 +148,7 @@ prepare_brain_meshes.default <- function(atlas, ...) {
   cli::cli_abort(c(
     "No method for atlas of class {.val {cls}}.",
     "i" = "Expected {.cls cortical_atlas}, {.cls subcortical_atlas},
-    {.cls tract_atlas}, or {.cls cerebellar_atlas}."
+    {.cls tract_atlas}, {.cls cerebellar_atlas}, or {.cls hippocampal_atlas}."
   ))
 }
 
@@ -357,6 +357,57 @@ prepare_brain_meshes.cerebellar_atlas <- function(
       )
     )
   }
+
+  list(meshes = meshes, legend_data = result$legend_data)
+}
+
+#' @method prepare_brain_meshes hippocampal_atlas
+#' @description For a hippocampal atlas the surface is always the HippUnfold
+#'   midthickness of each hemisphere, from
+#'   [ggseg.formats::get_hippocampal_mesh()], drawn where MNI space puts it.
+#' @export
+#' @rdname prepare_brain_meshes
+#' @keywords internal
+prepare_brain_meshes.hippocampal_atlas <- function(
+  atlas,
+  data = NULL,
+  hemisphere = c("left", "right"),
+  label_by = "region",
+  text_by = NULL,
+  colour_by = "colour",
+  palette = NULL,
+  na_colour = "darkgrey",
+  na_alpha = 1,
+  edge_by = NULL,
+  split_boundaries = TRUE,
+  fun = mean,
+  ...
+) {
+  rlang::check_dots_empty()
+  hemisphere <- normalize_hemisphere(hemisphere)
+
+  atlas_data <- prepare_atlas_data(atlas, data, fun)
+  result <- apply_colours_and_legend(
+    atlas_data,
+    colour_by,
+    palette,
+    na_colour,
+    label_by,
+    na_alpha,
+    text_by = text_by
+  )
+  meshes <- build_cortical_meshes(
+    result$atlas_data,
+    hemisphere,
+    surface = "hippunfold",
+    na_colour,
+    edge_by,
+    text_by = text_by,
+    label_by = label_by,
+    na_alpha = na_alpha,
+    split_boundaries = split_boundaries,
+    resolve_mesh = resolve_hippocampal_mesh
+  )
 
   list(meshes = meshes, legend_data = result$legend_data)
 }

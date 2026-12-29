@@ -202,6 +202,14 @@ abort_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
   }
 
   pct <- round(100 * outside / length(idx), 1) # nolint: object_usage_linter.
+  # The hippocampal method takes no `brain_meshes`, so offering it there
+  # sends the reader to a second error.
+  supply <- if (identical(surface, "hippunfold")) {
+    "Rebuild it against the surface this package draws."
+  } else {
+    "Rebuild it against the surface this package draws, or pass the
+     matching mesh as {.arg brain_meshes}."
+  }
   cli::cli_abort(c(
     "Atlas vertices do not fit the {.val {surface}} mesh.",
     "x" = "{outside} of {length(idx)} ({pct}%) fall outside its
@@ -209,8 +217,7 @@ abort_vertex_space_mismatch <- function(atlas_data, n_vertices, surface) {
     "i" = "The atlas was built against a different surface, so the indices
            that do fit point at the wrong places -- what would be drawn is
            not this atlas.",
-    "i" = "Rebuild it against the surface this package draws, or pass the
-           matching mesh as {.arg brain_meshes}.",
+    "i" = supply,
     "i" = "The 2D geometry is unaffected: {.fn ggseg::geom_brain} still
            works."
   ))
@@ -415,13 +422,14 @@ build_cortical_meshes <- function(
   text_by = NULL,
   label_by = "region",
   na_alpha = 1,
-  split_boundaries = TRUE
+  split_boundaries = TRUE,
+  resolve_mesh = resolve_brain_mesh
 ) {
   hemi_map <- c("right" = "rh", "left" = "lh")
 
   meshes <- lapply(hemisphere, function(current_hemi) {
     hemi_short <- hemi_map[current_hemi]
-    mesh <- resolve_brain_mesh(
+    mesh <- resolve_mesh(
       hemisphere = hemi_short,
       surface = surface,
       brain_meshes = brain_meshes
@@ -498,6 +506,21 @@ build_cortical_meshes <- function(
   })
 
   Filter(Negate(is.null), meshes)
+}
+
+
+#' Resolve the HippUnfold mesh of one hemisphere
+#'
+#' The hippocampal counterpart of [resolve_brain_mesh()]. The meshes sit at
+#' their MNI positions and are drawn there: unlike the inflated cortical
+#' surfaces nothing has moved them, so there is no shift to record.
+#'
+#' @inheritParams resolve_brain_mesh
+#' @return A 1-based mesh.
+#' @keywords internal
+#' @noRd
+resolve_hippocampal_mesh <- function(hemisphere, surface, brain_meshes) {
+  as_one_based_mesh(ggseg.formats::get_hippocampal_mesh(hemisphere))
 }
 
 
